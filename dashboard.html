@@ -1278,15 +1278,21 @@ function renderWeek(){
     h+='<section class="p dys"><h2>Итоги месяца: '+MON[P1.getMonth()]+' '+P1.getFullYear()+' ('+dl(P0)+' – '+dl(P1)+')</h2><p class="sub">Справочно: неделя переходная, месяц закончился внутри недели.</p><div class="x"><table>'+th(["Цех","План ССЗ, м²","Факт осн., м²","% выполнения","РСУ, н/ч","РСУ, м²","МС, шт.","МС, м²","Факт с РСУ и МС, м²","% с РСУ и МС"])+'<tbody>'+t4+'</tbody></table></div></section>'}
   // ввод
   var iv=function(i,l,v){return '<label>'+l+' <input id="'+i+'" type="text" inputmode="decimal" size="10" value="'+(v!=null?String(v).replace(".",","):"")+'"></label>'};
-  h+='<section class="p"><details'+(wkSum("pvh",w)==null?" open":"")+'><summary><b>Утреннее отклонение на '+dl(E)+'</b> (из «Анализа выполнения ССЗ», снятого утром)</summary><div class="dyc" style="margin-top:10px">'+
-   iv("wk_z","ПВХ Заводы, м²",p.z)+iv("wk_s","ПВХ СМУ, м²",p.s)+'</div><div class="dyc">'+iv("wk_h","АЛ Каркасы ХАЛ, м²",a.hal)+iv("wk_t","АЛ Каркасы ТАЛ, м²",a.tal)+iv("wk_d","АЛ Двери-Окна, м²",a["do"])+iv("wk_dq","Двери-Окна, шт.",a.doq)+'</div><div class="dyc">'+iv("wk_ms","Москитные сетки, шт. (если пусто, считается из анализа ССЗ по МС)",w.ms)+'<button id="wkSave">Сохранить</button><span id="wkSt" class="sub"></span></div></details></section>';
-  $("dayV").innerHTML=h}
-function wkSave(){var E=wkEnd(),g=function(i){var v=$(i).value.trim();return v===""?null:num(v)},o={},p={z:g("wk_z"),s:g("wk_s")},a={hal:g("wk_h"),tal:g("wk_t"),"do":g("wk_d"),doq:g("wk_dq")};
+  h+='<section class="p"><details'+(wkSum("pvh",w)==null?" open":"")+'><summary><b>Утреннее отклонение на '+dl(E)+'</b> (из «Анализа выполнения ССЗ», снятого утром)</summary>'+
+   '<div class="dyc" style="margin-top:10px"><label>Дата отклонения <input type="date" id="wkD" value="'+iso(E)+'"></label><span class="sub">можно выбрать любую дату, в том числе прошлых недель</span></div>'+
+   '<div class="dyc">'+iv("wk_z","ПВХ Заводы, м²",p.z)+iv("wk_s","ПВХ СМУ, м²",p.s)+'</div><div class="dyc">'+iv("wk_h","АЛ Каркасы ХАЛ, м²",a.hal)+iv("wk_t","АЛ Каркасы ТАЛ, м²",a.tal)+iv("wk_d","АЛ Двери-Окна, м²",a["do"])+iv("wk_dq","Двери-Окна, шт.",a.doq)+'</div><div class="dyc">'+iv("wk_ms","Москитные сетки, шт. (если пусто, считается из анализа ССЗ по МС)",w.ms)+'<button id="wkSave">Сохранить</button><span id="wkSt" class="sub"></span></div></details></section>';
+  $("dayV").innerHTML=h;
+  var wd=$("wkD");if(wd)wd.addEventListener("change",wkFillD)}
+function wkFillD(){var el=$("wkD");if(!el||!el.value)return;var E=pdate(el.value),w=WKD[key(E)]||{},p=w.pvh||{},a=w.alu||{};
+  var set=function(i,v){var e=$(i);if(e)e.value=(v!=null?String(v).replace(".",","):"")};
+  set("wk_z",p.z);set("wk_s",p.s);set("wk_h",a.hal);set("wk_t",a.tal);set("wk_d",a["do"]);set("wk_dq",a.doq);set("wk_ms",w.ms);
+  var st=$("wkSt");if(st)st.textContent=(w.pvh||w.alu||w.ms!=null)?"загружены данные за "+dl(E):"за "+dl(E)+" данных нет — можно внести";}
+function wkSave(){var E=($("wkD")&&$("wkD").value)?pdate($("wkD").value):wkEnd(),g=function(i){var v=$(i).value.trim();return v===""?null:num(v)},o={},p={z:g("wk_z"),s:g("wk_s")},a={hal:g("wk_h"),tal:g("wk_t"),"do":g("wk_d"),doq:g("wk_dq")};
   if(p.z!=null||p.s!=null){p.z=p.z||0;p.s=p.s||0;p.dev=Math.round((p.z+p.s)*1e3)/1e3;o.pvh=p}
   if(a.hal!=null||a.tal!=null||a["do"]!=null){a.hal=a.hal||0;a.tal=a.tal||0;a["do"]=a["do"]||0;a.doq=a.doq||0;a.dev=Math.round((a.hal+a.tal+a["do"])*1e3)/1e3;o.alu=a}
   var ms=g("wk_ms");if(ms!=null)o.ms=ms;
   if(!nzDb){$("wkSt").textContent="база недоступна";return}
-  nzDb.doc("wk/"+key(E)).set(o).then(function(){$("wkSt").textContent="сохранено"},function(){$("wkSt").textContent="не удалось сохранить"})}
+  nzDb.doc("wk/"+key(E)).set(o).then(function(){$("wkSt").textContent="сохранено на "+dl(E)+" (внесено вручную)"},function(){$("wkSt").textContent="не удалось сохранить"})}
 function wkCopy(){var t=$("wkt");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}
   if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){$("wkm").textContent="скопировано"},function(){});else $("wkm").textContent=ok?"скопировано":"выделите текст и скопируйте вручную"}
 
