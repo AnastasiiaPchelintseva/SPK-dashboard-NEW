@@ -359,28 +359,31 @@ function nzParseRows(rows){
     if(c==="Номенклатура"&&ci.n===undefined)ci.n=j;else if(c==="Серия"&&ci.s===undefined)ci.s=j;else if(c==="Приход"&&ci.i===undefined)ci.i=j;else if(c==="Расход"&&ci.o===undefined)ci.o=j;else if(c==="Конечный остаток"&&ci.e===undefined)ci.e=j});
   for(i=hr;i<=hr+3&&i<rows.length&&ci.a===undefined;i++)(rows[i]||[]).forEach(function(c,j){if(typeof c==="string"&&/Площадь/.test(c)&&ci.a===undefined)ci.a=j});
   if(ci.n===undefined||ci.s===undefined||ci.e===undefined||ci.a===undefined)throw new Error("не найдены колонки Номенклатура / Серия / Конечный остаток / Площадь");
-  var q=function(x){return typeof x==="number"?x:0};
+  var q=function(x){return typeof x==="number"?x:0},noOb=[];
   for(i=hr+1;i<rows.length;i++){r=rows[i]||[];
     if(typeof r[ci.a]!=="number"){var g=typeof r[0]==="string"?r[0].trim():"";
-      if(/^РЗ\s+Склад/i.test(g)){wh=g;ob=""}else if(g&&wh!==null&&!/^Итого/i.test(g)){ob=g.replace(/\s*\(Направление деятельности\)\s*$/i,"").replace(/[;\r\n]+/g,",").trim()}
+      if(/^РЗ\s+Склад/i.test(g)){wh=g;ob=""}
+      else if(g&&wh!==null&&/\(Направление деятельности\)\s*$/i.test(g)){ob=g.replace(/\s*\(Направление деятельности\)\s*$/i,"").replace(/[;\r\n]+/g,",").trim()}
       continue}
     if(typeof r[ci.s]!=="string")continue;
     var tk=/^(\d{8}_\S+)/.exec(r[ci.s]),nm=String(r[ci.n]||"").replace(/[;\r\n]+/g,",").trim(),k=(wh||"")+"\u0002"+ob+"\u0002"+(tk?tk[1]:"без серии")+"\u0001"+nm,a=r[ci.a],o=A[k]||(A[k]=[0,0,0,0,0,0]);
+    if(!ob&&q(r[ci.e])&&noOb.indexOf(nm)<0)noOb.push(nm);
     o[0]+=q(r[ci.e]);o[1]+=a*q(r[ci.e]);o[2]+=q(r[ci.i]);o[3]+=a*q(r[ci.i]);o[4]+=q(r[ci.o]);o[5]+=a*q(r[ci.o])}
   var W={};
   Object.keys(A).filter(function(k){return A[k].some(function(v){return v})}).sort().forEach(function(k){var p=k.split("\u0002"),q2=p[2].split("\u0001");
     (W[p[0]]=W[p[0]]||[]).push(dl(d)+";"+q2[0]+";"+q2[1]+";"+p[1]+";"+A[k].map(function(v){return +v.toFixed(3)}).join(";"))});
-  return {d:d,W:W};
+  return {d:d,W:W,noOb:noOb};
 }
 function nzMerge(D,list){
   var M=nomMap(D.nom),ids=Object.create(null),n=0,OM=nomMap(D.obj),oids=Object.create(null),on=0,dk={},dkey=function(l){return key(pdate(l.split(";")[0]))};
   Object.keys(M).forEach(function(id){ids[M[id]]=id;n++});
   Object.keys(OM).forEach(function(id){oids[OM[id]]=id;on++});
+  var oidByName=Object.create(null);Object.keys(OM).forEach(function(id){if(!(OM[id] in oidByName))oidByName[OM[id]]=id});
   list.forEach(function(x){dk[key(x.d)]=1});
   var all=String(D.nzp||"").split(/\r?\n/).filter(function(l){var x=pdate(l.split(";")[0]);return x&&!dk[key(x)]});
   list.forEach(function(x){x.lines.forEach(function(l){var c=l.split(";"),nm=c[2],obn=c[3],f=c.slice(4).map(function(v){return +v?v:""});
     if(!(nm in ids)){ids[nm]=(n++).toString(36);M[ids[nm]]=nm}
-    var oi="";if(obn){if(!(obn in oids)){oids[obn]=(on++).toString(36);OM[oids[obn]]=obn}oi=oids[obn]}
+    var oi="";if(obn){if(!(obn in oids)){if(obn in oidByName){oids[obn]=oidByName[obn]}else{oids[obn]=(on++).toString(36);OM[oids[obn]]=obn;oidByName[obn]=oids[obn]}}oi=oids[obn]}
     all.push(c[0]+";"+c[1]+";"+ids[nm]+";"+f.join(";")+";"+oi)})});
   all.sort(function(a,b){return dkey(a)-dkey(b)});
   var ds=[];all.forEach(function(l){var k=dkey(l);if(ds[ds.length-1]!==k)ds.push(k)});
@@ -816,7 +819,7 @@ function ldGo(){
   var jobs=[],msg=[],sh=LD.items.filter(function(x){return x.kind=="shift"}).sort(function(a,b){return key(pdate(a.d))*2+(a.sh=="н")-key(pdate(b.d))*2-(b.sh=="н")});
   sh.forEach(function(it,i){["alu","pvh"].forEach(function(t){var y=num($(t=="alu"?"ya"+i:"yp"+i).value),f=ldFactLine(t,it,y);if(!f.has)return;ldApplyFact(t,f.line);
       var id=t+"-"+it.d.slice(6)+it.d.slice(3,5)+it.d.slice(0,2)+"-"+(it.sh=="д"?"d":"n");jobs.push(function(){return nzDb.doc("brk/"+id).set({t:t,d:it.d,sh:it.sh,l:it[t].l})})});msg.push(it.d+(it.sh=="д"?" день":" ночь"))});
-  LD.items.filter(function(x){return x.kind=="nzp"}).forEach(function(x){var ns=Object.keys(x.z.W);["alu","pvh"].forEach(function(t){var o=[];ns.filter(function(n){return t=="alu"?/алюмин|(^|\s)АЛ(\s|$)/i.test(n):/пвх/i.test(n)}).forEach(function(n){o=o.concat(x.z.W[n])});if(o.length){nzMerge(S[t],[{d:x.z.d,lines:o}])}});msg.push("НЗП "+dl(x.z.d))});
+  LD.items.filter(function(x){return x.kind=="nzp"}).forEach(function(x){var ns=Object.keys(x.z.W);["alu","pvh"].forEach(function(t){var o=[];ns.filter(function(n){return t=="alu"?/алюмин|(^|\s)АЛ(\s|$)/i.test(n):/пвх/i.test(n)}).forEach(function(n){o=o.concat(x.z.W[n])});if(o.length){nzMerge(S[t],[{d:x.z.d,lines:o}])}});msg.push("НЗП "+dl(x.z.d));if(x.z.noOb&&x.z.noOb.length)msg.push("без объекта: "+x.z.noOb.slice(0,5).join(", ")+(x.z.noOb.length>5?" и ещё "+(x.z.noOb.length-5):""))});
   // график бригад: заменяем только даты из файла, остальные месяцы и факт не трогаем
   LD.items.filter(function(x){return x.kind=="sched"}).forEach(function(g){
     g.sheets.forEach(function(s){
@@ -1041,14 +1044,17 @@ function nzObjList(t){var M=nomMap(S[t].obj),o=[];Object.keys(M).forEach(functio
 function nzHints(rs){var o=[],seen={};["alu","pvh"].forEach(function(t){if(rs!="all"&&rs!=t)return;nzObjList(t).forEach(function(x){if(!seen[x.n]){seen[x.n]=1;o.push(x.n)}})});return o.map(function(n){return '<option value="'+n.replace(/"/g,"&quot;")+'">'}).join("")}
 function nzNomOpts(t){return nzNomList(t).map(function(x){return '<option value="'+x.id+'">'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
 function nzObjOpts(t){return nzObjList(t).map(function(x){return '<option value="'+x.id+'">'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
+// объект, который чаще всего встречается у этой номенклатуры в срезах НЗП (подсказка при ручном добавлении)
+function nzObjGuess(t,nmId){var cnt={},best="",bn=0;String(S[t].nzp||"").split(/\r?\n/).forEach(function(l){var c=l.split(";");if(c[2]!==nmId||!c[9])return;cnt[c[9]]=(cnt[c[9]]||0)+1;if(cnt[c[9]]>bn){bn=cnt[c[9]];best=c[9]}});return best}
 function edNzAdd(t,k){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
   var nm=$("nzN")?$("nzN").value.trim():"",ob=$("nzO")?$("nzO").value.trim():"",q=edNum($("nzQ")?$("nzQ").value:""),m=edNum($("nzM")?$("nzM").value:"");
   if(!nm){ED.msg="Выберите номенклатуру из справочника.";render();return}
   if(q===null||m===null){ED.msg="Штуки и м² должны быть числами.";render();return}
   var M=nomMap(S[t].nom),OM=nomMap(S[t].obj),nmId=M[nm]!==undefined?nm:nm,obId=ob?(OM[ob]!==undefined?ob:ob):"";
+  if(!obId){var g=nzObjGuess(t,nmId);if(g&&OM[g]!==undefined){obId=g;ED.msg="Объект не выбран — подставлен тот, что чаще всего встречается у этой номенклатуры: "+OM[g]+". Проверьте его перед сохранением."}}
   var d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),lot=iso(d).replace(/-/g,"")+"_ручной";
-  e.lines.push(dl(d)+";"+lot+";"+nmId.replace(/[;\r\n]+/g,",")+";"+obId.replace(/[;\r\n]+/g,",")+";"+q+";"+m+";0;0;0;0");
-  ED.msg="Строка добавлена в черновик: "+(M[nmId]!==undefined?M[nmId]:nmId)+" — "+fmt(m)+" м². Нажмите «Сохранить».";render()}
+  e.lines.push(dl(d)+";"+lot+";"+nmId.replace(/[;\r\n]+/g,",")+";"+q+";"+m+";0;0;0;0;"+obId.replace(/[;\r\n]+/g,","));
+  ED.msg=(ED.msg&&/подставлен/.test(ED.msg)?ED.msg+" ":"")+"Строка добавлена в черновик: "+(M[nmId]!==undefined?M[nmId]:nmId)+" — "+fmt(m)+" м². Нажмите «Сохранить».";render()}
 function edNzDel(t,k,ix){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
   if(ix<0||ix>=e.lines.length)return;var l=e.lines.splice(ix,1)[0];ED.msg="Строка удалена из черновика: "+l.split(";")[2]+". Нажмите «Сохранить».";render()}
 function edNzTable(t,k){var lines=edNzLines(t,k),dirty=!!ED.nz[edNzKey(t,k)],M=nomMap(S[t].nom),OM=nomMap(S[t].obj);
