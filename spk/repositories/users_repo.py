@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 
-from spk.database import Connection, Row
+from spk.database import Connection, Row, is_sqlite
 
 
 def utc_now() -> str:
@@ -72,7 +72,9 @@ def listing(conn: Connection, *, query: str = "", status: str = "") -> list[Row]
     sql = "SELECT * FROM users WHERE 1 = 1"
     params: list = []
     if query:
-        sql += " AND (username ILIKE ? OR email ILIKE ? OR display_name ILIKE ?)"
+        # SQLite не знает ILIKE — там LIKE и так без учёта регистра для латиницы.
+        like = "LIKE" if is_sqlite() else "ILIKE"
+        sql += f" AND (username {like} ? OR email {like} ? OR display_name {like} ?)"
         params += [f"%{query}%"] * 3
     if status:
         sql += " AND status = ?"

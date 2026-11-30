@@ -44,6 +44,9 @@ def _env_int(name: str, default: int) -> int:
 
 # --- .env (PLATFORM.md, раздел 2) ----------------------------------------------------
 
+#: Полный адрес базы вместо DB_* — для локальной разработки: `sqlite:///spk-local.db`.
+#: Пусто — обычный PostgreSQL по DB_* (как на сервере).
+DB_URL = _env("DB_URL")
 DB_HOST = _env("DB_HOST", "localhost")
 DB_PORT = _env_int("DB_PORT", 5432)
 DB_NAME = _env("DB_NAME", "spk_dashboard")
@@ -67,7 +70,7 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
 #: Коллекции базы дашборда (dashboard-status.md, «Данные в базе»). Другие страница не пишет.
-COLLECTIONS = ("state", "nzp", "nzd", "brk", "wk", "rsu", "msd")
+COLLECTIONS = ("state", "nzp", "nzd", "brk", "wk", "rsu", "msd", "undo", "settings")
 
 #: Роли проекта (PLATFORM.md, раздел 7). Порядок — от младшей к старшей.
 ROLES = {

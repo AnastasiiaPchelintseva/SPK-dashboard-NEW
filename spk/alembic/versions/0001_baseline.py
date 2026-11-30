@@ -17,7 +17,16 @@ depends_on = None
 
 def upgrade() -> None:
     # Мимо text(): двоеточия в комментариях не должны стать параметрами.
-    op.get_bind().exec_driver_sql(Path(__file__).with_suffix(".sql").read_text(encoding="utf-8"))
+    # Локальный режим SQLite — своя копия схемы (0001_baseline_sqlite.sql).
+    bind = op.get_bind()
+    if bind.dialect.name == "sqlite":
+        # sqlite3 выполняет по одному оператору за раз.
+        sql = (Path(__file__).parent / "0001_baseline_sqlite.sql").read_text(encoding="utf-8")
+        for statement in sql.split(";"):
+            if statement.strip():
+                bind.exec_driver_sql(statement)
+        return
+    bind.exec_driver_sql((Path(__file__).parent / "0001_baseline.sql").read_text(encoding="utf-8"))
 
 
 def downgrade() -> None:

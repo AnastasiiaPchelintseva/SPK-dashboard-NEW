@@ -1,14 +1,22 @@
-node_modules/
+# секреты и локальная конфигурация
 .env
-vite.config.js.timestamp-*.mjs
-vite.config.mjs.timestamp-*.mjs
-vite.config.cjs.timestamp-*.mjs
-vite.config.ts.timestamp-*.mjs
-vite.config.mts.timestamp-*.mjs
-vite.config.cts.timestamp-*.mjs
-vitest.config.js.timestamp-*.mjs
-vitest.config.mjs.timestamp-*.mjs
-vitest.config.cjs.timestamp-*.mjs
-vitest.config.ts.timestamp-*.mjs
-vitest.config.mts.timestamp-*.mjs
-vitest.config.cts.timestamp-*.mjs
+*.env.local
+
+# локальная база для разработки (SQLite)
+spk-local.db
+spk-local.db-journal
+spk-local.db-wal
+spk-local.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# редакторы и ОС
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

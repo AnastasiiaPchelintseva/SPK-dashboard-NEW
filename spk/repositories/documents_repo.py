@@ -19,7 +19,7 @@ import json
 from datetime import datetime, timezone
 
 from spk import config
-from spk.database import Connection, Row
+from spk.database import Connection, Row, is_sqlite
 
 
 class VersionConflict(Exception):
@@ -99,6 +99,9 @@ def changes(conn: Connection, since: int, limit: int = 5000) -> list[dict]:
 
 
 def _next_seq(conn: Connection) -> int:
+    if is_sqlite():
+        # Локальный режим: последовательности нет, писатели идут по одному (транзакция).
+        return max_seq(conn) + 1
     return int(conn.execute("SELECT nextval('documents_seq');").fetchone()[0])
 
 
@@ -120,9 +123,11 @@ def put(
             raise VersionConflict(current)
     seq = _next_seq(conn)
     version = 1 if current is None else int(current["version"]) + 1
+    # SQLite не знает `?::jsonb` — там колонка JSON и обычный параметр.
+    cast = "" if is_sqlite() else "::jsonb"
     conn.execute(
         "INSERT INTO documents (collection, doc_id, data, deleted, seq, version, updated_at, "
-        "updated_by) VALUES (?, ?, ?::jsonb, FALSE, ?, ?, ?, ?) "
+        f"updated_by) VALUES (?, ?, ?{cast}, FALSE, ?, ?, ?, ?) "
         "ON CONFLICT (collection, doc_id) DO UPDATE SET data = excluded.data, deleted = FALSE, "
         "seq = excluded.seq, version = excluded.version, updated_at = excluded.updated_at, "
         "updated_by = excluded.updated_by;",

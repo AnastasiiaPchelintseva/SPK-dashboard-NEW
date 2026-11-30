@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from spk.database import CONNECT_ERRORS, DatabaseUnavailable, describe_failure, engine
+from spk.database import CONNECT_ERRORS, DatabaseUnavailable, describe_failure, engine, is_sqlite
 
 ALEMBIC_DIR = Path(__file__).resolve().parent / "alembic"
 #: Ключ замка миграций (не совпадает с замком пишущих транзакций).
@@ -42,6 +42,10 @@ def apply_migrations() -> str:
         raise DatabaseUnavailable(describe_failure(exc)) from None
     if current == head:
         return current
+    if is_sqlite():
+        # Локальный режим: один процесс, замка PostgreSQL нет.
+        command.upgrade(_alembic_config(), "head")
+        return head
     # Несколько процессов стартуют вместе: миграцию выполняет один, остальные ждут здесь.
     with engine().connect() as lock:
         lock.exec_driver_sql(f"SELECT pg_advisory_lock({MIGRATE_LOCK_KEY});")

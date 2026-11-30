@@ -1,4 +1,8 @@
-"""spk/database.py — подключение к PostgreSQL (PLATFORM.md, раздел 3).
+"""spk/database.py — подключение к базе (PLATFORM.md, раздел 3).
+
+Основная база — PostgreSQL. Для локальной разработки без сервера PostgreSQL можно указать
+`DB_URL=sqlite:///путь/к/файлу.db` (или `DB_URL=sqlite://` — база в памяти): тот же SQL,
+тот же интерфейс, но без общего замка и без JSONB — только для проверки страницы на месте.
 
 SQL написан руками в репозиториях (`spk/repositories`). Этот слой даёт им простой интерфейс:
 `conn.execute(sql, params)` с `?`-параметрами и строки с доступом по имени и по номеру.
@@ -28,6 +32,11 @@ _engine_url = None
 
 class DatabaseUnavailable(RuntimeError):
     """Базы нет или параметры неверны. Текст — без значений параметров."""
+
+
+def is_sqlite() -> bool:
+    """Локальный режим SQLite (`DB_URL=sqlite://...`) вместо PostgreSQL."""
+    return config.DB_URL.startswith("sqlite")
 
 
 def _connect_errors() -> tuple:
@@ -60,7 +69,8 @@ class Cursor:
         self._raw = raw
 
     def _names(self):
-        return [col.name for col in self._raw.description]
+        # psycopg — объекты Column с .name, sqlite3 — кортежи (name, type_code, ...).
+        return [getattr(col, "name", col[0]) for col in self._raw.description]
 
     def fetchone(self) -> Row | None:
         if self._raw.description is None:
@@ -92,18 +102,22 @@ def _translate(sql: str) -> str:
 
 
 class Connection:
-    """Соединение поверх DBAPI-соединения psycopg из пула SQLAlchemy."""
+    """Соединение поверх DBAPI-соединения psycopg (или sqlite3) из пула SQLAlchemy."""
 
     def __init__(self, pooled):
         self._pooled = pooled
         self._raw = pooled.driver_connection
-        self._raw.autocommit = True
+        self._sqlite = is_sqlite()
+        if self._sqlite:
+            self._raw.isolation_level = None  # автокоммит, как у psycopg
+        else:
+            self._raw.autocommit = True
         self.in_transaction = False
 
     def execute(self, sql: str, params=()) -> Cursor:
         raw = self._raw.cursor()
         if params:
-            raw.execute(_translate(sql), tuple(params))
+            raw.execute(sql if self._sqlite else _translate(sql), tuple(params))
         else:
             raw.execute(sql)
         return Cursor(raw)
@@ -125,6 +139,8 @@ class Connection:
 def database_url():
     from sqlalchemy.engine import URL
 
+    if config.DB_URL:
+        return config.DB_URL
     return URL.create(
         "postgresql+psycopg",
         username=config.DB_USER,
@@ -141,14 +157,20 @@ def engine():
     from sqlalchemy import create_engine
 
     url = database_url()
-    key = url.render_as_string(hide_password=False)
+    key = url if isinstance(url, str) else url.render_as_string(hide_password=False)
     if _engine is None or _engine_url != key:
         if _engine is not None:
             _engine.dispose()
-        _engine = create_engine(
-            url, pool_size=5, max_overflow=10, pool_pre_ping=True,
-            connect_args={"connect_timeout": CONNECT_TIMEOUT_S},
-        )
+        if is_sqlite():
+            _engine = create_engine(
+                url, pool_size=1, max_overflow=0, pool_pre_ping=True,
+                connect_args={"check_same_thread": False},
+            )
+        else:
+            _engine = create_engine(
+                url, pool_size=5, max_overflow=10, pool_pre_ping=True,
+                connect_args={"connect_timeout": CONNECT_TIMEOUT_S},
+            )
         _engine_url = key
     return _engine
 
@@ -156,6 +178,8 @@ def engine():
 def describe_failure(exc: Exception) -> str:
     """Почему не подключились — по-человечески, без значений параметров."""
     text = str(exc).lower()
+    if is_sqlite():
+        return f"не удалось открыть локальную базу SQLite ({type(exc).__name__})"
     if not config.DB_PASSWORD:
         return "нет пароля базы (DB_PASSWORD)"
     if "starting up" in text or "recovery mode" in text:
@@ -184,7 +208,8 @@ def transaction(conn: Connection) -> Iterator[Connection]:
     conn.execute("BEGIN;")
     conn.in_transaction = True
     try:
-        conn.execute("SELECT pg_advisory_xact_lock(%d);" % WRITE_LOCK_KEY)
+        if not conn._sqlite:
+            conn.execute("SELECT pg_advisory_xact_lock(%d);" % WRITE_LOCK_KEY)
         yield conn
     except Exception:
         conn.in_transaction = False

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -82,6 +82,56 @@ tr.sel td{background:color-mix(in srgb,var(--ac) 10%,transparent);font-weight:70
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dashed var(--ln);padding:4px 0}.ddh .ok{color:var(--ok)}.ddh .bad{color:var(--bad)}
 .ddx{margin-top:14px}.ddx>summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--ac)}
 .dys{margin-top:16px}.dys h3{margin:18px 0 6px;font-size:15px}.dys td.l,.dys th.l{text-align:left}
+/* правка прямо в таблицах: черновик, сохранение, отмена */
+td.ed{cursor:pointer;border-bottom:1px dashed var(--ac)}td.ed:hover{background:color-mix(in srgb,var(--ac) 8%,transparent)}
+td.ed input{width:100%;min-width:64px;box-sizing:border-box;padding:2px 4px;border:1px solid var(--ac);border-radius:3px;background:var(--bg);color:var(--tx);font:inherit;text-align:right}
+tr.dr td{background:color-mix(in srgb,var(--ac) 9%,transparent)}
+tr.dr td.ed{font-weight:700}
+tr.dr td.ed::after{content:" ✎";color:var(--ac);font-size:11px}
+tr.dr td.ed input::after{content:""}
+#sch td.b1,#sch td.b2,#sch td.b3,#sch td.b4,#sch td.b5,#sch td.b6,#sch td.b7,#sch td.b8,#sch td.b0{cursor:pointer}
+#sch td.b0:hover{background:color-mix(in srgb,var(--ac) 25%,var(--ln))}
+#sch td.dr{outline:2px solid var(--ac);outline-offset:-2px}
+#sch td.dr::after{content:"✎";font-size:9px;margin-left:2px}
+.dbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:10px 14px;background:var(--sf);border:1px solid var(--ac);border-radius:6px;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+.dbar button{padding:6px 14px;border:1px solid var(--ln);border-radius:4px;background:var(--sf);color:var(--tx);cursor:pointer;font-size:13px}
+.dbar button.pr{background:var(--ac);border-color:var(--ac);color:#fff}
+.dbar button:disabled{opacity:.5;cursor:default}
+.dbar .sub{font-size:12px}
+.dbar .sub.bad{color:var(--bad)}
+td.warn{background:color-mix(in srgb,var(--bad) 14%,transparent);box-shadow:inset 0 0 0 1px var(--bad)}
+td.warn::after{content:" ⚠";color:var(--bad);font-size:11px}
+td.warn input::after{content:""}
+.chk{margin-top:10px;padding:10px 14px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);font-size:13px}
+.chk b{display:block;margin-bottom:6px}
+.chk ul{margin:0;padding-left:18px}
+.chk li{margin:2px 0}
+.chk li.bad{color:var(--bad)}
+.chk li.ok{color:var(--ok)}
+.chk .sub{font-size:12px}
+.nzedit{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:13px}
+.nzedit input,.nzedit select{padding:4px 6px;border:1px solid var(--ln);border-radius:4px;background:var(--sf);color:var(--tx);font-size:13px}
+.nzedit select#nzN{max-width:340px}
+.nzedit select#nzO{max-width:220px}
+.nzedit button{padding:4px 10px;border:1px solid var(--ln);border-radius:4px;background:var(--sf);color:var(--tx);cursor:pointer;font-size:13px}
+.nzedit button.pr{background:var(--ac);border-color:var(--ac);color:#fff}
+.nzedit button:disabled{opacity:.5;cursor:default}
+.nzedit .sub{font-size:12px}
+.nzedit .bad{color:var(--bad)}
+.ldl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px;font-size:13px}
+.ldl input,.ldl select{padding:4px 6px;border:1px solid var(--ln);border-radius:4px;background:var(--sf);color:var(--tx);font-size:13px}
+.ldl button{padding:4px 10px;border:1px solid var(--ln);border-radius:4px;background:var(--sf);color:var(--tx);cursor:pointer;font-size:13px}
+.ldl button.pr{background:var(--ac);border-color:var(--ac);color:#fff}
+.ldl button:disabled{opacity:.5;cursor:default}
+.ldl .sub{font-size:12px}
+.ldl .bad{color:var(--bad)}
+.ldl .ok{color:var(--ok)}
+/* пункт 7: копирование среза, массовое удаление, экспорт в текстовый формат */
+.ldl textarea{width:100%;min-height:120px;padding:7px 9px;border:1px solid var(--ln);border-radius:4px;background:var(--bg);color:var(--tx);font:12px/1.4 ui-monospace,Consolas,monospace;white-space:pre}
+.ldl .wide{flex:1 1 100%}
+.ldl label{display:inline-flex;gap:6px;align-items:center}
+.ldl .chkbox{display:inline-flex;gap:4px;align-items:center;font-size:13px}
+.ldl .chkbox input{width:auto}
 details{margin-top:16px}
 summary{cursor:pointer;font-weight:700;padding:10px 16px;background:var(--sf);border:1px solid var(--ln);border-radius:6px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;background:var(--sf);border:1px solid var(--ln);border-top:0}
@@ -102,6 +152,7 @@ body.pdfx header,body.pdfx .exp,body.pdfx .per,body.pdfx .seg,body.pdfx .nzc,bod
 <div class="w">
 <header>
   <div><h1>Производство: план/факт и НЗП, м²</h1><div class="tabs" role="tablist" id="tabs"></div><div class="exp" data-nox="1"><button id="exPdf" type="button">Сохранить PDF</button><button id="exXls" type="button">Сохранить Excel</button><span id="exSt" class="mt" role="status"></span><span id="spkUser" class="mt" style="margin-left:auto"></span></div></div>
+  <div class="seg std" id="shs" role="group" aria-label="Цех"></div>
   <div class="seg std" id="pvs" role="group" aria-label="План для сравнения">План для сравнения:</div>
   <div class="seg" id="fvs" role="group" aria-label="Что считать фактом"></div>
 </header>
@@ -139,28 +190,10 @@ body.pdfx header,body.pdfx .exp,body.pdfx .per,body.pdfx .seg,body.pdfx .nzc,bod
   <div id="brg"></div>
   <div class="x"><table class="sg" id="sch"></table></div>
   <div class="lg" id="slg"></div>
+  <div id="schBar"></div>
 </section>
 
-<section class="p std" style="margin-top:16px">
-  <div class="nzh"><div><h2 id="nzH1">НЗП: склад некомплектной продукции, м²</h2><p class="sub" id="nzS"></p></div>
-  <label>Дата среза <select id="nzD"></select></label></div>
-  <div class="nzc"><div class="seg" id="nzM" role="group" aria-label="Раскраска столбцов"></div><div class="seg" id="nzTy" role="group" aria-label="Тип изделия"></div><label class="nzq">Объект <input type="search" id="nzQ" placeholder="поиск по объекту" autocomplete="off"></label></div>
-  <div class="x"><svg id="nzC" viewBox="0 0 640 250" role="img" aria-label="НЗП по дням"></svg></div>
-  <div class="lg" id="nzL"></div>
-  <h2 style="margin-top:18px">По типам изделий на выбранную дату</h2>
-  <div class="x"><table id="nzY"></table></div>
-  <h2 style="margin-top:18px">Движение по складу за день, м²</h2>
-  <div class="x"><svg id="nzF" viewBox="0 0 640 170" role="img" aria-label="Поступило и ушло со склада по дням"></svg></div>
-  <div class="lg"><span><i style="background:var(--ac)"></i>Поступило на склад</span><span><i style="background:var(--pl)"></i>Ушло со склада</span></div>
-  <h2 style="margin-top:18px">Самые старые партии на выбранную дату</h2>
-  <div class="x"><table id="nzO"></table></div>
-  <h2 id="nzH2" style="margin-top:18px">НЗП по объектам на выбранную дату</h2>
-  <div class="x"><table id="nzB"></table></div>
-  <h2 id="nzKH" style="margin-top:18px" hidden>Конструкции выбранного объекта на выбранную дату</h2>
-  <div class="x" id="nzKW" hidden><table id="nzK"></table></div>
-  <details id="nzU" hidden><summary>Номенклатура без типа («Прочее»)</summary><p class="sub" style="margin:10px 0">Тип не определился по названию. Впишите в «Ввод данных → Типы номенклатуры вручную» строку «часть названия; тип».</p><div class="x"><table id="nzW"></table></div></details>
-  <details style="margin-top:14px"><summary>Таблица по дням</summary><div class="x"><table id="nzT"></table></div></details>
-</section>
+<div id="edV"></div>
 
 <section class="p std" id="doS" style="margin-top:16px" hidden>
   <h2>Двери и окна: факт по бригадам</h2>
@@ -202,7 +235,7 @@ var DEF={
   sz:mk([950,950,950,950,950,960,960,960,950,950,950,950,960,960],[912,940,901,985,950,890,967,930,921,944,938,955,917,960])},
  alu:{demo:true,budget:"10.2026;16500",oper:"10.2026;16000",
   sz:mk([540,540,540,540,540,550,550,550,540,540,540,540,550,550],[521,548,530,566,540,498,552,535,520,544,530,547,519,556])}};
-var S=JSON.parse(JSON.stringify(DEF)),nzDay=null,tab="pvh",pv="oper",mode="tot",filled=false,pf=null,pt=null,pk="m",PFS="д",PTS="н",view="shop",RP=null,RS="pvh";
+var S=JSON.parse(JSON.stringify(DEF)),nzDay=null,nzFrom="",nzTo="",tab="pvh",pv="oper",mode="tot",filled=false,pf=null,pt=null,pk="m",PFS="д",PTS="н",view="shop",RP=null,RS="pvh";
 try{var ls=localStorage.getItem("prod-dash");if(ls)S=JSON.parse(ls)}catch(e){}
 
 function num(s){var v=parseFloat(String(s).replace(/\s/g,"").replace(",","."));return isNaN(v)?0:v}
@@ -218,6 +251,9 @@ var show=function(d){return p2(d.getDate())+"."+p2(d.getMonth()+1)};
 var shift=function(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)};
 var dim=function(d){return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()};
 var RSU={alu:4.14/3.78,pvh:3.3/1.36},KMS={alu:0.19,pvh:0},FV={alu:"m",pvh:"r"},FVL={o:"основное",r:"основное + РСУ",m:"основное + РСУ + МС"},FVN={o:"Основное пр-во",r:"Основное + РСУ",m:"Основное + РСУ + МС"},fvE=function(t){return FV[t]=="m"&&!KMS[t]?"r":FV[t]};
+// настройки без кода (пункт 6): коэффициенты РСУ/МС, состав показателей факта, названия цехов — документ settings/main
+var SET={rsu:{},kms:{},fv:{},names:{}};
+function setApply(d){if(!d)return;["rsu","kms","fv","names"].forEach(function(g){var v=d[g];if(!v)return;Object.keys(v).forEach(function(t){if(!NAMES[t])return;if(g=="names"){if(String(v[t]||"").trim())NAMES[t]=String(v[t]).trim()}else if(g=="fv"){if(FVN[v[t]])FV[t]=v[t]}else{var x=num(v[t]);if(x>0)(g=="rsu"?RSU:KMS)[t]=x}})});SET=d}
 function parseFact(t,kr,km,fv){var F=[],fa={},lf=null;
   String(t||"").split(/\r?\n/).forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(!d||c.length<5)return;
     var o=num(c[3]),r=num(c[4])*kr,mq=num(c[6]),mm=mq*(km||0),k=key(d),sh=/^\s*н/i.test(c[1])?"н":"д";
@@ -270,7 +306,8 @@ function parseSched(t){return String(t||"").split(/\r?\n/).map(function(l){var c
 // Максимум бригад в графике (не меньше 3 — для совместимости с прежним видом)
 function maxBrig(SC){var m=3;(SC||[]).forEach(function(r){if(r.b>m)m=r.b});return m}
 function brig(C){C.BA=null;
-  var nm=(S[tab].names||"").split("|"),k0=key(C.from),k1=key(C.to),NB=maxBrig(C.SC),A=[],g={};
+  var nm=(S[tab].names||"").split("|"),k0=key(C.from),k1=key(C.to),NB=maxBrig(C.SC),A=[],g={},bnm={};
+  String(S[tab].bnames||"").split(/\r?\n/).forEach(function(l){var i=l.indexOf(";");if(i>0)bnm[+l.slice(0,i)]=l.slice(i+1).trim()});
   for(var bi=0;bi<NB;bi++)A.push({});
   if(!C.SC.length){$("brg").innerHTML="<p class=\"sub\">Нет графика бригад: добавьте его в блоке «Ввод данных» или загрузите файл во вкладке «Загрузка 1С»</p>";$("sch").innerHTML="";$("slg").innerHTML="";return}
   A.forEach(function(a){a.n=a.z=a.o=a.b=a.f=a.fo=a.fr=a.fm=a.fq=a.y=a.fy=a.sc=0});
@@ -279,18 +316,21 @@ function brig(C){C.BA=null;
     a.n++;a.z+=(r.sh=="д"?C.P.pld:C.P.pln)[k]||0;
     if(C.ms[m]){a.o+=(C.M.oper[m]||0)/C.ms[m];a.b+=(C.M.budget[m]||0)/C.ms[m]}});
   C.P.F.forEach(function(r){if(r.k<k0||r.k>k1)return;if((r.k==k0&&PFS=="н"&&r.sh=="д")||(r.k==k1&&PTS=="д"&&r.sh=="н"))return;var a=A[r.b-1];if(!a)return;var e=fvE(tab),tt=r.o+(e!="o"?r.r:0)+(e=="m"?r.mm:0);a.fo+=r.o;a.fr+=r.o+r.r;a.fm+=r.o+r.r+r.mm;a.fq+=r.mq;if(r.y>0){a.y+=r.y;a.fy+=tt;a.sc++}});
-  var hm=KMS[tab]>0,T={n:0,z:0,o:0,b:0,f:0,fo:0,fr:0,fm:0,fq:0,y:0,fy:0,sc:0},nmx=function(i){return "Бригада "+(i+1)};
+  var hm=KMS[tab]>0,T={n:0,z:0,o:0,b:0,f:0,fo:0,fr:0,fm:0,fq:0,y:0,fy:0,sc:0},nmx=function(i){return bnm[i+1]?"Бригада "+(i+1)+" · "+bnm[i+1]:"Бригада "+(i+1)};
   
   A.forEach(function(a){["n","z","o","b","f","fo","fr","fm","fq","y","fy","sc"].forEach(function(q){T[q]+=a[q]})});
   C.BA={A:A,T:T,nm:nmx,NB:NB};$("brg").innerHTML="";
   // сменность строго по графику: строки «день»/«ночь» только если такие смены есть
   var hasD=false,hasN=false;C.SC.forEach(function(r){var k=key(r.d);if(k<k0||k>k1)return;if(r.sh=="д")hasD=true;else hasN=true});
-  var hd="<tr><th></th>",d1="<tr><th>день</th>",d2="<tr><th>ночь</th>",cell=function(b,t){return b?'<td class="b'+b+'" title="'+t+'">'+b+'</td>':'<td class="b0"></td>'};
-  C.days.forEach(function(d){var x=g[key(d)]||{};hd+="<th>"+p2(d.getDate())+"</th>";d1+=cell(x["д"],nmx((x["д"]||1)-1));d2+=cell(x["н"],nmx((x["н"]||1)-1))});
+  var hd="<tr><th></th>",d1="<tr><th>день</th>",d2="<tr><th>ночь</th>",cell=function(b,t,k,sh){var dr=ED.sch[edSchKey(tab,k,sh)]!==undefined;return b?'<td class="b'+b+(dr?" dr":"")+'" data-sch="1" data-t="'+tab+'" data-k="'+k+'" data-sh="'+sh+'" title="'+t+' — нажмите, чтобы сменить бригаду">'+b+'</td>':'<td class="b0'+(dr?" dr":"")+'" data-sch="1" data-t="'+tab+'" data-k="'+k+'" data-sh="'+sh+'" title="Смены нет — нажмите, чтобы поставить бригаду"></td>'};
+  C.days.forEach(function(d){var x=g[key(d)]||{};hd+="<th>"+p2(d.getDate())+"</th>";d1+=cell(x["д"],nmx((x["д"]||1)-1),key(d),"д");d2+=cell(x["н"],nmx((x["н"]||1)-1),key(d),"н")});
   $("sch").innerHTML=hd+"</tr>"+(hasD?d1+"</tr>":"")+(hasN?d2+"</tr>":"");
   $("slg").innerHTML=A.map(function(a,i){return '<span><i class="b'+(i+1)+'"></i>'+nmx(i)+'</span>'}).join("");
+  // панель правок одна на страницу: в «Производственном отчёте» её рисует render() внизу
+  var sb=$("schBar");if(sb)sb.innerHTML="";
 }
-var nzQ="",nzQv="";function nzHit(r){return !nzQ||(r.ob||"").toLowerCase().indexOf(nzQ)>=0}
+// Поиск в НЗП: по объекту и по части наименования конструкции (номенклатуры)
+var nzQ="",nzQv="";function nzHit(r){return !nzQ||(r.ob||"").toLowerCase().indexOf(nzQ)>=0||(r.n||"").toLowerCase().indexOf(nzQ)>=0}
 var AGE_N=["до 3 дней","4–7 дней","8–14 дней","15–30 дней","более 30 дней"],TYPES_AL=["Каркасы ТАЛ","Каркасы ХАЛ","Двери","Окна","Прочее"],TYPES_PV=["Завод","СМУ"],TYPES=TYPES_AL,NZ_KEEP=60,nzMode="age",nzTyp=null;
 function autoType(n){var l=String(n).toLowerCase();if(l.indexOf("каркас")>-1)return /эт\./.test(l)?TYPES[1]:TYPES[0];if(l.indexOf("двер")>-1)return TYPES[2];if(l.indexOf("окн")>-1)return TYPES[3];return TYPES[4]}
 function normType(s){var l=String(s).toLowerCase();if(l.indexOf("хал")>-1)return TYPES[1];if(l.indexOf("тал")>-1)return TYPES[0];if(l.indexOf("двер")>-1)return TYPES[2];if(l.indexOf("окн")>-1)return TYPES[3];return TYPES[4]}
@@ -309,76 +349,6 @@ function nzSnap(z,ft){var b=[0,0,0,0,0],bq=[0,0,0,0,0],bt={},tot=0,q=0,I=0,O=0,I
   return {b:b,bq:bq,bt:bt,tot:tot,q:q,I:I,O:O,IQ:IQ,OQ:OQ,io:io,ty:ty}}
 function nzIO(a){var o=[];Object.keys(a.io||{}).forEach(function(t){var x=a.io[t];if(x.im||x.om||x.iq||x.oq)o.push(t+': приход '+fmt(x.im)+' м² ('+fmtn(x.iq)+' шт.), расход '+fmt(x.om)+' м² ('+fmtn(x.oq)+' шт.)')});return o.length?'&#10;'+o.join('&#10;'):''}
 function ticks(max){var raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw)));return [1,2,5,10].map(function(k){return k*mag}).filter(function(k){return k>=raw})[0]}
-function nzp(C){
-  var nzN=tab=="pvh"?"ПВХ":"алюминий";$("nzH1").textContent="НЗП "+nzN+": склад некомплектной продукции, м²";$("nzH2").textContent="НЗП "+nzN+" по объектам на выбранную дату";
-  TYPES=tab=="pvh"?TYPES_PV:TYPES_AL;if(nzTyp&&TYPES.indexOf(nzTyp)<0)nzTyp=null;
-  var D=S[tab],Z=parseNzp(D.nzp,D.tmap,D.nom,D.obj),all=Object.keys(Z).map(Number).sort(function(a,b){return a-b}),
-    inP=all.filter(function(k){return k>=key(C.from)&&(pk!="c"||k<=key(C.to))}),
-    none=function(m){$("nzS").textContent=m;["nzC","nzF","nzT","nzO","nzB","nzD","nzY","nzW","nzM","nzTy","nzL","nzK"].forEach(function(i){$(i).innerHTML=""});$("nzU").hidden=true;return null};
-  if(!all.length)return none("Нет данных НЗП по цеху «"+NAMES[tab]+"». Загрузите ведомости по складу в блоке «Ввод данных».");
-  if(!inP.length)return none("В выбранном периоде срезов НЗП нет. Срезы есть с "+dl(Z[all[0]].d)+" по "+dl(Z[all[all.length-1]].d)+".");
-  if(nzDay===null||inP.indexOf(nzDay)<0)nzDay=inP[inP.length-1];
-  var present={};inP.forEach(function(k){Z[k].rows.forEach(function(r){present[r.t]=1})});
-  if(nzTyp&&!present[nzTyp])nzTyp=null;
-  var ft=nzTyp,St={};all.forEach(function(k){St[k]=nzSnap(Z[k],ft)});
-  var ix=all.indexOf(nzDay),prev=ix>0?all[ix-1]:null,s=St[nzDay],tl=TYPES.filter(function(t){return present[t]});
-  $("nzD").innerHTML=inP.map(function(k){return '<option value="'+k+'"'+(k==nzDay?" selected":"")+'>'+dl(Z[k].d)+'</option>'}).join("");
-  $("nzM").innerHTML="Цвет столбцов:"+[["age","по возрасту"],["type","по типу"]].map(function(m){return '<button data-nm="'+m[0]+'" aria-pressed="'+(m[0]==nzMode)+'">'+m[1]+'</button>'}).join("");
-  $("nzTy").innerHTML="Тип:"+[["","Все типы"]].concat(tl.map(function(t){return [t,t]})).map(function(m){return '<button data-nt="'+m[0]+'" aria-pressed="'+((ft||"")==m[0])+'">'+m[1]+'</button>'}).join("");
-  $("nzL").innerHTML=nzMode=="age"?AGE_N.map(function(t,j){return '<span><i class="r'+(j+1)+'"></i>'+t+'</span>'}).join(""):tl.filter(function(t){return !ft||t==ft}).map(function(t){return '<span><i class="t'+(TYPES.indexOf(t)+1)+'"></i>'+t+'</span>'}).join("");
-  $("nzS").textContent="На "+dl(Z[nzDay].d)+" на складе "+fmt(s.tot)+" м² ("+fmtn(s.q)+" шт.)"+(ft?", тип «"+ft+"»":"")+(nzQ?", объект содержит «"+nzQv+"»":"")+". За сутки: "+(prev===null?"нет предыдущего среза":(function(){var p=St[prev],dm=s.tot-p.tot,dq=s.q-p.q,sg=function(v,f){return (v>0.0005?"+":v<-0.0005?"−":"")+f(Math.abs(v))};return (s.tot>=p.tot?"прирост ":"расход ")+sg(dm,fmt)+" м² ("+sg(dq,fmtn)+" шт.) к срезу "+dl(Z[prev].d)})())+"; приход "+fmt(s.I)+" м² ("+fmtn(s.IQ)+" шт.), расход "+fmt(s.O)+" м² ("+fmtn(s.OQ)+" шт.)"+". Возраст считается от даты в серии партии до даты среза. Нажмите на столбец, чтобы выбрать дату.";
-  var d0=Z[inP[0]].d,n=Math.round((Z[inP[inP.length-1]].d-d0)/864e5)+1,days=[],i;
-  for(i=0;i<n;i++)days.push(shift(d0,i));
-  var W=640,L=48,R=10,pw=W-L-R,X=function(i){return L+pw*(i+.5)/n},bw=Math.min(48,pw/n*.64),stp=1,v,sv="",lab=n<=8?fmt:fmtn;
-  var T=24,B=26,H=250,ph=H-T-B,mx=Math.max.apply(null,inP.map(function(k){return St[k].tot}))*1.12||1,st=ticks(mx),Y=function(v){return T+ph-ph*v/mx};
-  for(v=0;v<=mx;v+=st)sv+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fmtn(v)+'</text>';
-  days.forEach(function(d,i){
-    sv+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" style="font-size:'+(n>24?7:n>16?8.5:11)+'px">'+d.getDate()+'.'+(d.getMonth()+1)+'</text>';
-    var k=key(d),a=St[k];if(!a)return;
-    var segs=nzMode=="age"?[4,3,2,1,0].map(function(j){return [a.b[j],"r"+(j+1),AGE_N[j]]}):TYPES.map(function(t,j){return [a.bt[t],"t"+(j+1),t]}),y0=Y(0),h;
-    segs.forEach(function(g){h=ph*g[0]/mx;if(h<=0)return;sv+='<rect x="'+(X(i)-bw/2)+'" y="'+(y0-h)+'" width="'+bw+'" height="'+h+'" fill="var(--'+g[1]+')" stroke="var(--sf)" stroke-width="2"/>';y0-=h});
-    if(n<=16||k==nzDay)sv+='<text x="'+X(i)+'" y="'+(y0-6)+'" text-anchor="middle" style="fill:var(--tx);font-weight:700">'+lab(a.tot)+'</text>';
-    if(k==nzDay)sv+='<rect x="'+(X(i)-bw/2-3)+'" y="'+(y0-3)+'" width="'+(bw+6)+'" height="'+(Y(0)-y0+6)+'" fill="none" stroke="var(--tx)" stroke-width="2" rx="2"/>';
-    sv+='<rect data-nd="'+k+'" x="'+(X(i)-pw/n/2)+'" y="'+T+'" width="'+(pw/n)+'" height="'+(ph+4)+'" fill="#000" fill-opacity="0" style="cursor:pointer"><title>'+show(d)+': '+fmt(a.tot)+' м² ('+fmtn(a.q)+' шт.)&#10;приход '+fmt(a.I)+' м² ('+fmtn(a.IQ)+' шт.), расход '+fmt(a.O)+' м² ('+fmtn(a.OQ)+' шт.)'+nzIO(a)+'&#10;'+segs.slice().reverse().filter(function(g){return g[0]>0}).map(function(g){return g[2]+': '+fmt(g[0])+' м²'}).join("&#10;")+'</title></rect>'});
-  $("nzC").innerHTML=sv;
-  // types table
-  var yt=s.ty,sm=0,sq=0,s7=0,s15=0,s30=0;TYPES.forEach(function(t){sm+=yt[t].m;sq+=yt[t].q;s7+=yt[t].o7;s15+=yt[t].o15;s30+=yt[t].o30});
-  $("nzY").innerHTML='<thead><tr><th>Тип</th><th>Шт.</th><th>НЗП, м²</th><th>Доля</th><th>Старше 7 дней, м²</th><th>Доля старше 7 дней</th><th>Доля старше 15 дней</th><th>Доля старше 30 дней</th></tr></thead><tbody>'+TYPES.filter(function(t){return yt[t].q>0}).map(function(t){var y=yt[t];return '<tr class="'+(t==ft?"sel":"")+'"><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--t'+(TYPES.indexOf(t)+1)+')"></i>'+t+'</td><td>'+fmtn(y.q)+'</td><td>'+fmt(y.m)+'</td><td>'+pct(y.m,sm)+'</td><td>'+fmt(y.o7)+'</td><td>'+pct(y.o7,y.m)+'</td><td>'+pct(y.o15,y.m)+'</td><td>'+pct(y.o30,y.m)+'</td></tr>'}).join("")+'<tr><td><b>Итого</b></td><td>'+fmtn(sq)+'</td><td>'+fmt(sm)+'</td><td>'+pct(sm,sm)+'</td><td>'+fmt(s7)+'</td><td>'+pct(s7,sm)+'</td><td>'+pct(s15,sm)+'</td><td>'+pct(s30,sm)+'</td></tr></tbody>';
-  // flows
-  var H2=170,T2=16,B2=24,half=(H2-T2-B2)/2,mid=T2+half,mx2=Math.max.apply(null,inP.map(function(k){return Math.max(St[k].I,St[k].O)}))*1.2||1,st2=ticks(mx2*2),Y2=function(v){return mid-half*v/mx2};
-  sv='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+mid+'" y2="'+mid+'" stroke="var(--tx)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(mid+4)+'" text-anchor="end">0</text>';
-  for(v=st2;v<=mx2;v+=st2)sv+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y2(v)+'" y2="'+Y2(v)+'" stroke="var(--ln)"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y2(-v)+'" y2="'+Y2(-v)+'" stroke="var(--ln)"/><text x="'+(L-6)+'" y="'+(Y2(v)+4)+'" text-anchor="end">'+fmtn(v)+'</text><text x="'+(L-6)+'" y="'+(Y2(-v)+4)+'" text-anchor="end">'+fmtn(v)+'</text>';
-  days.forEach(function(d,i){
-    sv+='<text x="'+X(i)+'" y="'+(H2-8)+'" text-anchor="middle" style="font-size:'+(n>24?7:n>16?8.5:11)+'px">'+d.getDate()+'.'+(d.getMonth()+1)+'</text>';
-    var a=St[key(d)];if(!a)return;var hu=half*a.I/mx2,hd=half*a.O/mx2;
-    sv+='<rect x="'+(X(i)-bw/2)+'" y="'+(mid-hu)+'" width="'+bw+'" height="'+hu+'" fill="var(--ac)"><title>'+show(d)+'&#10;приход '+fmt(a.I)+' м² ('+fmtn(a.IQ)+' шт.)&#10;расход '+fmt(a.O)+' м² ('+fmtn(a.OQ)+' шт.)'+nzIO(a)+'</title></rect><rect x="'+(X(i)-bw/2)+'" y="'+mid+'" width="'+bw+'" height="'+hd+'" fill="var(--pl)"><title>'+show(d)+'&#10;приход '+fmt(a.I)+' м² ('+fmtn(a.IQ)+' шт.)&#10;расход '+fmt(a.O)+' м² ('+fmtn(a.OQ)+' шт.)'+nzIO(a)+'</title></rect>';
-    if(n<=12)sv+='<text x="'+X(i)+'" y="'+(mid-hu-4)+'" text-anchor="middle">'+lab(a.I)+'</text><text x="'+X(i)+'" y="'+(mid+hd+12)+'" text-anchor="middle">'+lab(a.O)+'</text>'});
-  $("nzF").innerHTML=sv;
-  // oldest lots
-  var og={};Z[nzDay].rows.forEach(function(r){if(!nzHit(r)||!(r.e>0)||(ft&&r.t!==ft))return;var kk=r.lot+"\u0001"+r.n+"\u0001"+r.t+"\u0001"+r.ob,x=og[kk]||(og[kk]={lot:r.lot,n:r.n,t:r.t,ob:r.ob,age:r.age,e:0,em:0});x.e+=r.e;x.em+=r.em});
-  var rows=Object.keys(og).map(function(k){return og[k]}).sort(function(a,b){return b.age-a.age||b.em-a.em}).slice(0,10);
-  $("nzO").innerHTML='<thead><tr><th style="text-align:left">Серия партии</th><th style="text-align:left">Номенклатура</th><th style="text-align:left">Объект</th><th style="text-align:left">Тип</th><th>Возраст, дн.</th><th>Шт.</th><th>м²</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td style="text-align:left">'+r.lot.replace(/_/g," · ")+'</td><td style="text-align:left;white-space:normal;min-width:240px">'+r.n+'</td><td style="text-align:left;white-space:normal;min-width:200px">'+(r.ob||"—")+'</td><td style="text-align:left">'+r.t+'</td><td'+(r.age>=15?' class="bad"':'')+'>'+r.age+'</td><td>'+fmtn(r.e)+'</td><td>'+fmt(r.em)+'</td></tr>'}).join("")+'</tbody>';
-  // by object
-  var ob={};Z[nzDay].rows.forEach(function(r){if(!nzHit(r)||!(r.e>0)||(ft&&r.t!==ft))return;var k=r.ob||"Без объекта",x=ob[k]||(ob[k]={q:0,m:0,t:{},o7:0,o15:0,o30:0});x.q+=r.e;x.m+=r.em;x.t[r.t]=(x.t[r.t]||0)+r.em;if(r.age>=8)x.o7+=r.em;if(r.age>=15)x.o15+=r.em;if(r.age>30)x.o30+=r.em});
-  var ok=Object.keys(ob).sort(function(a,b){return ob[b].m-ob[a].m}),ot=TYPES.filter(function(t){return ok.some(function(k){return ob[k].t[t]})}),OT={q:0,m:0,t:{},o7:0,o15:0,o30:0};
-  ok.forEach(function(k){var x=ob[k];OT.q+=x.q;OT.m+=x.m;OT.o7+=x.o7;OT.o15+=x.o15;OT.o30+=x.o30;ot.forEach(function(t){OT.t[t]=(OT.t[t]||0)+(x.t[t]||0)})});
-  var orow=function(nm,x,b){var tdl=function(v){return "<td>"+(b?"<b>"+v+"</b>":v)+"</td>"};return "<tr"+(b?' style="border-top:2px solid var(--ln)"':"")+'><td style="text-align:left;white-space:normal;min-width:240px">'+(b?"<b>"+nm+"</b>":nm)+"</td>"+tdl(fmtn(x.q))+tdl(fmt(x.m))+tdl(pct(x.m,OT.m))+ot.map(function(t){return tdl(x.t[t]?fmt(x.t[t]):"—")}).join("")+tdl(fmt(x.o7))+tdl(fmt(x.o15))+tdl(fmt(x.o30))+"</tr>"};
-  $("nzB").innerHTML='<thead><tr><th style="text-align:left">Объект</th><th>Шт.</th><th>НЗП, м²</th><th>Доля</th>'+ot.map(function(t){return "<th>"+t+", м²</th>"}).join("")+'<th>Старше 7 дн., м²</th><th>Старше 15 дн., м²</th><th>Старше 30 дн., м²</th></tr></thead><tbody>'+ok.map(function(k){return orow(k,ob[k],false)}).join("")+orow("Итого",OT,true)+"</tbody>";
-  // конструкции выбранного объекта
-  var kk0=[];if(nzQ)Z[nzDay].rows.forEach(function(r){if(nzHit(r)&&r.e>0&&(!ft||r.t===ft))kk0.push(r)});
-  kk0.sort(function(a,b){return (a.ob||"")<(b.ob||"")?-1:(a.ob||"")>(b.ob||"")?1:TYPES.indexOf(a.t)-TYPES.indexOf(b.t)||(b.age||0)-(a.age||0)});
-  $("nzKH").hidden=$("nzKW").hidden=!nzQ;
-  $("nzK").innerHTML=nzQ?(kk0.length?'<thead><tr><th style="text-align:left">Объект</th><th style="text-align:left">Тип конструкции</th><th style="text-align:left">Номенклатура</th><th style="text-align:left">Серия партии</th><th>Возраст, дн.</th><th>Шт.</th><th>м²</th></tr></thead><tbody>'+kk0.slice(0,500).map(function(r){return '<tr><td style="text-align:left;white-space:normal;min-width:180px">'+(r.ob||"—")+'</td><td style="text-align:left">'+r.t+'</td><td style="text-align:left;white-space:normal;min-width:240px">'+r.n+'</td><td style="text-align:left">'+String(r.lot).replace(/_/g," · ")+'</td><td'+(r.age>=15?' class="bad"':'')+'>'+r.age+'</td><td>'+fmtn(r.e)+'</td><td>'+fmt(r.em)+'</td></tr>'}).join("")+(kk0.length>500?'<tr><td colspan="7" class="sub">Показано 500 из '+kk0.length+' строк: уточните поиск.</td></tr>':'')+'</tbody>':'<tbody><tr><td class="sub">По объекту «'+nzQv+'» на эту дату НЗП нет.</td></tr></tbody>'):"";
-  // unknown type
-  var un={};Z[nzDay].rows.forEach(function(r){if(nzHit(r)&&r.e>0&&r.t==TYPES[4]){var u=un[r.n]||(un[r.n]={q:0,m:0});u.q+=r.e;u.m+=r.em}});
-  var uk=Object.keys(un).sort(function(a,b){return un[b].m-un[a].m});
-  $("nzU").hidden=!uk.length;
-  $("nzW").innerHTML=uk.length?'<thead><tr><th class="nm">Номенклатура</th><th>Шт.</th><th>м²</th></tr></thead><tbody>'+uk.slice(0,30).map(function(k){return '<tr><td class="nm">'+k+'</td><td>'+fmtn(un[k].q)+'</td><td>'+fmt(un[k].m)+'</td></tr>'}).join("")+'</tbody>':"";
-  // by day
-  $("nzT").innerHTML='<thead><tr><th>Дата</th><th>Сейчас в НЗП, м²</th><th>Ушло, м²</th><th>Поступило, м²</th><th>Старше 7 дней</th><th>Старше 15 дней</th><th>Старше 30 дней</th></tr></thead><tbody>'+inP.map(function(k){var a=St[k];
-    return '<tr class="'+(k==nzDay?"sel":"")+'"><td>'+dl(Z[k].d)+'</td><td>'+fmt(a.tot)+'</td><td>'+fmt(a.O)+'</td><td>'+fmt(a.I)+'</td><td>'+pct(ageSum(a.b,2),a.tot)+'</td><td>'+pct(ageSum(a.b,3),a.tot)+'</td><td>'+pct(a.b[4],a.tot)+'</td></tr>'}).join("")+'</tbody>';
-  return {d:Z[nzDay].d,ft:ft,tot:s.tot,old:ageSum(s.b,2),prev:prev===null?null:Z[prev].d,delta:prev===null?null:s.tot-St[prev].tot};
-}
 function nzParseRows(rows){
   var d=null,hr=-1,ci={},i,r,A={},wh=null,ob="";
   for(i=0;i<Math.min(rows.length,40);i++){r=rows[i]||[];r.forEach(function(c){if(typeof c!=="string")return;
@@ -442,29 +412,33 @@ function ldFilled(cell){if(!cell)return false;var v=cell.v;if(v!==null&&v!==unde
   if(!f.patternType||f.patternType==="none")return false;
   var fg=f.fgColor;if(!fg)return false;var rgb=fg.rgb||"",th=fg.theme;
   if(fg.indexed!==undefined&&fg.indexed===64)return false;
+  // SheetJS подставляет в fgColor.rgb цвет темы (например D7E4BD) — это не белый, смена рабочая
   if(rgb){rgb=String(rgb).toUpperCase();if(rgb==="FFFFFFFF"||rgb==="00FFFFFF"||rgb==="00000000")return false;return true}
   if(th!==undefined)return true;
   return false}
+// Смена в графике: закрашена ячейка или в ней текст/цифра (кроме шапки «Смена N»)
+function ldWork(cell){if(!cell)return false;var v=cell.v;if(v!==null&&v!==undefined&&String(v).trim()!==""&&!LDSM.test(String(v)))return true;return ldFilled(cell)}
 // Разбор книги графика: листы → цех (АЛ/ПВХ), строки → {d,sh,b}
 function ldSched(wb){
-  var out={kind:"sched",sheets:[],name:"",warn:[]},any=false;
+  var out={kind:"sched",sheets:[],name:"",warn:[],names:{}};
   wb.SheetNames.forEach(function(sn){
     var ws=wb.Sheets[sn],rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null}),hdr=-1;
     for(var i=0;i<Math.min(rows.length,20)&&hdr<0;i++){var r=rows[i]||[];for(var j=0;j<r.length;j++)if(LDSM.test(String(r[j]||""))){hdr=i;break}}
     if(hdr<0)return;
-    var cols=[];(rows[hdr]||[]).forEach(function(v,j){var m=LDSM.exec(String(v||""));if(m)cols.push({c:j,b:+m[1]})});
+    var cols=[];(rows[hdr]||[]).forEach(function(v,j){var m=LDSM.exec(String(v||""));if(m)cols.push({c:j,b:+m[1],nm:String(v||"").split(/\r?\n/).slice(1).join(" ").trim()})});
     if(!cols.length)return;
-    var list=[],bad=0;
-    for(var k=hdr+1;k<rows.length;k++){var r=rows[k]||[],m=LDSH.exec(String(r[0]||""));if(!m)continue;
-      var d=m[1]+"."+m[2]+"."+m[3],sh=/ночь/i.test(m[4])?"н":"д",hit=[];
-      cols.forEach(function(cc){var addr=XLSX.utils.encode_cell({r:k,c:cc.c});if(ldFilled(ws[addr]))hit.push(cc.b)});
+    cols.forEach(function(cc){if(cc.nm)out.names[cc.b]=cc.nm});
+    var list=[],bad=0,yr=ldSchedYear(sn);
+    for(var k=hdr+1;k<rows.length;k++){var r=rows[k]||[],m=LDSH.exec(String(r[0]||""))||LDSH2.exec(String(r[0]||""));if(!m)continue;
+      var d=m[1]+"."+m[2]+"."+(m[3]||yr),sh=/ночь/i.test(m[4])?"н":"д",hit=[];
+      cols.forEach(function(cc){var addr=XLSX.utils.encode_cell({r:k,c:cc.c});if(ldWork(ws[addr]))hit.push(cc.b)});
       if(hit.length>1){bad++;return}
       if(hit.length==1)list.push({d:d,sh:sh,b:hit[0]})}
     if(bad)out.warn.push(sn+": строк с несколькими закрашенными ячейками — "+bad+" (пропущены)");
     if(!list.length){out.warn.push(sn+": закрашенных смен не найдено");return}
     var t=/АЛ|Алюм/i.test(sn)?"alu":/ПВХ/i.test(sn)?"pvh":"";
-    out.sheets.push({sheet:sn,t:t,rows:list});any=true});
-  if(!any)return null;
+    out.sheets.push({sheet:sn,t:t,rows:list});});
+  if(!out.sheets.length)return null;
   // один лист без явного цеха → применяется к обоим цехам
   if(out.sheets.length==1&&!out.sheets[0].t)out.sheets[0].t="both";
   out.sheets.forEach(function(s){if(!s.t){s.t="both";out.warn.push(s.sheet+": цех не распознан по имени листа — применён к АЛ и ПВХ")}});
@@ -541,11 +515,251 @@ function ldFactLine(t,it,y){var b=1,sc=parseSched(S[t].sched).filter(function(r)
 function ldOld(t,it){var l=String(S[t].fact||"").split("\n").filter(function(x){var c=x.split(";");return c[0]==it.d&&c[1]==it.sh})[0];return l?num(l.split(";")[5]):0}
 function ldApplyFact(t,line){var d=pdate(line.split(";")[0]),sh=line.split(";")[1],o=key(d)*2+(sh=="н"?1:0),ls=String(S[t].fact||"").split("\n").filter(function(x){var c=x.split(";"),dd=pdate(c[0]);return x&&dd&&!(key(dd)*2+(/^\s*н/i.test(c[1])?1:0)==o)});ls.push(line);
   ls.sort(function(a,b){var ca=a.split(";"),cb=b.split(";"),oa=key(pdate(ca[0]))*2+(ca[1]=="н"?1:0),ob=key(pdate(cb[0]))*2+(cb[1]=="н"?1:0);return oa-ob});S[t].fact=ls.join("\n")}
+// что из загруженных файлов уже есть в базе: смены, срезы НЗП, график бригад
+function ldDup(){
+  var o={sh:[],nz:[],sc:[]},seen={};
+  LD.items.forEach(function(x){
+    if(x.kind=="shift"){var k=x.d+x.sh;if(seen[k])return;seen[k]=1;
+      var f=String(S.alu.fact||"").split("\n").concat(String(S.pvh.fact||"").split("\n")).some(function(l){var c=l.split(";");return c[0]==x.d&&c[1]==x.sh});
+      var b=Object.keys(BRK).some(function(id){var v=BRK[id];return v&&v.d==x.d&&v.sh==x.sh});
+      if(f||b)o.sh.push(x.d+(x.sh=="д"?" день":" ночь"))}
+    else if(x.kind=="nzp"){var k2=key(x.z.d);if(seen["n"+k2])return;seen["n"+k2]=1;
+      var has=["alu","pvh"].some(function(t){return String(S[t].nzp||"").split(/\r?\n/).some(function(l){var d=pdate(l.split(";")[0]);return d&&key(d)==k2})});
+      if(has)o.nz.push(dl(x.z.d))}
+    else if(x.kind=="sched"){x.sheets.forEach(function(s){var tgt=s.t=="both"?["alu","pvh"]:[s.t];
+      tgt.forEach(function(t){var cur={};String(S[t].sched||"").split(/\r?\n/).forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(d)cur[key(d)+(/^\s*н/i.test(c[1]||"")?"н":"д")]=+c[2]||1});
+        var n=s.rows.filter(function(r){return cur[key(pdate(r.d))+r.sh]!==undefined}).length;
+        if(n)o.sc.push(NAMES[t]+": "+n+" смен")})})}
+  });
+  return o}
+function ldDupText(o){
+  var L=[];
+  if(o.sh.length)L.push("смены "+o.sh.join(", "));
+  if(o.nz.length)L.push("срезы НЗП на "+o.nz.join(", "));
+  if(o.sc.length)L.push("график бригад ("+o.sc.join("; ")+")");
+  return L.join("; ")}
+// откат последней записи из «Загрузки 1С»: что записано и когда (документ undo/last)
+function ldUndoInfo(u0){var u=u0||UNDO;if(!u||!u.at)return "";
+  var d=new Date(u.at),z=function(n){return (n<10?"0":"")+n};
+  return (u.by?u.by+", ":"")+z(d.getDate())+"."+z(d.getMonth()+1)+"."+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes())+" — "+(u.msg||"запись")}
+function ldUndo(){
+  var u=UNDO;if(!u||!u.at){ldMsg("Отменять нечего: последней записи из «Загрузки 1С» нет.");return}
+  if(!nzDb){ldMsg("База недоступна.");return}
+  if(edN()){ldMsg("Сначала сохраните или отмените правки в таблицах.");return}
+  if(!confirm("Отменить последнюю запись?\n\n"+ldUndoInfo()+"\n\nДанные вернутся к состоянию до этой записи. Если после неё что-то меняли вручную, эти правки тоже будут отменены."))return;
+  var ok=ldMsg;
+  // сбрасываем кэш срезов НЗП: иначе nzApply() соберёт S[t].nzp из nzDocs, где ещё лежат отменённые срезы
+  nzSaved={};
+  ldRestore(u.docs).then(function(){return ldLogDel()}).then(function(){
+    UNDO=null;UNDO_H=[];try{localStorage.removeItem("prod-dash-undo")}catch(e){}
+    ok("Последняя запись отменена: данные вернулись к прежним значениям.");renderLoad();ldReload()}).catch(function(e){
+    ok("Не удалось отменить: "+((e&&e.message)||"нужны права на запись")+". Обновите страницу и повторите.")})}
+// вернуть документы к прежнему виду по списку {c,i,d,del}: del — удалить, иначе записать d
+function ldRestore(docs){var jobs=[];
+  (docs||[]).forEach(function(x){jobs.push(function(){return x.del?dbDel(x.c,x.i):dbPut(x.c,x.i,x.d)})});
+  return jobs.reduce(function(p,j){return p.then(j)},Promise.resolve())}
+// снимок «до» и список документов для отката: что появилось — удалить, что изменилось — вернуть прежнее
+function ldDiff(before,after){var docs=[];
+  Object.keys(after).forEach(function(k){var x=after[k],b=before[k];if(!b)docs.push({c:x.c,i:x.i,d:null,del:true});else if(JSON.stringify(b.d)!==JSON.stringify(x.d))docs.push({c:x.c,i:x.i,d:b.d,del:false})});
+  Object.keys(before).forEach(function(k){if(!after[k]){var b=before[k];docs.push({c:b.c,i:b.i,d:b.d,del:false})}});
+  return docs}
+function ldMap(snap){var o={};snap.forEach(function(x){o[x.c+"/"+x.i]=x});return o}
+// запись в журнал отката: undo/last — последняя запись, undo/h1…hN — история (пункт 4)
+var UNDO_N=20;
+function ldLog(u){UNDO=u;try{if(u)localStorage.setItem("prod-dash-undo",JSON.stringify(u));else localStorage.removeItem("prod-dash-undo")}catch(e){}
+  // история в памяти сдвигается сразу: иначе при двух записях подряд вторая перезапишет h1 первой
+  UNDO_H=[u].concat(UNDO_H.filter(function(x){return x&&x.at})).slice(0,UNDO_N);
+  var jobs=[function(){return dbPut("undo","last",u).catch(function(){})}];
+  for(var i=1;i<=UNDO_N;i++)jobs.push((function(i){return function(){var v=UNDO_H[i-1];return v?dbPut("undo","h"+i,v).catch(function(){}):dbDel("undo","h"+i).catch(function(){})}})(i));
+  return jobs.reduce(function(p,j){return p.then(j)},Promise.resolve())}
+function ldLogDel(){var jobs=[function(){return dbDel("undo","last").catch(function(){})}];
+  for(var i=1;i<=UNDO_N;i++)jobs.push((function(i){return function(){return dbDel("undo","h"+i).catch(function(){})}})(i));
+  return jobs.reduce(function(p,j){return p.then(j)},Promise.resolve())}
+// откат записи из истории (пункт 4): возвращаем документы к состоянию до неё и убираем её из журнала
+function ldUndoAt(i){
+  var u=UNDO_H[i];if(!u||!u.at){ldMsg("Запись истории не найдена.");return}
+  if(!nzDb){ldMsg("База недоступна.");return}
+  if(edN()){ldMsg("Сначала сохраните или отмените правки в таблицах.");return}
+  if(!confirm("Отменить запись из истории?\n\n"+ldUndoInfo(u)+"\n\nДанные вернутся к состоянию до этой записи. Если после неё что-то меняли, эти правки тоже будут отменены."))return;
+  nzSaved={};
+  ldRestore(u.docs).then(function(){
+    UNDO_H=UNDO_H.filter(function(x){return x!==u});
+    var jobs=[function(){return dbDel("undo","last").catch(function(){})}];
+    for(var j=1;j<=UNDO_N;j++)jobs.push((function(j){return function(){var v=UNDO_H[j-1];return v?dbPut("undo","h"+j,v).catch(function(){}):dbDel("undo","h"+j).catch(function(){})}})(j));
+    return jobs.reduce(function(p,j2){return p.then(j2)},Promise.resolve())}).then(function(){
+    UNDO=null;try{localStorage.removeItem("prod-dash-undo")}catch(e){}
+    ldMsg("Запись отменена: "+ldUndoInfo(u)+". Данные вернулись к прежним значениям.");renderLoad();ldReload()}).catch(function(e){
+    ldMsg("Не удалось отменить: "+((e&&e.message)||"нужны права на запись")+". Обновите страницу и повторите.")})}
+function ldHistBlock(){
+  var H=UNDO_H.filter(function(u){return u&&u.at});
+  var h='<h3>История записей</h3><p class="sub">Последние '+UNDO_N+' записей в базу (загрузка файлов, правки в таблицах, удаление дат). Любую можно отменить — данные вернутся к состоянию до неё.</p>';
+  if(!H.length)return h+'<p class="sub">Записей пока нет.</p>';
+  return h+'<div class="x"><table><thead><tr><th class="l">Когда</th><th class="l">Что</th><th>Документов</th><th></th></tr></thead><tbody>'+H.map(function(u){
+    return '<tr><td class="l">'+ldUndoInfo(u)+'</td><td class="l" style="white-space:normal;min-width:240px">'+(u.msg||"запись")+'</td><td>'+((u.docs||[]).length)+'</td><td><button data-ldundo="'+UNDO_H.indexOf(u)+'">Отменить</button></td></tr>'}).join("")+'</tbody></table></div>'}
+// список загруженных дат: смены, срезы НЗП, график бригад — с правкой и удалением (пункт 3)
+function ldDates(){
+  var o={},add=function(k,d,sh){var x=o[k]||(o[k]={k:k,d:d,sh:{},nz:{},sc:{}});if(sh)x.sh[sh]=1;return x};
+  ["alu","pvh"].forEach(function(t){
+    String(S[t].fact||"").split(/\r?\n/).forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(!d)return;var x=add(key(d),d);x.sh[/^\s*н/i.test(c[1]||"")?"н":"д"]=1});
+    parseSched(S[t].sched).forEach(function(r){var x=add(key(r.d),r.d);x.sc[r.sh]=1});
+    String(S[t].nzp||"").split(/\r?\n/).forEach(function(l){var d=pdate(l.split(";")[0]);if(!d)return;var x=add(key(d),d);x.nz[t]=1})});
+  Object.keys(BRK).forEach(function(id){var v=BRK[id];if(!v||!v.d)return;var d=pdate(v.d);if(!d)return;var x=add(key(d),d);x.sh[v.sh]=1});
+  return Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return b.k-a.k})}
+function ldDateRow(x){
+  var td=function(v,c){return '<td'+(c?' class="'+c+'"':'')+'>'+v+'</td>'},sh=[];
+  if(x.sh["д"])sh.push("день");if(x.sh["н"])sh.push("ночь");
+  var nz=["alu","pvh"].filter(function(t){return x.nz[t]}).map(function(t){return NAMES[t]}).join(", ");
+  var sc=["alu","pvh"].filter(function(t){return x.sc[t]}).map(function(t){return NAMES[t]}).join(", ");
+  return '<tr><td class="l">'+dl(x.d)+'</td>'+td(sh.length?sh.join(", "):"—",sh.length?"":"sub")+td(nz||"—",nz?"":"sub")+td(sc||"—",sc?"":"sub")+
+    td('<button data-lded="'+x.k+'" title="Открыть этот день в таблицах для правки">Изменить</button> <button data-lddel="'+x.k+'" title="Удалить данные за этот день">Удалить</button>')+'</tr>'}
+function ldDatesBlock(){
+  var L=ldDates(),h='<h3>Загруженные даты</h3><p class="sub">Что уже есть в базе по дням: смены (факт), срезы НЗП и график бригад. «Изменить» открывает день в таблицах, «Удалить» убирает данные за день — отменить можно кнопкой «Отменить последнюю запись».</p>';
+  if(!L.length)return h+'<p class="sub">В базе пока нет данных по дням.</p>';
+  var n=Math.min(L.length,60);
+  h+='<div class="x"><table><thead><tr><th class="l">Дата</th><th>Смены</th><th>НЗП</th><th>График</th><th></th></tr></thead><tbody>'+L.slice(0,n).map(ldDateRow).join("")+'</tbody></table></div>';
+  if(L.length>n)h+='<p class="sub">Показаны последние '+n+' дат из '+L.length+'.</p>';
+  return h}
+// «Изменить»: открываем этот день в «Отчёте ДД» (таблицы смен) или в НЗП, если смен нет
+function ldEdit(k){
+  var x=ldDates().filter(function(y){return y.k==k})[0];if(!x)return;
+  var hasSh=x.sh["д"]||x.sh["н"],hasNz=x.nz.alu||x.nz.pvh;
+  if(hasSh){RP={f:iso(x.d),fs:"д",t:iso(x.d),ts:"н"};view="day";render();
+    var d=document.querySelector("details.ddx");if(d)d.open=true;
+    var s=document.querySelector("#dayV section.p.dys");if(s)s.scrollIntoView({block:"start"});return}
+  if(hasNz){RS=x.nz.pvh?"pvh":"alu";nzDay=k;view="nz";render();
+    var s2=document.querySelector("#dayV section.p.dys");if(s2)s2.scrollIntoView({block:"start"});return}
+  RS="pvh";view="shop";render()}
+// «Удалить»: убираем из S смены, срезы НЗП и график за день, пишем в базу с записью в журнал отката
+function ldDel(k){
+  var x=ldDates().filter(function(y){return y.k==k})[0];if(!x)return;
+  var what=[];if(x.sh["д"]||x.sh["н"])what.push("смены");if(x.nz.alu||x.nz.pvh)what.push("срезы НЗП");if(x.sc.alu||x.sc.pvh)what.push("график бригад");
+  if(!nzDb){ldMsg("База недоступна.");return}
+  if(edN()){ldMsg("Сначала сохраните или отмените правки в таблицах.");return}
+  if(LD.items&&LD.items.length){ldMsg("Сначала запишите или очистите выбранные файлы.");return}
+  if(!confirm("Удалить данные за "+dl(x.d)+"?\n\nБудут удалены: "+what.join(", ")+".\n\nОтменить можно кнопкой «Отменить последнюю запись»."))return;
+  var before=ldMap(ldSnap()),msg=[];
+  ["alu","pvh"].forEach(function(t){
+    var f=String(S[t].fact||"").split(/\r?\n/).filter(function(l){var d=pdate(l.split(";")[0]);return l&&!(d&&key(d)==k)});
+    if(f.length!==String(S[t].fact||"").split(/\r?\n/).filter(function(l){return l}).length){S[t].fact=f.join("\n");msg.push("смены "+NAMES[t])}
+    var s=parseSched(S[t].sched).filter(function(r){return key(r.d)!=k});
+    if(s.length!==parseSched(S[t].sched).length){S[t].sched=s.map(function(r){return dl(r.d)+";"+r.sh+";"+r.b}).join("\n");msg.push("график "+NAMES[t])}
+    var z=String(S[t].nzp||"").split(/\r?\n/).filter(function(l){var d=pdate(l.split(";")[0]);return l&&!(d&&key(d)==k)});
+    if(z.length!==String(S[t].nzp||"").split(/\r?\n/).filter(function(l){return l}).length){S[t].nzp=z.join("\n");msg.push("НЗП "+NAMES[t])}});
+  if(!msg.length){ldMsg("За "+dl(x.d)+" удалять нечего.");return}
+  var docs=ldDiff(before,ldMap(ldSnap()));
+  nzSaved={};
+  ldMsg("Удаляю…");
+  nzSave().then(function(){return dbPut("state","main",nzStrip())}).then(function(){
+    var u={at:new Date().toISOString(),by:(window.SPK_USER||""),msg:"удаление за "+dl(x.d)+": "+msg.join(", "),docs:docs};
+    return ldLog(u)}).then(function(){
+    ldMsg("Удалено за "+dl(x.d)+": "+msg.join(", ")+". Отменить можно кнопкой «Отменить последнюю запись».");renderLoad();edReload()}).catch(function(e){
+    ldMsg("Не удалось удалить: "+((e&&e.message)||"нужны права на запись")+". Обновите страницу и повторите.")})}
+// сообщение в «Загрузке 1С»: если вкладка не открыта, показываем его в панели правок
+function ldMsg(m){var e=$("ldSt");if(e)e.textContent=m;else{ED.msg=m;render()}}
+/* ===== Пункт 7: копирование среза НЗП, массовое удаление за период, экспорт в текстовый формат ===== */
+// дата из поля ввода (YYYY-MM-DD) → объект Date; пустое поле → null
+function ldDate(id){var e=$(id);if(!e||!e.value)return null;return pdate(e.value)}
+// срез НЗП цеха на дату: строки из S[t].nzp (с учётом черновика правок)
+function ldNzLines(t,k){return edNzLines(t,k)}
+// «Копировать срез»: строки НЗП с одной даты переносим на другую (дата в первой колонке меняется)
+function ldNzCopy(){
+  var t=$("ldcT")?$("ldcT").value:"",from=ldDate("ldcF"),to=ldDate("ldcG"),st=$("ldcSt");
+  var say=function(m){if(st)st.textContent=m};
+  if(!t||!from||!to){say("Выберите цех и обе даты.");return}
+  if(key(from)==key(to)){say("Даты совпадают: выберите другую дату.");return}
+  if(edN()){say("Сначала сохраните или отмените правки в таблицах.");return}
+  if(!nzDb){say("База недоступна.");return}
+  if(LD.items&&LD.items.length){say("Сначала запишите или очистите выбранные файлы.");return}
+  var src=ldNzLines(t,key(from));
+  if(!src.length){say("На "+dl(from)+" у цеха «"+NAMES[t]+"» нет среза НЗП — копировать нечего.");return}
+  var dst=ldNzLines(t,key(to));
+  if(dst.length&&!confirm("На "+dl(to)+" у цеха «"+NAMES[t]+"» уже есть срез НЗП ("+dst.length+" строк).\n\nОн будет заменён копией среза на "+dl(from)+" ("+src.length+" строк).\n\nПродолжить?")){say("Копирование отменено.");return}
+  var before=ldMap(ldSnap()),lines=src.map(function(l){var c=l.split(";");c[0]=dl(to);return c.join(";")});
+  edNzSet(t,key(to),lines);
+  var docs=ldDiff(before,ldMap(ldSnap()));
+  nzSaved={};say("Копирую…");
+  nzSave().then(function(){return dbPut("state","main",nzStrip())}).then(function(){
+    return ldLog({at:new Date().toISOString(),by:(window.SPK_USER||""),msg:"копирование среза НЗП "+NAMES[t]+" с "+dl(from)+" на "+dl(to)+" ("+lines.length+" строк)",docs:docs})}).then(function(){
+    say("Срез НЗП "+NAMES[t]+" скопирован с "+dl(from)+" на "+dl(to)+": "+lines.length+" строк. Отменить можно кнопкой «Отменить последнюю запись».");renderLoad();edReload()}).catch(function(e){
+    say("Не удалось скопировать: "+((e&&e.message)||"нужны права на запись")+". Обновите страницу и повторите.")})}
+// «Удалить за период»: убираем смены, срезы НЗП и график бригад за выбранные даты (включительно)
+function ldDelRange(){
+  var f=ldDate("ldrF"),t2=ldDate("ldrG"),st=$("ldrSt"),say=function(m){if(st)st.textContent=m};
+  if(!f||!t2){say("Выберите обе даты периода.");return}
+  if(key(f)>key(t2)){say("Дата начала позже даты конца.");return}
+  if(edN()){say("Сначала сохраните или отмените правки в таблицах.");return}
+  if(!nzDb){say("База недоступна.");return}
+  if(LD.items&&LD.items.length){say("Сначала запишите или очистите выбранные файлы.");return}
+  var kf=key(f),kt=key(t2),inR=function(k){return k>=kf&&k<=kt},what={sh:[],nz:[],sc:[]},days={};
+  ["alu","pvh"].forEach(function(t){
+    String(S[t].fact||"").split(/\r?\n/).forEach(function(l){var d=pdate(l.split(";")[0]);if(d&&inR(key(d))){what.sh.push(NAMES[t]);days[key(d)]=1}});
+    parseSched(S[t].sched).forEach(function(r){if(inR(key(r.d))){what.sc.push(NAMES[t]);days[key(r.d)]=1}});
+    String(S[t].nzp||"").split(/\r?\n/).forEach(function(l){var d=pdate(l.split(";")[0]);if(d&&inR(key(d))){what.nz.push(NAMES[t]);days[key(d)]=1}})});
+  var nd=Object.keys(days).length;
+  if(!nd){say("За "+dl(f)+" – "+dl(t2)+" удалять нечего.");return}
+  var uniq=function(a){var o={};a.forEach(function(x){o[x]=1});return Object.keys(o)};
+  var parts=[];if(what.sh.length)parts.push("смены ("+uniq(what.sh).join(", ")+")");if(what.nz.length)parts.push("срезы НЗП ("+uniq(what.nz).join(", ")+")");if(what.sc.length)parts.push("график бригад ("+uniq(what.sc).join(", ")+")");
+  if(!confirm("Удалить данные за "+dl(f)+" – "+dl(t2)+" ("+nd+" дат)?\n\nБудут удалены: "+parts.join("; ")+".\n\nОтменить можно кнопкой «Отменить последнюю запись».")){say("Удаление отменено.");return}
+  var before=ldMap(ldSnap());
+  ["alu","pvh"].forEach(function(t){
+    S[t].fact=String(S[t].fact||"").split(/\r?\n/).filter(function(l){var d=pdate(l.split(";")[0]);return l&&!(d&&inR(key(d)))}).join("\n");
+    S[t].sched=parseSched(S[t].sched).filter(function(r){return !inR(key(r.d))}).map(function(r){return dl(r.d)+";"+r.sh+";"+r.b}).join("\n");
+    S[t].nzp=String(S[t].nzp||"").split(/\r?\n/).filter(function(l){var d=pdate(l.split(";")[0]);return l&&!(d&&inR(key(d)))}).join("\n")});
+  var docs=ldDiff(before,ldMap(ldSnap()));
+  nzSaved={};say("Удаляю…");
+  nzSave().then(function(){return dbPut("state","main",nzStrip())}).then(function(){
+    return ldLog({at:new Date().toISOString(),by:(window.SPK_USER||""),msg:"удаление за период "+dl(f)+" – "+dl(t2)+" ("+nd+" дат): "+parts.join("; "),docs:docs})}).then(function(){
+    say("Удалено за "+dl(f)+" – "+dl(t2)+": "+nd+" дат. Отменить можно кнопкой «Отменить последнюю запись».");renderLoad();edReload()}).catch(function(e){
+    say("Не удалось удалить: "+((e&&e.message)||"нужны права на запись")+". Обновите страницу и повторите.")})}
+// экспорт в текстовый формат ввода: те же строки, что в полях «Ввод данных» и в документах базы
+function ldExpText(){
+  var f=ldDate("ldxF"),t2=ldDate("ldxG"),st=$("ldxSt"),say=function(m){if(st)st.textContent=m};
+  if(!f||!t2){say("Выберите обе даты периода.");return}
+  if(key(f)>key(t2)){say("Дата начала позже даты конца.");return}
+  var kf=key(f),kt=key(t2),inR=function(k){return k>=kf&&k<=kt},o=[],add=function(s){if(s)o.push(s)},cnt={fact:0,sched:0,nzp:0,brk:0};
+  var chk=function(id){var e=$(id);return !e||e.checked};
+  add("# Дашборд СПК: данные за "+dl(f)+" – "+dl(t2)+" (выгрузка "+dl(today())+")");
+  add("# Формат строк — как в блоке «Ввод данных» и в «Загрузке 1С»: строки можно вставить обратно в поля.");
+  ["alu","pvh"].forEach(function(t){
+    var nm=NAMES[t],fact=String(S[t].fact||"").split(/\r?\n/).filter(function(l){var d=pdate(l.split(";")[0]);return l&&d&&inR(key(d))});
+    var sch=parseSched(S[t].sched).filter(function(r){return inR(key(r.d))}).map(function(r){return dl(r.d)+";"+r.sh+";"+r.b});
+    var nz=String(S[t].nzp||"").split(/\r?\n/).filter(function(l){var d=pdate(l.split(";")[0]);return l&&d&&inR(key(d))});
+    var M=nomMap(S[t].nom),OM=nomMap(S[t].obj);
+    add("");add("## "+nm);
+    if(chk("ldxF")){add("### Факт по сменам: дата; д/н; бригада; основное пр-во, м²; РСУ, н/ч; явка"+(t=="alu"?"; москитные сетки, шт.":""));fact.forEach(function(l){add(l);cnt.fact++})}
+    if(chk("ldxS")){add("### График бригад: дата; д/н; бригада");sch.forEach(function(l){add(l);cnt.sched++})}
+    if(chk("ldxN")){add("### НЗП: дата; серия партии; номенклатура; объект; шт.; м²; приход шт.; приход м²; расход шт.; расход м²");
+      nz.forEach(function(l){var c=l.split(";");c[2]=M[c[2]]!==undefined?M[c[2]]:c[2];c[3]=c[3]?(OM[c[3]]!==undefined?OM[c[3]]:c[3]):"";add(c.join(";"));cnt.nzp++})}
+    if(chk("ldxB")){var bl=[];Object.keys(BRK).forEach(function(id){var v=BRK[id];if(!v||!v.d||v.t!=t)return;var d=pdate(v.d);if(!d||!inR(key(d)))return;bl.push({d:d,sh:v.sh,l:v.l})});
+      bl.sort(function(a,b){return key(a.d)*2+(a.sh=="н"?1:0)-(key(b.d)*2+(b.sh=="н"?1:0))});
+      add("### Разбивка факта по ССЗ (бригады): дата; д/н; «название|дата ССЗ|м²» — по строке на смену");
+      bl.forEach(function(x){add(dl(x.d)+";"+x.sh+";"+String(x.l||"").split("\n").filter(function(q){return q}).join(" | "));cnt.brk++})}})
+  var txt=o.join("\r\n");
+  var name="Дашборд СПК данные "+iso(f)+"–"+iso(t2)+".txt";
+  var fin=function(){say("Выгружено: факт "+cnt.fact+", график "+cnt.sched+", НЗП "+cnt.nzp+", разбивка "+cnt.brk+" строк.")};
+  try{
+    var u=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);fin()
+  }catch(e){say("Не удалось сохранить файл: "+((e&&e.message)||e))}}
+// блок «Копирование, удаление и выгрузка» в «Загрузке 1С»
+function ldToolsBlock(){
+  var L=ldDates(),last=L.length?L[0].d:today(),prev=L.length>1?L[1].d:shift(last,-1),first=L.length?L[L.length-1].d:shift(last,-30);
+  var dIn=function(id,v){return '<input type="date" id="'+id+'" value="'+iso(v)+'">'};
+  var tSel=function(id){return '<select id="'+id+'">'+Object.keys(NAMES).map(function(t){return '<option value="'+t+'">'+NAMES[t]+'</option>'}).join("")+'</select>'};
+  var chk=function(id,lab,on){return '<label class="chkbox"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'> '+lab+'</label>'};
+  return '<h3>Копирование, удаление и выгрузка</h3>'+
+    '<p class="sub">Копирование среза НЗП переносит строки склада с одной даты на другую (например, с прошлого дня на новый). Удаление за период убирает смены, срезы НЗП и график бригад за выбранные даты. Выгрузка сохраняет данные в текстовом формате ввода — строки можно вставить обратно в поля «Ввод данных» или в файл. Любую запись можно отменить кнопкой «Отменить последнюю запись».</p>'+
+    '<div class="ldl"><b>Копировать срез НЗП</b>'+tSel("ldcT")+'<label>с '+dIn("ldcF",prev)+'</label><label>на '+dIn("ldcG",last)+'</label><button id="ldcGo">Копировать</button><span id="ldcSt" class="sub"></span></div>'+
+    '<div class="ldl"><b>Удалить за период</b><label>с '+dIn("ldrF",first)+'</label><label>по '+dIn("ldrG",last)+'</label><button id="ldrGo">Удалить</button><span id="ldrSt" class="sub"></span></div>'+
+    '<div class="ldl"><b>Выгрузить в текстовый формат</b><label>с '+dIn("ldxF",first)+'</label><label>по '+dIn("ldxG",last)+'</label>'+
+      chk("ldxF","факт",true)+chk("ldxS","график",true)+chk("ldxN","НЗП",true)+chk("ldxB","разбивка по ССЗ",true)+
+      '<button id="ldxGo">Скачать .txt</button><span id="ldxSt" class="sub"></span></div>'}
 function ldLast(){var n=nowMsk(),d=today(),sh="н";if(!done(d,"н",n)){sh="д";if(!done(d,"д",n)){d=shift(d,-1);sh="н"}}return {d:d,sh:sh}}
 function renderLoad(){
   $("tabs").innerHTML=tabsH();$("fvs").innerHTML="";var h='<section class="p dys"><h2>Загрузка отчётов 1С</h2><p class="sub">Выберите или перетащите файлы: «Выпуск продукции» (по смене), «Ведомость по товарам на складах» (НЗП), «Анализ выполнения ССЗ». Тип файла определяется сам. Ничего не записывается, пока вы не нажмёте «Записать в базу».</p>'+
    '<label class="up" id="ldz" style="display:block;border:2px dashed var(--ln);border-radius:8px;padding:22px;text-align:center;cursor:pointer">Перетащите файлы сюда или нажмите, чтобы выбрать<input id="ldf" type="file" accept=".xlsx,.xls" multiple hidden></label>';
-  var its=LD.items;if(!its.length){h+=(LD.log?'<p class="sub">'+LD.log+'</p>':'')+'</section>';$("dayV").innerHTML=h;return}
+  var its=LD.items;if(!its.length){var un0=ldUndoInfo();
+    h+=(LD.log?'<p class="sub">'+LD.log+'</p>':'')+'<div class="dyc"><button id="ldUndo"'+(un0?"":" disabled")+'>Отменить последнюю запись</button><span id="ldSt" class="sub"></span></div>'+
+      (un0?'<p class="sub">Последняя запись: '+un0+' — можно отменить, вернув прежние данные.</p>':'')+ldDatesBlock()+ldHistBlock()+ldToolsBlock()+'</section>';$("dayV").innerHTML=h;return}
   h+='<p class="sub">Загружено: '+its.map(function(x){return x.kind=="shift"?"смена "+x.d+(x.sh=="д"?" день":" ночь"):x.kind=="nzp"?"НЗП "+dl(x.z.d):x.kind=="sched"?"график бригад ("+x.name+")":"Анализ ССЗ"}).join(", ")+'. Новые файлы добавляются к уже выбранным.</p>';
   var td=function(v,c){return '<td'+(c?' class="'+c+'"':'')+'>'+v+'</td>'};
   var sh=its.filter(function(x){return x.kind=="shift"}).sort(function(a,b){return key(pdate(a.d))*2+(a.sh=="н")-key(pdate(b.d))*2-(b.sh=="н")});
@@ -553,7 +767,9 @@ function renderLoad(){
     var fa=ldFactLine("alu",it),fp=ldFactLine("pvh",it),ok=Math.abs(it.alu.sum-it.alu.o)<0.01&&Math.abs(it.pvh.sum-it.pvh.o)<0.01;it.idx=i;
     return '<tr>'+td(it.d+" "+(it.sh=="д"?"день":"ночь"),"l")+td(fmt(it.alu.o))+td(fmt(it.alu.r))+td(fmtn(it.mq))+td(fmt(it.pvh.o))+td(fmt(it.pvh.r))+td(fa.has?fa.line.split(";")[2]:"нет в графике",fa.has?"":"bad")+
      td('<input id="ya'+i+'" type="text" size="4" value="'+ldOld("alu",it)+'">')+td('<input id="yp'+i+'" type="text" size="4" value="'+ldOld("pvh",it)+'">')+td(ok?"разбивка сходится":"разбивка не сходится",ok?"ok":"bad")+'</tr>'}).join("")+'</tbody></table></div>'}
-  var nz=its.filter(function(x){return x.kind=="nzp"});if(nz.length)h+='<h3>НЗП</h3><p class="sub">'+nz.map(function(x){var c={alu:0,pvh:0,oth:[]};Object.keys(x.z.W).forEach(function(n){var t=/алюмин|(^|\s)АЛ(\s|$)/i.test(n)?"alu":/пвх/i.test(n)?"pvh":"";if(t)c[t]+=x.z.W[n].length;else c.oth.push(n)});return x.name+" — срез на "+dl(x.z.d)+": строк АЛ "+c.alu+", ПВХ "+c.pvh+(c.oth.length?' <b class="bad">не распознан склад: '+c.oth.join(", ")+' (не будет записан)</b>':"")}).join("<br>")+'</p>';
+  var nz=its.filter(function(x){return x.kind=="nzp"});if(nz.length)h+='<h3>НЗП</h3><p class="sub">'+nz.map(function(x){var c={alu:0,pvh:0,oth:[]};Object.keys(x.z.W).forEach(function(n){var t=/алюмин|(^|\s)АЛ(\s|$)/i.test(n)?"alu":/пвх/i.test(n)?"pvh":"";if(t)c[t]+=x.z.W[n].length;else c.oth.push(n)});
+    var has=["alu","pvh"].some(function(t){return String(S[t].nzp||"").split(/\r?\n/).some(function(l){var d=pdate(l.split(";")[0]);return d&&key(d)==key(x.z.d)})});
+    return x.name+" — срез на "+dl(x.z.d)+": строк АЛ "+c.alu+", ПВХ "+c.pvh+(c.oth.length?' <b class="bad">не распознан склад: '+c.oth.join(", ")+' (не будет записан)</b>':"")+(has?' <b class="bad">срез на эту дату уже загружен — данные будут заменены</b>':"")}).join("<br>")+'</p>';
   var gs=its.filter(function(x){return x.kind=="sched"});
   if(gs.length){h+='<h3>График бригад</h3>';
     gs.forEach(function(g){
@@ -571,7 +787,8 @@ function renderLoad(){
           var onlyDb=Object.keys(cur).filter(function(k){return !inFile[k]&&mlist.indexOf(String(k).slice(4,6)+"."+String(k).slice(0,4))>=0}).length;
           var oldOct=s.rows.filter(function(r){return key(pdate(r.d))<=20261031}).length;
           warn.push(NAMES[t]+": смен "+s.rows.length+", бригад "+maxb+", ночных "+nN+"; новых дат "+newCnt+", смен с другой бригадой "+chg+(onlyDb?", в базе есть "+onlyDb+" смен этого месяца вне файла (останутся как есть)":"")+(oldOct?", дат октября "+oldOct+" — октябрь задан константой DW0":""))});
-        h+='<p class="sub">'+g.name+' · лист «'+s.sheet+'» → '+(s.t=="both"?"АЛ и ПВХ":NAMES[s.t])+': смен '+s.rows.length+', бригад '+maxb+', ночных '+nN+', месяцы '+mlist.join(", ")+'</p>';
+        var bnm=Object.keys(g.names||{}).sort(function(a,b){return a-b}).map(function(b){return b+(g.names[b]?" — "+g.names[b]:"")}).join(", ");
+        h+='<p class="sub">'+g.name+' · лист «'+s.sheet+'» → '+(s.t=="both"?"АЛ и ПВХ":NAMES[s.t])+': смен '+s.rows.length+', бригад '+maxb+', ночных '+nN+', месяцы '+mlist.join(", ")+(bnm?'; бригады: '+bnm:'')+'</p>';
         h+='<div class="x"><table><thead><tr><th class="l">Дата</th><th>Смена</th><th>Бригада</th></tr></thead><tbody>'+s.rows.slice(0,400).map(function(r){return '<tr><td class="l">'+r.d+'</td><td>'+(r.sh=="д"?"день":"ночь")+'</td><td>'+r.b+'</td></tr>'}).join("")+'</tbody></table></div>'+(s.rows.length>400?'<p class="sub">Показаны первые 400 строк из '+s.rows.length+'.</p>':'')});
       if(warn.length)h+='<p class="sub">'+warn.map(function(w){return '<b class="bad">'+w+'</b>'}).join("<br>")+'</p>'});
   }
@@ -584,7 +801,10 @@ function renderLoad(){
     '<div class="dyc"><label><input type="checkbox" id="ldAdj"> Файл выгружен после начала движения: прибавить факт по ССЗ до конца недели из смен с 08:00 понедельника по смену (дата, смена — как ниже)</label></div>'+
     '<div class="dyc"><label><input type="checkbox" id="ldBs" '+(Object.keys(sz.rsu).length||sz.msDev?"checked":"")+'> Обновить остатки РСУ ПВХ и МС, файл выгружен после смены</label><input type="date" id="ldA" value="'+iso(L.d)+'"><select id="ldAs"><option value="д"'+(L.sh=="д"?" selected":"")+'>день</option><option value="н"'+(L.sh=="н"?" selected":"")+'>ночь</option></select></div>'+
     '<p class="sub" id="ldPv"></p>'}
-  h+='<div class="dyc"><button id="ldGo">Записать в базу</button><button id="ldClr">Очистить</button><span id="ldSt" class="sub">'+(LD.log||"")+'</span></div></section>';$("dayV").innerHTML=h;ldPrev()}
+  var dup=ldDupText(ldDup()),un=ldUndoInfo();
+  h+='<div class="dyc"><button id="ldGo">Записать в базу</button><button id="ldClr">Очистить</button><button id="ldUndo"'+(un?"":" disabled")+'>Отменить последнюю запись</button><span id="ldSt" class="sub">'+(LD.log||"")+'</span></div>'+
+    (un?'<p class="sub">Последняя запись: '+un+' — можно отменить, вернув прежние данные.</p>':'')+
+    (dup?'<p class="sub"><b class="bad">Внимание: в базе уже есть данные за эти даты — '+dup+'. При записи они будут заменены новыми значениями из файлов.</b></p>':'')+ldDatesBlock()+ldHistBlock()+ldToolsBlock()+'</section>';$("dayV").innerHTML=h;ldPrev()}
 function ldRead(files){var fs=[].slice.call(files);LD.log="Читаю файлы…";renderLoad();
   Promise.all(fs.map(function(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){try{var wb=XLSX.read(r.result,{type:"array",cellStyles:true}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null}),k=ldKind(rows),o=null;
       if(k=="shift")o=ldShift(rows);else if(k=="ssz")o=ldSsz(rows);else if(k=="nzp"){var z=nzParseRows(rows);o=z&&z.d?{kind:"nzp",z:z}:null}
@@ -592,7 +812,7 @@ function ldRead(files){var fs=[].slice.call(files);LD.log="Читаю файлы
       o?(o.name=f.name,res(o)):res({err:f.name+": не удалось определить или разобрать отчёт"})}catch(e){res({err:f.name+": "+e.message})}};r.onerror=function(){res({err:f.name+": не прочитался"})};r.readAsArrayBuffer(f)})})).then(function(R){
     var nw=R.filter(function(x){return !x.err}),kf=function(x){return x.kind=="shift"?"s"+x.d+x.sh:x.kind=="nzp"?"n"+key(x.z.d):x.kind=="sched"?"g"+x.name:x.kind},ks2={};nw.forEach(function(x){ks2[kf(x)]=1});LD.items=LD.items.filter(function(x){return !ks2[kf(x)]}).concat(nw);LD.log=R.filter(function(x){return x.err}).map(function(x){return x.err}).join("; ");renderLoad()})}
 function ldGo(){
-  if(nzDb&&LD.items.some(function(x){return x.kind=="nzp"})&&!Object.keys(nzDict).length&&Object.keys(nzSaved).length){$("ldSt").textContent="Справочник НЗП ещё не загрузился из базы. Подождите пару секунд и нажмите ещё раз.";return}
+  if(nzDb&&LD.items.some(function(x){return x.kind=="nzp"})&&!Object.keys(nzDict).length&&Object.keys(nzSaved).length){ldMsg("Справочник НЗП ещё не загрузился из базы. Подождите пару секунд и нажмите ещё раз.");return}
   var jobs=[],msg=[],sh=LD.items.filter(function(x){return x.kind=="shift"}).sort(function(a,b){return key(pdate(a.d))*2+(a.sh=="н")-key(pdate(b.d))*2-(b.sh=="н")});
   sh.forEach(function(it,i){["alu","pvh"].forEach(function(t){var y=num($(t=="alu"?"ya"+i:"yp"+i).value),f=ldFactLine(t,it,y);if(!f.has)return;ldApplyFact(t,f.line);
       var id=t+"-"+it.d.slice(6)+it.d.slice(3,5)+it.d.slice(0,2)+"-"+(it.sh=="д"?"d":"n");jobs.push(function(){return nzDb.doc("brk/"+id).set({t:t,d:it.d,sh:it.sh,l:it[t].l})})});msg.push(it.d+(it.sh=="д"?" день":" ночь"))});
@@ -605,7 +825,9 @@ function ldGo(){
         var cur={};String(S[t].sched||"").split(/\r?\n/).forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(!d)return;cur[key(d)+(/^\s*н/i.test(c[1]||"")?"н":"д")]={d:d,sh:/^\s*н/i.test(c[1]||"")?"н":"д",b:+c[2]||1}});
         s.rows.forEach(function(r){var d=pdate(r.d);if(!d)return;cur[key(d)+r.sh]={d:d,sh:r.sh,b:r.b}});
         var ks=Object.keys(cur).sort(function(a,b){return +a-+b});
-        S[t].sched=ks.map(function(k){var r=cur[k];return dl(r.d)+";"+r.sh+";"+r.b}).join("\n")});
+        S[t].sched=ks.map(function(k){var r=cur[k];return dl(r.d)+";"+r.sh+";"+r.b}).join("\n");
+        var bn=Object.keys(g.names||{}).sort(function(a,b){return a-b}).map(function(b){return b+";"+g.names[b]}).join("\n");
+        if(bn)S[t].bnames=bn});
       msg.push("график бригад ("+(s.t=="both"?"АЛ и ПВХ":NAMES[s.t])+", смен "+s.rows.length+")")})});
   var sz=LD.items.filter(function(x){return x.kind=="ssz"})[0];
   if(sz){if($("ldPl")&&$("ldPl").checked){["alu","pvh"].forEach(function(t){var old={};String(S[t].sz||"").split("\n").forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(d)old[dl(d)]=num(c[2])});
@@ -616,21 +838,234 @@ function ldGo(){
     if($("ldBs")&&$("ldBs").checked&&$("ldA").value){var A=pdate($("ldA").value),asof=key(A)+$("ldAs").value,src="Анализ ССЗ, файл "+sz.name;
       if(Object.keys(sz.rsu).length){var l=Object.keys(sz.rsu).sort(function(a,b){return key(pdate(a))-key(pdate(b))}).map(function(k){return k+";"+ldR3(sz.rsu[k])}).join("\n");jobs.push(function(){return nzDb.doc("rsu/pvh").set({asof:asof,src:src,l:l})});msg.push("остаток РСУ")}
       if(sz.msDev){jobs.push(function(){return nzDb.doc("msd/main").set({asof:asof,src:src,dev:Math.round(sz.msDev)})});msg.push("остаток МС")}}}
-  if(!msg.length){$("ldSt").textContent="Нечего записывать.";return}
-  var ok=function(m){$("ldSt").textContent=m};
+  if(!msg.length){ldMsg("Нечего записывать.");return}
+  var ok=ldMsg;
+  // данные за эти даты уже есть в базе — спрашиваем подтверждение перед заменой
+  var dup=ldDupText(ldDup());
+  if(dup&&!confirm("Внимание: в базе уже есть данные за эти даты — "+dup+".\n\nПри записи они будут заменены новыми значениями из файлов.\n\nВы точно хотите внести изменения и обновить данные?")){ok("Запись отменена: данные за эти даты уже есть в базе.");return}
   try{localStorage.setItem("prod-dash",JSON.stringify(S))}catch(x){}
   if(!nzDb){ok("База недоступна, данные только в этом браузере.");return}
   if(JSON.stringify(nzStrip()).length>250000){ok("Слишком много данных для основного документа.");return}
-  nzSave().then(function(){return dbPut("state","main",nzStrip())}).then(function(){return jobs.reduce(function(p,j){return p.then(j)},Promise.resolve())}).then(function(){LD.items=[];LD.log="Записано: "+msg.join(", ")+".";renderLoad()}).catch(function(e){ok("Не удалось записать в базу: "+((e&&e.message)||"нужны права на запись")+". Повторите; если повторяется, пришлите этот текст.")})}
+  if(edN()){ok("Сначала сохраните или отмените правки в таблицах.");return}
+  // снимок «до»: по нему кнопка «Отменить последнюю запись» вернёт прежние данные
+  var before=ldMap(ldSnap());
+  nzSave().then(function(){return dbPut("state","main",nzStrip())}).then(function(){return jobs.reduce(function(p,j){return p.then(j)},Promise.resolve())}).then(function(){
+    var docs=ldDiff(before,ldMap(ldSnap()));
+    var u={at:new Date().toISOString(),by:(window.SPK_USER||""),msg:msg.join(", "),docs:docs};
+    return ldLog(u)}).then(function(){LD.items=[];LD.log="Записано: "+msg.join(", ")+". Если это ошибка, нажмите «Отменить последнюю запись».";renderLoad()}).catch(function(e){ok("Не удалось записать в базу: "+((e&&e.message)||"нужны права на запись")+". Повторите; если повторяется, пришлите этот текст.")})}
+// текущее состояние всех документов, которые пишет «Загрузка 1С»
+function ldSnap(){
+  var o=[],add=function(c,i,d){o.push({c:c,i:i,d:JSON.parse(JSON.stringify(d))})};
+  add("state","main",nzStrip());
+  // настройки попадают в снимок, только если они сохранены в базе: иначе откат любой записи
+  // создавал бы settings/main из пустого SET и затирал сохранённые настройки
+  if(SET&&Object.keys(SET).some(function(g){return SET[g]&&Object.keys(SET[g]).length}))add("settings","main",SET);
+  ["alu","pvh"].forEach(function(t){var D=S[t];if(!D)return;
+    var g={},ord=[];String(D.nzp||"").split(/\r?\n/).forEach(function(l){var d=pdate(l.split(";")[0]);if(!d)return;var id=t+"-"+key(d);if(!g[id]){g[id]={d:l.split(";")[0],t:[]};ord.push(id)}g[id].t.push(l)});
+    ord.forEach(function(id){add("nzp",id,{t:t,d:g[id].d,lines:g[id].t.join("\n")})});
+    if(D.nom||D.obj)add("nzd",t,{nom:D.nom||"",obj:D.obj||""})});
+  Object.keys(BRK).forEach(function(id){var v=BRK[id];if(v&&v.d)add("brk",id,v)});
+  Object.keys(WKD).forEach(function(id){add("wk",id,WKD[id])});
+  if(RSUB&&RSUB.pvh)add("rsu","pvh",RSUB.pvh);
+  if(MSD&&MSD.main)add("msd","main",MSD.main);
+  return o}
+
+/* ===== Правка прямо в таблицах: черновик → «Сохранить» / «Отменить правки» ===== */
+var ED={fact:{},nz:{},sch:{},msg:"",busy:false};
+function edN(){return Object.keys(ED.fact).length+Object.keys(ED.nz).length+Object.keys(ED.sch).length}
+function edClear(){ED.fact={};ED.nz={};ED.sch={};ED.msg=""}
+function edNum(v){var s=String(v==null?"":v).replace(/\s/g,"").replace(",",".");if(s==="")return 0;var x=parseFloat(s);return isNaN(x)?null:x}
+function edFmt(v){return String(v).replace(".",",")}
+function edFact(t,k,sh){if(!S[t])return {o:0,r:0,y:0,mq:0,has:false};var l=String(S[t].fact||"").split(/\r?\n/).filter(function(x){var c=x.split(";"),d=pdate(c[0]);return d&&key(d)==k&&(/^\s*н/i.test(c[1]||"")?"н":"д")==sh})[0];
+  if(!l)return {o:0,r:0,y:0,mq:0,has:false};var c=l.split(";");
+  // РСУ в строке факта — н/ч; в таблице и в черновике — м² (как в «Производственном отчёте»)
+  return {o:num(c[3]),r:num(c[4])/(RSU[t]||1),y:num(c[5]),mq:num(c[6]),has:true}}
+function edSched(t,k,sh){return parseSched((S[t]||{}).sched).filter(function(r){return key(r.d)==k&&r.sh==sh})[0]||null}
+function edFactLine(t,k,sh){var f=edFact(t,k,sh),sc=edSched(t,k,sh),d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12);
+  // РСУ в строке факта хранится в н/ч, а в таблице показывается в м²: обратно умножаем на коэффициент цеха
+  return dl(d)+";"+sh+";"+(sc?sc.b:1)+";"+f.o+";"+(f.r*(RSU[t]||1))+";"+f.y+(t=="alu"?";"+f.mq:"")}
+function edFactSet(t,k,sh,f){var d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),o=key(d)*2+(sh=="н"?1:0);
+  if(!S[t])S[t]={};
+  // строка факта хранит РСУ в н/ч, а в черновике и в таблице — в м²: переводим здесь, а не в edFactLine
+  var line=dl(d)+";"+sh+";"+((edSched(t,k,sh)||{}).b||1)+";"+f.o+";"+(f.r*(RSU[t]||1))+";"+f.y+(t=="alu"?";"+f.mq:"");
+  var ls=String(S[t].fact||"").split(/\r?\n/).filter(function(x){var c=x.split(";"),dd=pdate(c[0]);return x&&dd&&!(key(dd)*2+(/^\s*н/i.test(c[1]||"")?1:0)==o)});
+  ls.push(line);ls=ls.filter(function(x){return x});ls.sort(function(a,b){var ca=a.split(";"),cb=b.split(";");return key(pdate(ca[0]))*2+(ca[1]=="н"?1:0)-(key(pdate(cb[0]))*2+(cb[1]=="н"?1:0))});S[t].fact=ls.join("\n")}
+function edFactVal(t,k,sh,fld){var e=ED.fact[t+"|"+k+"|"+sh];if(e&&e[fld]!==undefined)return e[fld];return edFact(t,k,sh)[fld]}
+function edFactCell(t,k,sh,fld,cls){var e=ED.fact[t+"|"+k+"|"+sh],v=edFactVal(t,k,sh,fld),f=fld=="mq"?fmtn:fld=="y"?fmtn:fmt;
+  return '<td class="ed'+(e?" dr":"")+(cls?" "+cls:"")+(edWarn(t,k,sh,fld)?" warn":"")+'" data-ed="fact" data-t="'+t+'" data-k="'+k+'" data-sh="'+sh+'" data-f="'+fld+'" title="Нажмите, чтобы изменить">'+f(v)+'</td>'}
+function edFactRow(t,k,sh){return !!ED.fact[t+"|"+k+"|"+sh]}
+function edNzKey(t,k){return t+"|"+k}
+function edNzLines(t,k){var e=ED.nz[edNzKey(t,k)];if(e)return e.lines;return String((S[t]||{}).nzp||"").split(/\r?\n/).filter(function(l){var d=pdate(l.split(";")[0]);return d&&key(d)==k})}
+function edNzSet(t,k,lines){var d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),o=key(d);
+  if(!S[t])S[t]={};
+  var ls=String(S[t].nzp||"").split(/\r?\n/).filter(function(l){var dd=pdate(l.split(";")[0]);return l&&dd&&key(dd)!=o});
+  lines.forEach(function(l){if(l)ls.push(l)});ls=ls.filter(function(x){return x});ls.sort(function(a,b){return key(pdate(a.split(";")[0]))-key(pdate(b.split(";")[0]))});S[t].nzp=ls.join("\n")}
+function edSchKey(t,k,sh){return t+"|"+k+"|"+sh}
+function edSchVal(t,k,sh){var e=ED.sch[edSchKey(t,k,sh)];if(e!==undefined)return e;var sc=edSched(t,k,sh);return sc?sc.b:0}
+function edSchSet(t,k,sh,b){var d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),o=key(d);
+  if(!S[t])S[t]={};
+  var ls=String(S[t].sched||"").split(/\r?\n/).filter(function(l){var c=l.split(";"),dd=pdate(c[0]);return l&&dd&&!(key(dd)+(/^\s*н/i.test(c[1]||"")?"н":"д")==o+sh)});
+  if(b>0)ls.push(dl(d)+";"+sh+";"+b);ls=ls.filter(function(x){return x});
+  ls.sort(function(a,b2){var ca=a.split(";"),cb=b2.split(";");return key(pdate(ca[0]))*2+(ca[1]=="н"?1:0)-(key(pdate(cb[0]))*2+(cb[1]=="н"?1:0))});S[t].sched=ls.join("\n")}
+/* ===== Проверки перед сохранением (пункт 5): подсветка подозрительных значений и «Проверить данные» ===== */
+// порог резкого скачка: значение отличается от медианы соседних смен больше чем в 3 раза (и больше чем на 50 м²)
+var ED_JUMP=3,ED_JUMP_MIN=50;
+function edMed(a){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function edNeighbors(t,k,sh,fld){var d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),o=[];
+  for(var i=-3;i<=3;i++){if(!i)continue;var dd=shift(d,i),kk=key(dd);["д","н"].forEach(function(s){if(s==sh&&kk==k)return;var f=edFact(t,kk,s);if(f.has)o.push(f[fld])})}
+  return o}
+function edWarn(t,k,sh,fld){var v=edFactVal(t,k,sh,fld);if(v==null||isNaN(v))return true;if(v<0)return true;
+  if(fld=="y"&&v===0)return true;
+  if(fld=="o"||fld=="r"||fld=="y"){var nb=edNeighbors(t,k,sh,fld),m=edMed(nb);if(m!==null&&m>0&&v>m*ED_JUMP&&v-m>ED_JUMP_MIN)return true}
+  return false}
+function edWarnList(){var o=[];
+  Object.keys(ED.fact).forEach(function(id){var p=id.split("|"),t=p[0],k=+p[1],sh=p[2],e=ED.fact[id],d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12);
+    ["o","r","y","mq"].forEach(function(f){if(e[f]===undefined)return;if(edWarn(t,k,sh,f))o.push({t:t,k:k,sh:sh,f:f,v:e[f],txt:NAMES[t]+" "+dl(d)+(sh=="н"?" ночь":" день")+": "+ED_FL[f]+" = "+edFmt(e[f])})})});
+  Object.keys(ED.nz).forEach(function(id){var p=id.split("|"),t=p[0],k=+p[1],d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),ls=ED.nz[id].lines;
+    if(!ls.length)o.push({t:t,k:k,txt:"НЗП "+NAMES[t]+" "+dl(d)+": срез пустой — все строки удалены"});
+    ls.forEach(function(l){var c=l.split(";"),q=num(c[3]),m=num(c[4]);if(q<0||m<0)o.push({t:t,k:k,txt:"НЗП "+NAMES[t]+" "+dl(d)+": отрицательные штуки или м² в строке «"+(c[2]||"?")+"»"});
+      else if(q>0&&m<=0)o.push({t:t,k:k,txt:"НЗП "+NAMES[t]+" "+dl(d)+": есть штуки, но нет м² — «"+(c[2]||"?")+"»"})})});
+  Object.keys(ED.sch).forEach(function(id){var p=id.split("|"),t=p[0],k=+p[1],sh=p[2],b=ED.sch[id],d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12);
+    if(b>0&&!edFact(t,k,sh).has)o.push({t:t,k:k,txt:"график "+NAMES[t]+" "+dl(d)+(sh=="н"?" ночь":" день")+": бригада "+b+" без факта за смену"})});
+  return o}
+var ED_FL={o:"факт осн.",r:"РСУ, м²",y:"явка",mq:"МС, шт."};
+function edCheck(){var w=edWarnList(),n=edN();
+  if(!n){ED.msg="Проверять нечего: в таблицах нет несохранённых правок.";render();return}
+  ED.msg=w.length?"Проверка: подозрительных значений "+w.length+" — они подсвечены в таблицах. Исправьте их или сохраните, если всё верно.":"Проверка пройдена: подозрительных значений нет.";render()}
+function edCheckHtml(){var w=edWarnList();if(!edN()&&!w.length)return "";
+  return '<div class="chk"><b>Проверка правок</b>'+(w.length?'<ul>'+w.map(function(x){return '<li class="bad">'+x.txt.replace(/</g,"&lt;")+'</li>'}).join("")+'</ul>':'<ul><li class="ok">Подозрительных значений нет.</li></ul>')+
+    '<p class="sub">Подсвечены: отрицательные значения, нулевая явка, резкий скачок (больше чем в '+ED_JUMP+' раза от соседних смен), пустой срез НЗП, штуки без м², бригада в графике без факта.</p></div>'}
+function edBar(){var n=edN(),w=n?edWarnList().length:0;
+  // панель правок показываем только когда есть черновик: иначе она висит на каждой вкладке
+  if(!n&&!ED.msg)return "";
+  return '<div class="dbar"><b>Правки в таблицах: '+n+'</b><button class="pr" id="edSave"'+(n&&!ED.busy?"":" disabled")+'>Сохранить</button><button id="edCancel"'+(n&&!ED.busy?"":" disabled")+'>Отменить правки</button><button id="edCheck"'+(n&&!ED.busy?"":" disabled")+'>Проверить данные</button><span class="sub'+(w?" bad":"")+'" id="edSt">'+(ED.msg||(w?"Подозрительных значений: "+w+" — нажмите «Проверить данные».":"Изменения пока только на экране — нажмите «Сохранить», чтобы записать их в базу."))+'</span></div>'+edCheckHtml()}
+// переносит черновик в S (на экране) и возвращает список изменённых мест для сообщения
+function edApply(){
+  var msg=[],dF=ED.fact,dN=ED.nz,dS=ED.sch;
+  Object.keys(dF).forEach(function(id){var p=id.split("|"),t=p[0],k=+p[1],sh=p[2],e=dF[id],f=edFact(t,k,sh);
+    // черновик хранит только изменённые поля: остальные берём из строки факта как есть
+    ["o","r","y","mq"].forEach(function(q){if(e[q]!==undefined)f[q]=e[q]});
+    edFactSet(t,k,sh,f);msg.push(NAMES[t]+" "+dl(new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12))+(sh=="н"?" ночь":" день"))});
+  Object.keys(dN).forEach(function(id){var p=id.split("|"),t=p[0],k=+p[1];edNzSet(t,k,dN[id].lines);msg.push("НЗП "+NAMES[t]+" "+dl(new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12)))});
+  Object.keys(dS).forEach(function(id){var p=id.split("|"),t=p[0],k=+p[1],sh=p[2];edSchSet(t,k,sh,dS[id]);msg.push("график "+NAMES[t]+" "+dl(new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12))+(sh=="н"?" ночь":" день"))});
+  return msg}
+function edSave(){
+  if(!edN())return;if(ED.busy)return;
+  if(!nzDb){ED.msg="База недоступна: правки можно сохранить только в этом браузере.";try{localStorage.setItem("prod-dash",JSON.stringify(S))}catch(e){}edClear();render();return}
+  if(LD.items&&LD.items.length){ED.msg="Сначала запишите или очистите выбранные файлы во вкладке «Загрузка 1С».";render();return}
+  // подозрительные значения не блокируют сохранение, но спрашиваем подтверждение
+  var wl=edWarnList();
+  if(wl.length&&!confirm("Проверка нашла подозрительных значений: "+wl.length+".\n\n"+wl.slice(0,8).map(function(x){return "• "+x.txt}).join("\n")+(wl.length>8?"\n… и ещё "+(wl.length-8):"")+"\n\nВсё равно сохранить?")){ED.msg="Сохранение отменено: исправьте подсвеченные значения или нажмите «Сохранить» ещё раз.";render();return}
+  // снимок «до» берём до переноса черновика в S, иначе откат вернёт уже изменённые данные
+  var before=ldMap(ldSnap());
+  // nzSave() пишет только то, что отличается от nzSaved: если срез НЗП уже в базе, но в S его нет
+  // (например, после перезагрузки), правка не запишется — поэтому сбрасываем кэш и пишем все срезы
+  if(Object.keys(ED.nz).length)nzSaved={};
+  var msg=edApply();
+  // снимок «после» берём сразу после переноса черновика в S: nzSave() меняет nzSaved, а не S
+  var docs=ldDiff(before,ldMap(ldSnap()));
+  // черновик очищаем сразу: иначе опрос базы (dbApply) откажется применять пришедшие документы
+  edClear();
+  ED.busy=true;ED.msg="Сохраняю…";render();
+  // сначала НЗП (nzSave пишет nzp/nzd), потом state: иначе nzApply при опросе базы вернёт старые срезы
+  nzSave().then(function(){return dbPut("state","main",nzStrip())}).then(function(){
+    var u={at:new Date().toISOString(),by:(window.SPK_USER||""),msg:"правка в таблицах: "+msg.join(", "),docs:docs};
+    return ldLog(u)}).then(function(){
+    ED.busy=false;ED.msg="Сохранено: "+msg.join(", ")+". Если это ошибка, нажмите «Отменить последнюю запись» во вкладке «Загрузка 1С».";render();edReload()}).catch(function(e){
+    ED.busy=false;ED.msg="Не удалось сохранить: "+((e&&e.message)||"нужны права на запись")+". Правки остались на экране — повторите или нажмите «Отменить правки».";render()})}
+// перечитать документы из базы: после сохранения на экране должны быть ровно те данные, что в базе
+function edReload(){if(!nzDb)return;fetch("/api/db",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var all=[];Object.keys(j.collections||{}).forEach(function(c){all=all.concat(j.collections[c])});DBSEQ=j.seq||0;dbApply(all)})}
+// перечитать базу после отката: /api/db не отдаёт удалённые документы, поэтому сначала сбрасываем
+// настройки и кэш версий — иначе отменённые настройки остаются на экране, а dbPut получает 409
+function ldReload(){SET={rsu:{},kms:{},fv:{},names:{}};RSU={alu:4.14/3.78,pvh:3.3/1.36};KMS={alu:0.19,pvh:0};FV={alu:"m",pvh:"r"};NAMES={pvh:"ПВХ",alu:"Алюминий"};
+  DBVER={};edReload()}
+function edCancel(){if(!edN())return;if(!confirm("Отменить правки в таблицах? Изменения, которые ещё не сохранены, будут потеряны."))return;edClear();render()}
+function edDs(el){return el.dataset&&el.dataset.ed?el.dataset:(el.closest("[data-ed]")||{dataset:{}}).dataset}
+function edInput(el){var d=edDs(el),id=d.t+"|"+d.k+"|"+d.sh,v=edNum(el.value);
+  if(v===null){el.style.borderColor="var(--bad)";return}
+  if(d.ed=="fact"){var e=ED.fact[id]||(ED.fact[id]={});e[d.f]=v}
+  else if(d.ed=="sch"){ED.sch[id]=Math.max(0,Math.min(8,Math.round(v)))}
+  el.style.borderColor=""}
+function edCommit(el){var d=edDs(el),id=d.t+"|"+d.k+"|"+d.sh,v=edNum(el.value);
+  if(v===null){el.value=edFmt(d.ed=="fact"?edFactVal(d.t,+d.k,d.sh,d.f):edSchVal(d.t,+d.k,d.sh));return}
+  if(d.ed=="fact"){var e=ED.fact[id]||(ED.fact[id]={});e[d.f]=v}
+  else if(d.ed=="sch"){ED.sch[id]=Math.max(0,Math.min(8,Math.round(v)))}
+  render()}
+function edOpen(td){var d=td.dataset,cur=d.ed=="fact"?edFactVal(d.t,+d.k,d.sh,d.f):edSchVal(d.t,+d.k,d.sh);
+  td.innerHTML='<input type="text" inputmode="decimal" value="'+edFmt(cur)+'">';var i=td.firstChild;i.focus();i.select()}
+function edSchClick(td){var d=td.dataset,t=d.t,k=+d.k,sh=d.sh,cur=edSchVal(t,k,sh),nb=Math.max(3,maxBrig(parseSched(S[t].sched))),nx=cur>=nb?0:cur+1;
+  ED.sch[edSchKey(t,k,sh)]=nx;render()}
+/* ===== Настройки без кода (пункт 6): коэффициенты РСУ/МС, показатели факта, названия цехов ===== */
+var SETO=false;
+function setOpen(){SETO=!SETO;render()}
+function setHtml(){if(!SETO)return "";
+  var ks=Object.keys(NAMES),inp=function(id,v,sz){return '<input id="'+id+'" type="text" inputmode="decimal" size="'+(sz||8)+'" value="'+String(v==null?"":v).replace(/"/g,"&quot;")+'">'};
+  var rows=ks.map(function(t){return '<tr><td class="l">'+NAMES[t]+'</td><td>'+inp("st_n_"+t,NAMES[t],16)+'</td><td>'+inp("st_r_"+t,RSU[t])+'</td><td>'+inp("st_k_"+t,KMS[t])+'</td><td><select id="st_f_'+t+'">'+["o","r","m"].map(function(k){return '<option value="'+k+'"'+(fvE(t)==k?" selected":"")+'>'+FVN[k]+'</option>'}).join("")+'</select></td></tr>'}).join("");
+  return '<section class="p"><details open><summary><b>Настройки дашборда</b> — коэффициенты, показатели факта и названия цехов</summary>'+
+    '<p class="sub">Коэффициент РСУ — сколько н/ч в одном м² (РСУ, м² = РСУ, н/ч ÷ коэффициент). Коэффициент МС — м² в одной москитной сетке (0 — МС не учитываются). Показатель факта — что входит в «факт» в отчётах. Названия цехов показываются во всех вкладках и в печатной форме.</p>'+
+    '<div class="x"><table><thead><tr><th class="l">Цех</th><th>Название</th><th>Коэффициент РСУ</th><th>Коэффициент МС</th><th>Показатель факта</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="dyc" style="margin-top:10px"><button id="setSave" class="pr">Сохранить настройки</button><button id="setReset">Вернуть исходные</button><span id="setSt" class="sub"></span></div>'+
+    '<p class="sub">Изменение коэффициентов пересчитывает РСУ и МС во всех отчётах, но не меняет загруженные данные. Откатить настройки можно кнопкой «Отменить последнюю запись» во вкладке «Загрузка 1С».</p></details></section>'}
+function setSave(){
+  var st=$("setSt");
+  if(!nzDb){if(st)st.textContent="База недоступна: настройки можно сохранить только в этом браузере.";return}
+  if(edN()){if(st)st.textContent="Сначала сохраните или отмените правки в таблицах.";return}
+  var d={rsu:{},kms:{},fv:{},names:{}},bad=null;
+  Object.keys(NAMES).forEach(function(t){var r=edNum($("st_r_"+t).value),k=edNum($("st_k_"+t).value),n=$("st_n_"+t).value.trim();
+    if(r===null||r<=0)bad="Коэффициент РСУ для «"+NAMES[t]+"» должен быть больше нуля.";else if(k===null||k<0)bad="Коэффициент МС для «"+NAMES[t]+"» должен быть числом не меньше нуля.";
+    d.rsu[t]=r;d.kms[t]=k;d.fv[t]=$("st_f_"+t).value;if(n)d.names[t]=n});
+  if(bad){if(st)st.textContent=bad;return}
+  var before=ldMap(ldSnap());
+  setApply(d);
+  var docs=ldDiff(before,ldMap(ldSnap()));
+  if(st)st.textContent="Сохраняю…";
+  dbPut("settings","main",d).then(function(){
+    return ldLog({at:new Date().toISOString(),by:(window.SPK_USER||""),msg:"настройки дашборда",docs:docs})}).then(function(){
+    // render() перерисовывает панель настроек, поэтому сообщение пишем после него
+    render();var s2=$("setSt");if(s2)s2.textContent="Настройки сохранены."}).catch(function(e){
+    var s3=$("setSt");if(s3)s3.textContent="Не удалось сохранить: "+((e&&e.message)||"нужны права на запись")})}
+function setReset(){
+  if(!confirm("Вернуть исходные коэффициенты, показатели факта и названия цехов? Сохранённые настройки будут удалены."))return;
+  var st=$("setSt");
+  if(!nzDb){if(st)st.textContent="База недоступна.";return}
+  var before=ldMap(ldSnap());
+  SET={rsu:{},kms:{},fv:{},names:{}};RSU={alu:4.14/3.78,pvh:3.3/1.36};KMS={alu:0.19,pvh:0};FV={alu:"m",pvh:"r"};NAMES={pvh:"ПВХ",alu:"Алюминий"};
+  var docs=ldDiff(before,ldMap(ldSnap()));
+  dbDel("settings","main").catch(function(){}).then(function(){
+    return ldLog({at:new Date().toISOString(),by:(window.SPK_USER||""),msg:"настройки дашборда сброшены",docs:docs})}).then(function(){
+    render();var s2=$("setSt");if(s2)s2.textContent="Исходные настройки восстановлены."}).catch(function(e){
+    var s3=$("setSt");if(s3)s3.textContent="Не удалось сбросить: "+((e&&e.message)||"нужны права на запись")})}
+/* ===== Справочники: номенклатура, объекты, бригады (пункт 2) ===== */
+function nzNomList(t){var M=nomMap(S[t].nom),o=[];Object.keys(M).forEach(function(id){o.push({id:id,n:M[id]})});return o.sort(function(a,b){return a.n.localeCompare(b.n,"ru")})}
+function nzObjList(t){var M=nomMap(S[t].obj),o=[];Object.keys(M).forEach(function(id){o.push({id:id,n:M[id]})});return o.sort(function(a,b){return a.n.localeCompare(b.n,"ru")})}
+function nzHints(rs){var o=[],seen={};["alu","pvh"].forEach(function(t){if(rs!="all"&&rs!=t)return;nzObjList(t).forEach(function(x){if(!seen[x.n]){seen[x.n]=1;o.push(x.n)}})});return o.map(function(n){return '<option value="'+n.replace(/"/g,"&quot;")+'">'}).join("")}
+function nzNomOpts(t){return nzNomList(t).map(function(x){return '<option value="'+x.id+'">'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
+function nzObjOpts(t){return nzObjList(t).map(function(x){return '<option value="'+x.id+'">'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
+function edNzAdd(t,k){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
+  var nm=$("nzN")?$("nzN").value.trim():"",ob=$("nzO")?$("nzO").value.trim():"",q=edNum($("nzQ")?$("nzQ").value:""),m=edNum($("nzM")?$("nzM").value:"");
+  if(!nm){ED.msg="Выберите номенклатуру из справочника.";render();return}
+  if(q===null||m===null){ED.msg="Штуки и м² должны быть числами.";render();return}
+  var M=nomMap(S[t].nom),OM=nomMap(S[t].obj),nmId=M[nm]!==undefined?nm:nm,obId=ob?(OM[ob]!==undefined?ob:ob):"";
+  var d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),lot=iso(d).replace(/-/g,"")+"_ручной";
+  e.lines.push(dl(d)+";"+lot+";"+nmId.replace(/[;\r\n]+/g,",")+";"+obId.replace(/[;\r\n]+/g,",")+";"+q+";"+m+";0;0;0;0");
+  ED.msg="Строка добавлена в черновик: "+(M[nmId]!==undefined?M[nmId]:nmId)+" — "+fmt(m)+" м². Нажмите «Сохранить».";render()}
+function edNzDel(t,k,ix){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
+  if(ix<0||ix>=e.lines.length)return;var l=e.lines.splice(ix,1)[0];ED.msg="Строка удалена из черновика: "+l.split(";")[2]+". Нажмите «Сохранить».";render()}
+function edNzTable(t,k){var lines=edNzLines(t,k),dirty=!!ED.nz[edNzKey(t,k)],M=nomMap(S[t].nom),OM=nomMap(S[t].obj);
+  var rows=lines.map(function(l,ix){var c=l.split(";");return '<tr'+(dirty?' class="dr"':'')+'><td class="l">'+c[1].replace(/_/g," · ")+'</td><td class="l" style="white-space:normal;min-width:220px">'+(M[c[2]]!==undefined?M[c[2]]:c[2])+'</td><td class="l" style="white-space:normal;min-width:160px">'+(c[9]?(OM[c[9]]!==undefined?OM[c[9]]:c[9]):"—")+'</td><td>'+fmtn(num(c[3]))+'</td><td>'+fmt(num(c[4]))+'</td><td><button data-nzdel="'+ix+'" data-t="'+t+'" data-k="'+k+'" title="Удалить строку">✕</button></td></tr>'});
+  return '<div class="nzedit"><b>Правка среза НЗП '+NAMES[t]+' на '+dl(new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12))+'</b>'+(dirty?'<span class="bad">есть несохранённые изменения</span>':'')+'</div>'+
+    '<div class="x"><table><thead><tr><th class="l">Серия партии</th><th class="l">Номенклатура</th><th class="l">Объект</th><th>Шт.</th><th>м²</th><th></th></tr></thead><tbody>'+(rows.join("")||'<tr><td colspan="6" class="sub">Строк нет</td></tr>')+'</tbody></table></div>'+
+    '<div class="nzedit"><span>Добавить строку:</span><select id="nzN" title="Номенклатура из справочника"><option value="">— номенклатура —</option>'+nzNomOpts(t)+'</select><select id="nzO" title="Объект из справочника"><option value="">— объект —</option>'+nzObjOpts(t)+'</select><input id="nzQ" type="text" size="5" inputmode="decimal" placeholder="шт."><input id="nzM" type="text" size="8" inputmode="decimal" placeholder="м²"><button id="nzAdd" data-t="'+t+'" data-k="'+k+'">Добавить</button></div>'}
 
 document.addEventListener("change",function(e){if(/^(ldE|ldA|ldAs|ldAdj)$/.test(e.target.id))ldPrev();if(e.target.id=="ldf"&&e.target.files.length){ldRead(e.target.files)}});
 document.addEventListener("dragover",function(e){if(e.target.closest&&e.target.closest("#ldz"))e.preventDefault()});
 document.addEventListener("drop",function(e){if(e.target.closest&&e.target.closest("#ldz")){e.preventDefault();if(e.dataTransfer.files.length)ldRead(e.dataTransfer.files)}});
-document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="ldGo")ldGo();else if(b.id=="ldClr"){LD.items=[];LD.log="";renderLoad()}});
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="ldGo")ldGo();else if(b.id=="ldUndo")ldUndo();else if(b.id=="ldClr"){LD.items=[];LD.log="";renderLoad()}
+  else if(b.id=="ldcGo")ldNzCopy();else if(b.id=="ldrGo")ldDelRange();else if(b.id=="ldxGo")ldExpText()});
 
 
 /* ===== Экспорт вкладки в PDF и Excel ===== */
-function exName(ext){var n=view=="shop"?NAMES[tab]:view=="day"?"Отчёт ДД":view=="week"?"Отчёт за неделю":"Загрузка 1С";return "Дашборд СПК "+n+" "+iso(today())+"."+ext}
+function exName(ext){var n=view=="shop"?"Производственный отчёт":view=="day"?"Отчёт ДД":view=="week"?"Отчёт за неделю":view=="nz"?"НЗП":"Загрузка 1С";return "Дашборд СПК "+n+" "+iso(today())+"."+ext}
 function exSt(t){var e=$("exSt");if(e)e.textContent=t||""}
 function exBusy(b){["exPdf","exXls"].forEach(function(i){var e=$(i);if(e)e.disabled=!!b})}
 function exSave(name,data){return Promise.resolve(null).then(function(d){
@@ -969,7 +1404,7 @@ function ddHtml(R){
    '<div class="kv"><span>Отклонение по плану МС'+(msv!=null?msn:(wk?' на '+wk.slice(6)+'.'+wk.slice(4,6):''))+'</span><b class="num">'+(msv!=null?fmtn(msv)+' шт.':(wm!=null?fmtn(wm)+' шт.':"—"))+'</b></div><p class="src">'+(msv!=null?'Остаток из «Анализа ССЗ по МС» ('+(B2.src||B2.asof)+') минус выпуск МС по сменам после него.':'Отклонение вносится утром в блоке «Утреннее отклонение» отчёта за неделю.')+'</p></div></div></section>';
   return h}
 
-function tabsH(){return Object.keys(NAMES).map(function(k){return '<button role="tab" data-t="'+k+'" aria-selected="'+(view=="shop"&&k==tab)+'">'+NAMES[k]+'</button>'}).join("")+'<button role="tab" data-view="day" aria-selected="'+(view=="day")+'">Отчёт ДД</button><button role="tab" data-view="week" aria-selected="'+(view=="week")+'">Отчёт за неделю</button>'+'<button role="tab" data-view="load" aria-selected="'+(view=="load")+'">Загрузка 1С</button>'}
+function tabsH(){return '<button role="tab" data-view="shop" aria-selected="'+(view=="shop")+'">Производственный отчёт</button>'+'<button role="tab" data-view="day" aria-selected="'+(view=="day")+'">Отчёт ДД</button><button role="tab" data-view="week" aria-selected="'+(view=="week")+'">Отчёт за неделю</button>'+'<button role="tab" data-view="nz" aria-selected="'+(view=="nz")+'">НЗП</button><button role="tab" data-view="load" aria-selected="'+(view=="load")+'">Загрузка 1С</button>'}
 function dayLast(){var n=nowMsk(),d=today();for(var i=0;i<6&&!done(d,"н",n);i++)d=shift(d,-1);return d}
 function rpRange(){var l=dayLast();return RP?{f:pdate(RP.f),fs:RP.fs,t:pdate(RP.t),ts:RP.ts}:{f:l,fs:"д",t:l,ts:"н"}}
 function rpShop(t,R){
@@ -987,7 +1422,8 @@ function rpShop(t,R){
   var T={pl:0,o:0,r:0,rn:0,mq:0,mm:0,y:0,fy:0,fx:0};
   var rows=shifts.map(function(x){var ym=ymk(x.d),pl=M.oper[ym]&&C.ms[ym]?M.oper[ym]/C.ms[ym]:0,fr=x.fr,o=fr?fr.o:0,r=fr?fr.r:0,mm=fr?fr.mm:0,mq=fr?fr.mq:0,y=fr?fr.y:0,ff=o+(e!="o"?r:0)+(e=="m"?mm:0);
     T.pl+=pl;T.o+=o;T.r+=r;T.rn+=r/RSU[t];T.mq+=mq;T.mm+=mm;if(y>0){T.y+=y;T.fy+=ff}T.fx+=ff;
-    return '<tr>'+td(dl(x.d)+(x.sh=="д"?" день":" ночь"),"l")+td("Бригада "+x.b)+td(fr&&y>0?fmtn(y):"—")+td(pl?fmt(pl):"—")+td(fr?fmt(o):"нет данных")+td(fr?fmt(r/RSU[t]):"—")+td(fr?fmt(r):"—")+(hm?td(fr?fmtn(mq):"—")+td(fr?fmt(mm):"—"):"")+td(pl&&fr?pct(o,pl):"—")+td(pl&&fr?pct(o+r,pl):"—")+(hm?td(pl&&fr?pct(o+r+mm,pl):"—"):"")+td(fr&&y>0?fmt(ff/y):"—")+'</tr>'}).join("");
+    var k=key(x.d),sh=x.sh,dr=edFactRow(t,k,sh),eo=edFactVal(t,k,sh,"o"),er=edFactVal(t,k,sh,"r"),ey=edFactVal(t,k,sh,"y"),emq=edFactVal(t,k,sh,"mq"),emm=emq*(KMS[t]||0),eff=eo+(e!="o"?er:0)+(e=="m"?emm:0);
+    return '<tr'+(dr?' class="dr"':'')+'>'+td(dl(x.d)+(sh=="д"?" день":" ночь"),"l")+td("Бригада "+x.b)+edFactCell(t,k,sh,"y")+td(pl?fmt(pl):"—")+edFactCell(t,k,sh,"o")+td(er/RSU[t]?fmt(er/RSU[t]):"—")+edFactCell(t,k,sh,"r")+(hm?edFactCell(t,k,sh,"mq")+td(emm?fmt(emm):"—"):"")+td(pl&&(eo||er)?pct(eo,pl):"—")+td(pl&&(eo||er)?pct(eo+er,pl):"—")+(hm?td(pl&&(eo||er||emm)?pct(eo+er+emm,pl):"—"):"")+td(ey>0?fmt(eff/ey):"—")+'</tr>'}).join("");
   var tot='<tr style="font-weight:700">'+td("Итого","l")+td("")+td(T.y?fmtn(T.y):"—")+td(fmt(T.pl))+td(fmt(T.o))+td(fmt(T.rn))+td(fmt(T.r))+(hm?td(fmtn(T.mq))+td(fmt(T.mm)):"")+td(pct(T.o,T.pl))+td(pct(T.o+T.r,T.pl))+(hm?td(pct(T.o+T.r+T.mm,T.pl)):"")+td(T.y?fmt(T.fy/T.y):"—")+'</tr>';
   var W=420,H=230,bm=Math.max(cumPlan,fact,1)*1.15,bh=function(v){return 170*v/bm},bars=[["Оперплан накопительно",cumPlan,"var(--pl)"],["Факт накопительно",fact,"var(--ac)"]];
   var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Оперплан и факт накопительно" style="max-width:420px;width:100%"><line x1="20" x2="'+(W-20)+'" y1="190" y2="190" stroke="var(--ln)"/>'+bars.map(function(b,i){var x=60+i*170,h=bh(b[1]);return '<rect x="'+x+'" y="'+(190-h)+'" width="110" height="'+h+'" fill="'+b[2]+'"/><text x="'+(x+55)+'" y="'+(190-h-6)+'" text-anchor="middle" style="fill:var(--tx);font-weight:700">'+fmt(b[1])+'</text><text x="'+(x+55)+'" y="210" text-anchor="middle">'+b[0]+'</text>'}).join("")+'</svg>';
@@ -999,25 +1435,78 @@ function rpShop(t,R){
    kv("Прогноз выполнения оперплана",fc==null?"—":pct(fc,1),fc!=null&&fc<1?"bad":"ok")+kv("Необходимый темп, м² на смену",need==null?"—":fmt(need),need!=null&&need>mu?"bad":"")+
    '</tbody></table></div><div style="flex:1 1 340px">'+svg+'</div></div>';
   h+='<div class="x" style="margin-top:14px"><table><thead><tr><th class="l">Смена</th><th>Бригада</th><th>Явка</th><th>Оперплан, м²</th><th>Факт осн. пр-во, м²</th><th>РСУ, н/ч</th><th>РСУ, м²</th>'+(hm?'<th>МС, шт.</th><th>МС, м²</th>':'')+'<th>% осн.</th><th>% осн.+РСУ</th>'+(hm?'<th>% осн.+РСУ+МС</th>':'')+'<th>Выработка на человека, м²</th></tr></thead><tbody>'+rows+tot+'</tbody></table></div>';
-  // НЗП
-  TYPES=t=="pvh"?TYPES_PV:TYPES_AL;tab=t;var Z=parseNzp(S[t].nzp,S[t].tmap,S[t].nom,S[t].obj);tab=tab0;var all=Object.keys(Z).map(Number).sort(function(a,b){return a-b}),k=key(R.t);
-  h+='<h3>НЗП на '+dl(R.t)+'</h3>';
-  if(!Z[k])h+='<p class="sub">Среза НЗП на эту дату нет.</p>';
-  else{var s1=nzSnap(Z[k],null),pi=all.indexOf(k)-1,sp=pi>=0?nzSnap(Z[all[pi]],null):null,yt=s1.ty,sm=0,s7=0,s15=0,s30=0;
-    TYPES.forEach(function(x){sm+=yt[x].m;s7+=yt[x].o7;s15+=yt[x].o15;s30+=yt[x].o30});
-    h+='<div class="x"><table><tbody>'+kv("НЗП, м² (шт.)",fmt(s1.tot)+" ("+fmtn(s1.q)+" шт.)")+(sp?kv("Изменение за день, м²",(s1.tot-sp.tot>0?"+":"")+fmt(s1.tot-sp.tot)):"")+
-     TYPES.filter(function(x){return yt[x].q>0}).map(function(x){return kv(x,fmt(yt[x].m)+" м² ("+fmtn(yt[x].q)+" шт., "+pct(yt[x].m,sm)+")")}).join("")+'</tbody></table></div>'}
-  return h+'</section>'}
+  return h+edBar()+'</section>'}
+function renderNz(){
+  $("tabs").innerHTML=tabsH();$("fvs").innerHTML="";
+  var ks=Object.keys(NAMES),rs='<div class="seg" role="tablist" aria-label="Цех" style="margin:0 0 12px">'+ks.map(function(k){return '<button role="tab" data-nzt="'+k+'" aria-selected="'+(RS==k)+'">'+NAMES[k]+'</button>'}).join("")+'<button role="tab" data-nzt="all" aria-selected="'+(RS=="all")+'">Оба цеха</button></div>';
+  // фильтр по типу изделия: типы зависят от цеха (ПВХ: Завод/СМУ, АЛ: каркасы, двери, окна…)
+  var tl=RS=="all"?TYPES_AL.concat(TYPES_PV.filter(function(x){return TYPES_AL.indexOf(x)<0})):(RS=="pvh"?TYPES_PV:TYPES_AL);
+  if(nzTyp!==null&&tl.indexOf(nzTyp)<0)nzTyp=null;
+  var ft='<div class="dyc" style="margin:0 0 12px"><span class="mt">Тип изделия:</span><div class="seg" role="group" aria-label="Тип изделия"><button data-nzf="" aria-pressed="'+(nzTyp===null)+'">Все</button>'+tl.map(function(x){return '<button data-nzf="'+x+'" aria-pressed="'+(nzTyp===x)+'">'+x+'</button>'}).join("")+'</div></div>';
+  var q='<div class="dyc" style="margin:0 0 12px"><label>Поиск: <input type="search" id="nzq" list="nzqL" value="'+String(nzQ).replace(/"/g,"&quot;")+'" placeholder="объект или часть наименования конструкции" size="40"></label><datalist id="nzqL">'+nzHints(RS)+'</datalist><span class="sub">'+(nzQ?'фильтр: «'+nzQ.replace(/</g,"&lt;")+'»':'ищет по объекту и по части наименования конструкции; подсказки — из справочников')+'</span></div>';
+  // период графиков: по умолчанию — все загруженные срезы
+  var pr='<div class="dyc" style="margin:0 0 12px"><span class="mt">Период графиков:</span><label>с <input type="date" id="nzf" value="'+(nzFrom||"")+'"></label><label>по <input type="date" id="nzt" value="'+(nzTo||"")+'"></label><button data-nzp="all">Все срезы</button><button data-nzp="30">30 дней</button><button data-nzp="90">90 дней</button><button data-nzp="m">Текущий месяц</button></div>';
+  var h='<section class="p dys"><h2>НЗП: склад некомплектной продукции, м²</h2><p class="sub">Срезы НЗП по складам из «Ведомости по товарам на складах» (загрузка 1С). Возраст партии считается от даты в серии партии до даты среза. Выберите цех, дату среза, раскраску столбцов и тип изделия.</p>'+rs+ft+q+pr+'</section>';
+  $("dayV").innerHTML=h+ks.filter(function(t){return RS=="all"||RS==t}).map(function(t){return nzShop(t)}).join("")}
+function nzShop(t){
+  var tab0=tab;tab=t;TYPES=t=="pvh"?TYPES_PV:TYPES_AL;
+  var D=S[t],Z=parseNzp(D.nzp,D.tmap,D.nom,D.obj),all=Object.keys(Z).map(Number).sort(function(a,b){return a-b}),nzN=NAMES[t],h="";
+  if(!all.length){tab=tab0;return '<section class="p dys"><h2>НЗП '+nzN+'</h2><p class="sub">Нет данных НЗП по цеху «'+nzN+'». Загрузите ведомости по складу во вкладке «Загрузка 1С».</p></section>'}
+  var day=nzDay!==null&&Z[nzDay]?nzDay:all[all.length-1],ix=all.indexOf(day),prev=ix>0?all[ix-1]:null,s=nzSnap(Z[day],nzTyp),p=prev!==null?nzSnap(Z[prev],nzTyp):null;
+  var present={};Z[day].rows.forEach(function(r){present[r.t]=1});var tl=TYPES.filter(function(x){return present[x]});
+  var sg=function(v,f){return (v>0.0005?"+":v<-0.0005?"−":"")+f(Math.abs(v))};
+  h+='<section class="p dys"><h2>НЗП '+nzN+': склад некомплектной продукции, м²</h2><p class="sub">На '+dl(Z[day].d)+' на складе '+fmt(s.tot)+' м² ('+fmtn(s.q)+' шт.). За сутки: '+(p===null?"нет предыдущего среза":(s.tot>=p.tot?"прирост ":"расход ")+sg(s.tot-p.tot,fmt)+' м² ('+sg(s.q-p.q,fmtn)+' шт.) к срезу '+dl(Z[prev].d))+'; приход '+fmt(s.I)+' м² ('+fmtn(s.IQ)+' шт.), расход '+fmt(s.O)+' м² ('+fmtn(s.OQ)+' шт.).</p>'+
+   '<div class="kp"><div><small>НЗП на '+dl(Z[day].d)+'</small><b class="num">'+fmt(s.tot)+' м²</b></div><div><small>Штук</small><b class="num">'+fmtn(s.q)+' шт.</b></div><div><small>Старше 7 дней</small><b class="num">'+pct(ageSum(s.b,2),s.tot)+'</b></div><div><small>Старше 30 дней</small><b class="num">'+pct(s.b[4],s.tot)+'</b></div></div>';
+  // графики: НЗП по дням и движение по складу — только срезы внутри выбранного периода
+  var kF=nzFrom?key(pdate(nzFrom)):0,kT=nzTo?key(pdate(nzTo)):99999999,allP=all.filter(function(k){return k>=kF&&k<=kT});
+  if(!allP.length){tab=tab0;return '<section class="p dys"><h2>НЗП '+nzN+'</h2><p class="sub">В выбранном периоде графиков нет срезов НЗП. Измените период или нажмите «Все срезы».</p></section>'}
+  var d0=Z[allP[0]].d,n=Math.round((Z[allP[allP.length-1]].d-d0)/864e5)+1,days=[],i;
+  for(i=0;i<n;i++)days.push(shift(d0,i));
+  var W=640,L=48,R=10,pw=W-L-R,X=function(i){return L+pw*(i+.5)/n},bw=Math.min(48,pw/n*.64),v,sv="",lab=n<=8?fmt:fmtn;
+  var T=24,B=26,H=250,ph=H-T-B,mx=Math.max.apply(null,allP.map(function(k){return nzSnap(Z[k],nzTyp).tot}))*1.12||1,st=ticks(mx),Y=function(v){return T+ph-ph*v/mx};
+  for(v=0;v<=mx;v+=st)sv+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fmtn(v)+'</text>';
+  days.forEach(function(d,i){
+    sv+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" style="font-size:'+(n>24?7:n>16?8.5:11)+'px">'+d.getDate()+'.'+(d.getMonth()+1)+'</text>';
+    var k=key(d),a=Z[k]?nzSnap(Z[k],nzTyp):null;if(!a)return;
+    var segs=[4,3,2,1,0].map(function(j){return [a.b[j],"r"+(j+1),AGE_N[j]]}),y0=Y(0),hh;
+    segs.forEach(function(g){hh=ph*g[0]/mx;if(hh<=0)return;sv+='<rect x="'+(X(i)-bw/2)+'" y="'+(y0-hh)+'" width="'+bw+'" height="'+hh+'" fill="var(--'+g[1]+')" stroke="var(--sf)" stroke-width="2"/>';y0-=hh});
+    if(n<=16||k==day)sv+='<text x="'+X(i)+'" y="'+(y0-6)+'" text-anchor="middle" style="fill:var(--tx);font-weight:700">'+lab(a.tot)+'</text>';
+    if(k==day)sv+='<rect x="'+(X(i)-bw/2-3)+'" y="'+(y0-3)+'" width="'+(bw+6)+'" height="'+(Y(0)-y0+6)+'" fill="none" stroke="var(--tx)" stroke-width="2" rx="2"/>';
+    sv+='<rect data-nd="'+k+'" x="'+(X(i)-pw/n/2)+'" y="'+T+'" width="'+(pw/n)+'" height="'+(ph+4)+'" fill="#000" fill-opacity="0" style="cursor:pointer"><title>'+show(d)+': '+fmt(a.tot)+' м² ('+fmtn(a.q)+' шт.)&#10;приход '+fmt(a.I)+' м² ('+fmtn(a.IQ)+' шт.), расход '+fmt(a.O)+' м² ('+fmtn(a.OQ)+' шт.)'+nzIO(a)+'&#10;'+segs.slice().reverse().filter(function(g){return g[0]>0}).map(function(g){return g[2]+': '+fmt(g[0])+' м²'}).join("&#10;")+'</title></rect>'});
+  h+='<h3>НЗП по дням, м²'+(nzFrom||nzTo?' <span class="sub">('+dl(Z[allP[0]].d)+' – '+dl(Z[allP[allP.length-1]].d)+')</span>':'')+'</h3><div class="x"><svg viewBox="0 0 640 250" role="img" aria-label="НЗП по дням">'+sv+'</svg></div><div class="lg">'+AGE_N.map(function(t,j){return '<span><i class="r'+(j+1)+'"></i>'+t+'</span>'}).join("")+'</div>';
+  var H2=170,T2=16,B2=24,half=(H2-T2-B2)/2,mid=T2+half,mx2=Math.max.apply(null,allP.map(function(k){var a=nzSnap(Z[k],nzTyp);return Math.max(a.I,a.O)}))*1.2||1,st2=ticks(mx2*2),Y2=function(v){return mid-half*v/mx2};
+  sv='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+mid+'" y2="'+mid+'" stroke="var(--tx)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(mid+4)+'" text-anchor="end">0</text>';
+  for(v=st2;v<=mx2;v+=st2)sv+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y2(v)+'" y2="'+Y2(v)+'" stroke="var(--ln)"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y2(-v)+'" y2="'+Y2(-v)+'" stroke="var(--ln)"/><text x="'+(L-6)+'" y="'+(Y2(v)+4)+'" text-anchor="end">'+fmtn(v)+'</text><text x="'+(L-6)+'" y="'+(Y2(-v)+4)+'" text-anchor="end">'+fmtn(v)+'</text>';
+  days.forEach(function(d,i){
+    sv+='<text x="'+X(i)+'" y="'+(H2-8)+'" text-anchor="middle" style="font-size:'+(n>24?7:n>16?8.5:11)+'px">'+d.getDate()+'.'+(d.getMonth()+1)+'</text>';
+    var a=Z[key(d)]?nzSnap(Z[key(d)],nzTyp):null;if(!a)return;var hu=half*a.I/mx2,hd=half*a.O/mx2;
+    sv+='<rect x="'+(X(i)-bw/2)+'" y="'+(mid-hu)+'" width="'+bw+'" height="'+hu+'" fill="var(--ac)"><title>'+show(d)+'&#10;приход '+fmt(a.I)+' м² ('+fmtn(a.IQ)+' шт.)&#10;расход '+fmt(a.O)+' м² ('+fmtn(a.OQ)+' шт.)'+nzIO(a)+'</title></rect><rect x="'+(X(i)-bw/2)+'" y="'+mid+'" width="'+bw+'" height="'+hd+'" fill="var(--pl)"><title>'+show(d)+'&#10;приход '+fmt(a.I)+' м² ('+fmtn(a.IQ)+' шт.)&#10;расход '+fmt(a.O)+' м² ('+fmtn(a.OQ)+' шт.)'+nzIO(a)+'</title></rect>';
+    if(n<=12)sv+='<text x="'+X(i)+'" y="'+(mid-hu-4)+'" text-anchor="middle">'+lab(a.I)+'</text><text x="'+X(i)+'" y="'+(mid+hd+12)+'" text-anchor="middle">'+lab(a.O)+'</text>'});
+  h+='<h3>Движение по складу за день, м²'+(nzFrom||nzTo?' <span class="sub">('+dl(Z[allP[0]].d)+' – '+dl(Z[allP[allP.length-1]].d)+')</span>':'')+'</h3><div class="x"><svg viewBox="0 0 640 170" role="img" aria-label="Поступило и ушло со склада по дням">'+sv+'</svg></div><div class="lg"><span><i style="background:var(--ac)"></i>Поступило на склад</span><span><i style="background:var(--pl)"></i>Ушло со склада</span></div>';
+  var yt=s.ty,sm=0,sq=0,s7=0,s15=0,s30=0;tl.forEach(function(x){sm+=yt[x].m;sq+=yt[x].q;s7+=yt[x].o7;s15+=yt[x].o15;s30+=yt[x].o30});
+  h+='<h3>По типам изделий на '+dl(Z[day].d)+'</h3><div class="x"><table><thead><tr><th class="l">Тип</th><th>Шт.</th><th>НЗП, м²</th><th>Доля</th><th>Старше 7 дней, м²</th><th>Доля старше 7 дней</th><th>Доля старше 15 дней</th><th>Доля старше 30 дней</th></tr></thead><tbody>'+tl.filter(function(x){return yt[x].q>0}).map(function(x){var y=yt[x];return '<tr><td class="l"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--t'+(TYPES.indexOf(x)+1)+')"></i>'+x+'</td><td>'+fmtn(y.q)+'</td><td>'+fmt(y.m)+'</td><td>'+pct(y.m,sm)+'</td><td>'+fmt(y.o7)+'</td><td>'+pct(y.o7,y.m)+'</td><td>'+pct(y.o15,y.m)+'</td><td>'+pct(y.o30,y.m)+'</td></tr>'}).join("")+'<tr style="font-weight:700"><td class="l">Итого</td><td>'+fmtn(sq)+'</td><td>'+fmt(sm)+'</td><td>'+pct(sm,sm)+'</td><td>'+fmt(s7)+'</td><td>'+pct(s7,sm)+'</td><td>'+pct(s15,sm)+'</td><td>'+pct(s30,sm)+'</td></tr></tbody></table></div>';
+  var og={};Z[day].rows.forEach(function(r){if(!(r.e>0)||!nzHit(r)||(nzTyp&&r.t!==nzTyp))return;var kk=r.lot+"\u0001"+r.n+"\u0001"+r.t+"\u0001"+r.ob,x=og[kk]||(og[kk]={lot:r.lot,n:r.n,t:r.t,ob:r.ob,age:r.age,e:0,em:0});x.e+=r.e;x.em+=r.em});
+  var rows=Object.keys(og).map(function(k){return og[k]}).sort(function(a,b){return b.age-a.age||b.em-a.em}).slice(0,10);
+  h+='<h3>Самые старые партии на '+dl(Z[day].d)+'</h3><div class="x"><table><thead><tr><th class="l">Серия партии</th><th class="l">Номенклатура</th><th class="l">Объект</th><th class="l">Тип</th><th>Возраст, дн.</th><th>Шт.</th><th>м²</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td class="l">'+r.lot.replace(/_/g," · ")+'</td><td class="l" style="white-space:normal;min-width:240px">'+r.n+'</td><td class="l" style="white-space:normal;min-width:200px">'+(r.ob||"—")+'</td><td class="l">'+r.t+'</td><td'+(r.age>=15?' class="bad"':'')+'>'+r.age+'</td><td>'+fmtn(r.e)+'</td><td>'+fmt(r.em)+'</td></tr>'}).join("")+'</tbody></table></div>';
+  var ob={};Z[day].rows.forEach(function(r){if(!(r.e>0)||!nzHit(r)||(nzTyp&&r.t!==nzTyp))return;var k=r.ob||"Без объекта",x=ob[k]||(ob[k]={q:0,m:0,t:{},o7:0,o15:0,o30:0});x.q+=r.e;x.m+=r.em;x.t[r.t]=(x.t[r.t]||0)+r.em;if(r.age>=8)x.o7+=r.em;if(r.age>=15)x.o15+=r.em;if(r.age>30)x.o30+=r.em});
+  var ok=Object.keys(ob).sort(function(a,b){return ob[b].m-ob[a].m}),ot=tl.filter(function(x){return ok.some(function(k){return ob[k].t[x]})}),OT={q:0,m:0,t:{},o7:0,o15:0,o30:0};
+  ok.forEach(function(k){var x=ob[k];OT.q+=x.q;OT.m+=x.m;OT.o7+=x.o7;OT.o15+=x.o15;OT.o30+=x.o30;ot.forEach(function(x2){OT.t[x2]=(OT.t[x2]||0)+(x.t[x2]||0)})});
+  var orow=function(nm,x,b){var tdl=function(v){return "<td>"+(b?"<b>"+v+"</b>":v)+"</td>"};return "<tr"+(b?' style="border-top:2px solid var(--ln)"':"")+'><td class="l" style="white-space:normal;min-width:240px">'+(b?"<b>"+nm+"</b>":nm)+"</td>"+tdl(fmtn(x.q))+tdl(fmt(x.m))+tdl(pct(x.m,OT.m))+ot.map(function(x2){return tdl(x.t[x2]?fmt(x.t[x2]):"—")}).join("")+tdl(fmt(x.o7))+tdl(fmt(x.o15))+tdl(fmt(x.o30))+"</tr>"};
+  h+='<h3>НЗП '+nzN+' по объектам на '+dl(Z[day].d)+'</h3><div class="x"><table><thead><tr><th class="l">Объект</th><th>Шт.</th><th>НЗП, м²</th><th>Доля</th>'+ot.map(function(x){return "<th>"+x+", м²</th>"}).join("")+'<th>Старше 7 дн., м²</th><th>Старше 15 дн., м²</th><th>Старше 30 дн., м²</th></tr></thead><tbody>'+ok.map(function(k){return orow(k,ob[k],false)}).join("")+orow("Итого",OT,true)+"</tbody></table></div>";
+  h+='<h3>Таблица по дням</h3><div class="x"><table><thead><tr><th>Дата</th><th>Сейчас в НЗП, м²</th><th>Ушло, м²</th><th>Поступило, м²</th><th>Старше 7 дней</th><th>Старше 15 дней</th><th>Старше 30 дней</th></tr></thead><tbody>'+all.map(function(k){var a=nzSnap(Z[k],nzTyp);return '<tr class="'+(k==day?"sel":"")+'"><td>'+dl(Z[k].d)+'</td><td>'+fmt(a.tot)+'</td><td>'+fmt(a.O)+'</td><td>'+fmt(a.I)+'</td><td>'+pct(ageSum(a.b,2),a.tot)+'</td><td>'+pct(ageSum(a.b,3),a.tot)+'</td><td>'+pct(a.b[4],a.tot)+'</td></tr>'}).join("")+'</tbody></table></div>';
+  h+=edNzTable(t,day)+edBar();
+  tab=tab0;return h+'</section>'}
 function renderDay(){
   $("tabs").innerHTML=tabsH();$("fvs").innerHTML="";
   var R=rpRange(),sel=function(id,v){return '<select id="'+id+'"><option value="д"'+(v=="д"?" selected":"")+'>день</option><option value="н"'+(v=="н"?" selected":"")+'>ночь</option></select>'};
   var h='<div class="dyc"><span class="mt">Отчёт за период:</span><button data-dy="0">Последние сутки</button><button data-dy="3">Последние 3 суток</button><label>с <input type="date" id="rfd" value="'+iso(R.f)+'"> '+sel("rfs",R.fs)+'</label><label>по <input type="date" id="rtd" value="'+iso(R.t)+'"> '+sel("rts",R.ts)+'</label></div>';
   var ks=Object.keys(NAMES),rs='<div class="seg" role="group" aria-label="Цех" style="margin:0 0 12px">'+ks.map(function(k){return '<button data-rs="'+k+'" aria-pressed="'+(RS==k)+'">'+NAMES[k]+'</button>'}).join("")+'<button data-rs="all" aria-pressed="'+(RS=="all")+'">Оба цеха</button></div>';
-  $("dayV").innerHTML=h+ddHtml(R)+'<details class="ddx"><summary>Подробно: таблица по цехам и ССЗ, бригады, выработка, НЗП</summary>'+rs+ks.filter(function(t){return RS=="all"||RS==t}).map(function(t){return sszShop(t,R)+rpShop(t,R)}).join("")+'</details>'}
+  $("dayV").innerHTML=h+ddHtml(R)+'<details class="ddx"><summary>Подробно: таблица по цехам, бригады, выработка, НЗП</summary>'+rs+ks.filter(function(t){return RS=="all"||RS==t}).map(function(t){return rpShop(t,R)}).join("")+'</details>'+'<div id="setV">'+setHtml()+'</div>'+edBar()}
 function render(){
-  document.body.classList.toggle("dv",view=="day"||view=="week"||view=="load");if(view=="load"){renderLoad();return}if(view=="day"){renderDay();return}if(view=="week"){renderWeek();return}
+  document.body.classList.toggle("dv",view=="day"||view=="week"||view=="nz"||view=="load");if(view=="load"){renderLoad();return}if(view=="day"){renderDay();return}if(view=="week"){renderWeek();return}if(view=="nz"){renderNz();return}
   var C=calc(tab),pm=C.pm(pv),fm=C.fm,gap=fm-pm;
   $("tabs").innerHTML=tabsH();
+  $("shs").innerHTML="Цех:"+Object.keys(NAMES).map(function(k){return '<button data-t="'+k+'" aria-pressed="'+(k==tab)+'">'+NAMES[k]+'</button>'}).join("")+'<button data-set="1" title="Коэффициенты, показатели факта, названия цехов">⚙ Настройки</button>';
   $("pvs").innerHTML="План для сравнения:"+Object.keys(PV).map(function(k){return '<button data-v="'+k+'" aria-pressed="'+(k==pv)+'">'+PV[k]+'</button>'}).join("");
   $("fvs").innerHTML="Факт:"+["o","r","m"].filter(function(k){return k!="m"||KMS[tab]>0}).map(function(k){return '<button data-fv="'+k+'" aria-pressed="'+(k==fvE(tab))+'">'+FVN[k]+'</button>'}).join("");
   $("ms").innerHTML=[["tot","За период"],["day","По дням"]].map(function(m){return '<button data-m="'+m[0]+'" aria-pressed="'+(m[0]==mode)+'">'+m[1]+'</button>'}).join("");
@@ -1025,12 +1514,9 @@ function render(){
   document.querySelectorAll(".per button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p==pk)});
   $("pf").value=iso(C.from);$("pt").value=iso(C.to);$("pfs").value=PFS;$("pts").value=PTS;
   $("meta").textContent="Цех «"+NAMES[tab]+"» · период "+dl(C.from)+" – "+dl(C.to)+(PFS=="н"||PTS=="д"?" (с "+(PFS=="н"?"ночи":"дня")+" по "+(PTS=="д"?"день":"ночь")+")":"")+" ("+C.N+" дн.) · факт по "+(C.lf?dl(C.lf):"—")+(S[tab].demo?" · демо-данные, замените в блоке «Ввод данных»":"");
-  var Z=nzp(C);
   var kc=function(t,v,s,b){return '<div><span class="mt">'+t+'</span><b class="'+(b?"bad":"")+'">'+v+'</b><small>'+s+'</small></div>'};
   $("kpi").innerHTML=kc("Факт за период · "+FVN[fvE(tab)],fmt(fm)+" м²","план «"+PV[pv]+"»: "+fmt(pm)+" м²",false)+
-   kc("Выполнение плана «"+PV[pv]+"»",pct(fm,pm),(pm?(gap<0?"отставание ":"опережение ")+fmt(Math.abs(gap))+" м²":"плана за период нет"),gap<0)+
-   (Z?kc("НЗП на "+show(Z.d),fmt(Z.tot)+" м²",Z.delta===null?"предыдущего среза нет":(Z.delta<0?"−":"+")+fmt(Math.abs(Z.delta))+" м² к "+show(Z.prev),false)+kc("Старше 7 дней",pct(Z.old,Z.tot),fmt(Z.old)+" м² из "+fmt(Z.tot),false)
-    :kc("НЗП","—","нет срезов за период",false)+kc("Старше 7 дней","—","нет срезов за период",false));
+   kc("Выполнение плана «"+PV[pv]+"»",pct(fm,pm),(pm?(gap<0?"отставание ":"опережение ")+fmt(Math.abs(gap))+" м²":"плана за период нет"),gap<0);
   $("chT").textContent=mode=="tot"?"План и факт за период, м²":"Выпуск по дням, м²";$("chL").style.display=mode=="tot"?"none":"";
   var full=C.cum[pv][C.N-1],txt;
   if(C.cut<0)txt="За выбранный период фактических данных ещё нет";
@@ -1050,6 +1536,8 @@ function render(){
   doBlock(C);
   $("ppS").textContent=BA?"Факт («"+FVN[fvE(tab)]+"») ÷ явка, за выбранный период, м². Считаются смены, по которым в данных есть явка: сумма м² этих смен делится на сумму явки (человеко-смен).":"";
   $("pp").innerHTML=BA?'<thead><tr><th>Бригада</th><th>Смен с явкой</th><th>Явка, чел.-смен</th><th>Средняя явка, чел.</th><th>Факт этих смен, м²</th><th>На 1 чел. в смену, м²</th></tr></thead><tbody>'+rows.map(function(r,i){var a=r[1],last=i==rows.length-1;return '<tr'+(last?' style="font-weight:700"':'')+'><td>'+r[0]+'</td><td>'+a.sc+'</td><td>'+fmtn(a.y)+'</td><td>'+(a.sc?fmt(a.y/a.sc):"—")+'</td><td>'+fmt(a.fy)+'</td><td>'+(pr(a)==null?"—":fmt(pr(a)))+'</td></tr>'}).join("")+'</tbody>':"";
+  var sv=$("setV");if(sv)sv.innerHTML=setHtml();
+  var eb=$("edV");if(eb)eb.innerHTML=edBar();
 }
 function chartTot(C){
   var Wd=640,H=220,bw=96,base=170,top=34,items=Object.keys(PV).map(function(v){return {n:PV[v],v:C.pm(v),c:"var(--pl)",pc:1}}).concat([{n:"Факт",v:C.fm,c:"var(--ac)",pc:0}]),mx=Math.max.apply(null,items.map(function(x){return x.v}))*1.12||1,s='<line x1="20" x2="'+(Wd-20)+'" y1="'+base+'" y2="'+base+'" stroke="var(--ln)"/>';
@@ -1098,8 +1586,11 @@ function mtDraw(){var B=mParse($("iB").value),O=mParse($("iO").value),ys={2026:1
   $("mt").innerHTML=h+'</tbody></table>'}
 function mtSync(){var b={},o={};document.querySelectorAll("#mt .mi").forEach(function(i){var v=i.value.replace(/\s/g,"").replace(",","."),k=i.dataset.k;(k[0]=="b"?b:o)[+k.slice(1)]=v});
   $("iB").value=mText($("iB").value,mtYear,b);$("iO").value=mText($("iO").value,mtYear,o);S[tab].budget=$("iB").value;S[tab].oper=$("iO").value}
-document.addEventListener("input",function(e){if(e.target.classList&&e.target.classList.contains("mi")){mtSync();render()}});
-document.addEventListener("change",function(e){if(e.target.id=="mty"){mtYear=+e.target.value;mtDraw()}});
+document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest("[data-ed]")){edInput(e.target);return}
+  if(e.target.classList&&e.target.classList.contains("mi")){mtSync();render()}
+  else if(e.target.id=="nzq"){nzQv=e.target.value;clearTimeout(nzQ);nzQ=setTimeout(function(){nzQ=String(nzQv||"").trim().toLowerCase();render()},350)}});
+document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("[data-ed]")){edCommit(e.target);return}
+  if(e.target.id=="mty"){mtYear=+e.target.value;mtDraw()}});
 function fill(){var D=S[tab];$("iB").value=D.budget;$("iO").value=D.oper;$("iS").value=D.sz;$("iG").value=D.sched||"";$("iF").value=D.fact||"";$("iT").value=D.tmap||"";$("iN").value=D.names||"";mtDraw();$("st").textContent=""}
 function preset(p){
   var lf=parseSz(S[tab].sz,S[tab].fact,RSU[tab],KMS[tab],fvE(tab)).lf||today();pk=p;PFS="д";PTS="н";
@@ -1108,11 +1599,31 @@ function preset(p){
   else if(p[0]=="M"){var mi=+p.slice(1),yy=lf.getFullYear();pk=p;pf=iso(new Date(yy,mi,1,12));pt=iso(new Date(yy,mi+1,0,12));PTS="н"}
   else{pf=iso(shift(lf,1-p));pt=iso(lf)}
 }
-document.addEventListener("click",function(e){var nd=e.target.closest("[data-nd]");if(nd){nzDay=+nd.dataset.nd;render();return}var b=e.target.closest("button");if(!b)return;
-  if(b.dataset.nm){nzMode=b.dataset.nm;render()}
-  else if(b.dataset.nt!==undefined){nzTyp=b.dataset.nt||null;render()}
-  else if(b.dataset.view){view=b.dataset.view;render()}
+document.addEventListener("click",function(e){var nd=e.target.closest("[data-nd]");if(nd){nzDay=+nd.dataset.nd;render();return}
+  var ed=e.target.closest("[data-ed]");if(ed&&!e.target.closest("input")){edOpen(ed);return}
+  var sc=e.target.closest("[data-sch]");if(sc){edSchClick(sc);return}
+  var b=e.target.closest("button");if(!b)return;
+  // кнопки панели настроек проверяем до общего поиска кнопки: внутри панели есть свои кнопки
+  if(b.id=="setSave"){setSave();return}
+  if(b.id=="setReset"){setReset();return}
+  if(b.dataset.set!==undefined){setOpen();return}
+  if(b.id=="edSave"){edSave();return}
+  if(b.id=="edCancel"){edCancel();return}
+  if(b.id=="edCheck"){edCheck();return}
+  if(b.id=="nzAdd"){edNzAdd(b.dataset.t,+b.dataset.k);return}
+  if(b.dataset.lded!==undefined){ldEdit(+b.dataset.lded);return}
+  if(b.dataset.lddel!==undefined){ldDel(+b.dataset.lddel);return}
+  if(b.dataset.ldundo!==undefined){ldUndoAt(+b.dataset.ldundo);return}
+  if(b.dataset.nzdel!==undefined){edNzDel(b.dataset.t,+b.dataset.k,+b.dataset.nzdel);return}
+  if(b.dataset.view){view=b.dataset.view;render()}
   else if(b.dataset.rs){RS=b.dataset.rs;render()}
+  else if(b.dataset.nzt){RS=b.dataset.nzt;render()}
+  else if(b.dataset.nzf!==undefined){nzTyp=b.dataset.nzf||null;render()}
+  else if(b.dataset.nzp){var p=b.dataset.nzp,last=null;Object.keys(NAMES).forEach(function(t){var Z=parseNzp(S[t].nzp,S[t].tmap,S[t].nom,S[t].obj),ks=Object.keys(Z).map(Number).sort(function(a,b){return a-b});if(ks.length&&(last===null||ks[ks.length-1]>last))last=ks[ks.length-1]});
+    if(p=="all"){nzFrom="";nzTo=""}
+    else if(last!==null){var ld2=new Date(last/1e4,Math.floor(last/100)%100-1,last%100,12);nzTo=iso(ld2);
+      if(p=="m"){nzFrom=iso(new Date(ld2.getFullYear(),ld2.getMonth(),1,12))}else{nzFrom=iso(shift(ld2,1-(+p)))}}
+    render()}
   else if(b.dataset.wk){WKE=iso(shift(wkEnd(),+b.dataset.wk));render()}
   else if(b.id=="wkSave"){wkSave()}
   else if(b.id=="wkc"){wkCopy()}
@@ -1124,15 +1635,14 @@ document.addEventListener("click",function(e){var nd=e.target.closest("[data-nd]
   else if(b.dataset.m){mode=b.dataset.m;render()}
   else if(b.dataset.p){preset(b.dataset.p);render()}
   else if(b.id=="sv"){
-    S[tab]={budget:$("iB").value,oper:$("iO").value,sz:$("iS").value,fact:$("iF").value,nzp:S[tab].nzp||"",nom:S[tab].nom||"",obj:S[tab].obj||"",tmap:$("iT").value,sched:$("iG").value,names:$("iN").value};delete S.demo;
+    S[tab]={budget:$("iB").value,oper:$("iO").value,sz:$("iS").value,fact:$("iF").value,nzp:S[tab].nzp||"",nom:S[tab].nom||"",obj:S[tab].obj||"",tmap:$("iT").value,sched:$("iG").value,bnames:S[tab].bnames||"",names:$("iN").value};delete S.demo;
     try{localStorage.setItem("prod-dash",JSON.stringify(S))}catch(x){}
     var ok=function(m){$("st").textContent=m};
     if(JSON.stringify(nzStrip()).length>250000){ok("Слишком много данных для сохранения в основной документ базы.");return}
     if(nzDb)nzSave().then(function(){return dbPut("state","main",nzStrip())}).then(function(){ok("Сохранено, увидят все, у кого открыт дашборд")}).catch(function(){ok("Не удалось сохранить в общую базу: нужны права на запись. Данные сохранены только в этом браузере")});
     else ok("Сохранено только в этом браузере");
     render()}});
-document.addEventListener("input",function(e){if(e.target.id=="nzQ"){nzQv=e.target.value.trim();nzQ=nzQv.toLowerCase();render()}});
-document.addEventListener("change",function(e){if(e.target.id=="pmo"){if(e.target.value!=="")preset("M"+e.target.value);render();return}if(e.target.id=="wke"){if(e.target.value){var d=pdate(e.target.value);while(d.getDay()!=0)d=shift(d,1);WKE=iso(d);render()}return}if(e.target.id=="rfd"||e.target.id=="rtd"||e.target.id=="rfs"||e.target.id=="rts"){if($("rfd").value&&$("rtd").value)RP={f:$("rfd").value,fs:$("rfs").value,t:$("rtd").value,ts:$("rts").value};render();return}if(e.target.id=="nzD"){nzDay=+e.target.value;render();return}if(e.target.id=="pfs"||e.target.id=="pts"){PFS=$("pfs").value;PTS=$("pts").value;pk="c";render();return}if(e.target.id=="pf"||e.target.id=="pt"){if($("pf").value)pf=$("pf").value;if($("pt").value)pt=$("pt").value;pk="c";render()}});
+document.addEventListener("change",function(e){if(e.target.id=="pmo"){if(e.target.value!=="")preset("M"+e.target.value);render();return}if(e.target.id=="wke"){if(e.target.value){var d=pdate(e.target.value);while(d.getDay()!=0)d=shift(d,1);WKE=iso(d);render()}return}if(e.target.id=="rfd"||e.target.id=="rtd"||e.target.id=="rfs"||e.target.id=="rts"){if($("rfd").value&&$("rtd").value)RP={f:$("rfd").value,fs:$("rfs").value,t:$("rtd").value,ts:$("rts").value};render();return}if(e.target.id=="pfs"||e.target.id=="pts"){PFS=$("pfs").value;PTS=$("pts").value;pk="c";render();return}if(e.target.id=="pf"||e.target.id=="pt"){if($("pf").value)pf=$("pf").value;if($("pt").value)pt=$("pt").value;pk="c";render();return}if(e.target.id=="nzf"||e.target.id=="nzt"){nzFrom=$("nzf").value;nzTo=$("nzt").value;render()}});
 $("fl").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("iS").value=String(r.result)};r.readAsText(f,"utf-8")};
 $("fx").onchange=function(){var f=this.files[0],inp=this;if(!f)return;var r=new FileReader();
   r.onload=function(){try{
@@ -1166,7 +1676,8 @@ $("fz").onchange=function(){var fs=[].slice.call(this.files),inp=this;if(!fs.len
 $("iT").oninput=function(){S[tab].tmap=this.value;render()};
 fill();render();
 /* ===== База дашборда: API сервиса (spk/api.py) ===== */
-var nzDb=null,nzDocs={alu:{},pvh:{}},nzDict={},nzSaved={},DBSEQ=0,DBVER={},DBTIMER=null,DBBUSY=false;
+var nzDb=null,nzDocs={alu:{},pvh:{}},nzDict={},nzSaved={},DBSEQ=0,DBVER={},DBTIMER=null,DBBUSY=false,UNDO=null,UNDO_H=[];
+try{var lu=localStorage.getItem("prod-dash-undo");if(lu)UNDO=JSON.parse(lu)}catch(e){}
 function nzStrip(){var c=JSON.parse(JSON.stringify(S));["alu","pvh"].forEach(function(t){if(c[t]){delete c[t].nzp;delete c[t].nom;delete c[t].obj}});return c}
 function nzApply(){["alu","pvh"].forEach(function(t){if(!S[t])return;var ks=Object.keys(nzDocs[t]||{}).sort();if(ks.length)S[t].nzp=ks.map(function(k){return nzDocs[t][k]}).join("\n");
   var dd=nzDict[t];if(dd){S[t].nom=dd.nom||"";S[t].obj=dd.obj||""}})}
@@ -1183,11 +1694,12 @@ function nzSave(){if(!nzDb)return Promise.resolve();var jobs=[];
   ["alu","pvh"].forEach(function(t){var D=S[t];if(!D)return;var g={},ord=[];
     String(D.nzp||"").split(/\r?\n/).forEach(function(l){var d=pdate(l.split(";")[0]);if(!d)return;var id=t+"-"+key(d);if(!g[id]){g[id]={d:l.split(";")[0],t:[]};ord.push(id)}g[id].t.push(l)});
     ord.forEach(function(id){var txt=g[id].t.join("\n");if(nzSaved[id]!==txt)jobs.push(function(){return dbPut("nzp",id,{t:t,d:g[id].d,lines:txt}).then(function(){nzSaved[id]=txt})})});
-    Object.keys(nzSaved).forEach(function(id){if(id.indexOf(t+"-")==0&&!g[id])jobs.push(function(){return dbDel("nzp",id).then(function(){delete nzSaved[id]})})});
     var sg=(D.nom||"")+"\u0001"+(D.obj||"");if((D.nom||D.obj)&&nzSaved["d-"+t]!==sg){var nm0=D.nom||"",ob0=D.obj||"";jobs.push(function(){return dbPut("nzd",t,{nom:nm0,obj:ob0}).then(function(){nzSaved["d-"+t]=sg})})}});
   return jobs.reduce(function(p,j){return p.then(j)},Promise.resolve())}
-function dbApply(docs){var st={},nz={alu:{},pvh:{}},nd={},wk={},brk={},rsu={},msd={};
-  docs.forEach(function(x){var k=dbKey(x.collection,x.id);DBVER[k]=x.version;DBSEQ=Math.max(DBSEQ,x.seq);
+function dbApply(docs){var st={},nz={alu:{},pvh:{}},nd={},wk={},brk={},rsu={},msd={},un=null,unH={};
+  if(edN()){var mine=docs.some(function(x){return x.collection=="state"||x.collection=="nzp"||x.collection=="nzd"});if(mine){ED.msg="В базе появились новые данные, а на экране есть несохранённые правки — они не применены. Нажмите «Сохранить» ещё раз или «Отменить правки».";return}}
+  docs.forEach(function(x){DBVER[dbKey(x.collection,x.id)]=x.version;DBSEQ=Math.max(DBSEQ,x.seq);
+    if(x.collection=="undo"){if(x.id=="last")un=x.deleted?null:x.data;else if(/^h\d+$/.test(x.id))unH[x.id]=x.deleted?null:x.data;return}
     if(x.deleted){if(x.collection=="nzp")delete nzSaved[x.id];return}
     var v=x.data;if(!v)return;
     if(x.collection=="state")st=v;
@@ -1196,10 +1708,17 @@ function dbApply(docs){var st={},nz={alu:{},pvh:{}},nd={},wk={},brk={},rsu={},ms
     else if(x.collection=="wk")wk[x.id]=v;
     else if(x.collection=="brk")brk[x.id]=v;
     else if(x.collection=="rsu")rsu[x.id]=v;
-    else if(x.collection=="msd")msd[x.id]=v});
+    else if(x.collection=="msd")msd[x.id]=v;
+    else if(x.collection=="settings"&&x.id=="main")setApply(v)});
   var changed=false;
   if(st&&st.pvh&&st.alu){S=JSON.parse(JSON.stringify(st));changed=true}
+  // коэффициенты и названия могли поменяться — пересобираем поля ввода и селекторы цехов
+  if(changed){try{fill()}catch(e){}}
   nzDocs=nz;nzDict=nd;WKD=wk;BRK=brk;RSUB=rsu;MSD=msd;
+  if(docs.some(function(x){return x.collection=="undo"})){UNDO=un;try{if(un)localStorage.setItem("prod-dash-undo",JSON.stringify(un));else localStorage.removeItem("prod-dash-undo")}catch(e){}
+    // история из базы заменяет память только если в ней есть записи: иначе опрос базы затрёт
+    // только что сделанную запись, пока ldLog ещё не дописал h1
+    var hs=[];for(var i=1;i<=UNDO_N;i++){var v=unH["h"+i];if(v&&v.at)hs.push(v)}if(hs.length)UNDO_H=hs}
   nzApply();if(changed&&(!filled||!document.querySelector("details[open]")))fill();filled=true;render()}
 function dbPoll(){if(DBBUSY||!nzDb)return;DBBUSY=true;
   fetch("/api/db/changes?since="+DBSEQ,{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -1211,7 +1730,7 @@ function dbStart(){nzDb={doc:function(p){var i=p.indexOf("/"),c=p.slice(0,i),id=
 dbStart();
 (function(){var u=$("spkUser");if(!u)return;
   fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(m){if(!m)return;
-    window.SPK_SYNC_S=m.sync_interval_s;
+    window.SPK_SYNC_S=m.sync_interval_s;window.SPK_USER=m.display_name||m.username||"";
     var h='<span title="'+(m.role||"без роли")+'">'+(m.display_name||m.username)+'</span>';
     if(m.role=="administrator")h+=' · <a href="/settings">Настройки</a> · <a href="/admin/users">Пользователи</a>';
     h+=' · <a href="/account/sessions">Сессии</a> · <a href="/logout" onclick="return spkLogout()">Выйти</a>';

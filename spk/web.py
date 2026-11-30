@@ -191,8 +191,10 @@ class _StateCookieMiddleware(SessionMiddleware):
 
 def not_configured(request: Request, reason: str) -> HTMLResponse:
     """Страница «Не настроено»: что не так и чего не хватает — без значений параметров."""
-    missing = [name for name in ("DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD")
-               if not getattr(config, name)]
+    missing = [] if config.DB_URL else [
+        name for name in ("DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD")
+        if not getattr(config, name)
+    ]
     response = TEMPLATES.TemplateResponse(
         request, "not_configured.html",
         {"request": request, "reason": reason, "missing": missing, "sess": None, "nav": [],
