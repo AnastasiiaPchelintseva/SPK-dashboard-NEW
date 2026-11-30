@@ -1046,19 +1046,24 @@ function nzNomOpts(t){return nzNomList(t).map(function(x){return '<option value=
 function nzObjOpts(t){return nzObjList(t).map(function(x){return '<option value="'+x.id+'">'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
 // объект, который чаще всего встречается у этой номенклатуры в срезах НЗП (подсказка при ручном добавлении)
 function nzObjGuess(t,nmId){var cnt={},best="",bn=0;String(S[t].nzp||"").split(/\r?\n/).forEach(function(l){var c=l.split(";");if(c[2]!==nmId||!c[9])return;cnt[c[9]]=(cnt[c[9]]||0)+1;if(cnt[c[9]]>bn){bn=cnt[c[9]];best=c[9]}});return best}
+// все объекты, у которых эта номенклатура уже встречалась в срезах НЗП (для ПВХ одна конструкция бывает у разных объектов)
+function nzObjUsed(t,nmId){var cnt={};String(S[t].nzp||"").split(/\r?\n/).forEach(function(l){var c=l.split(";");if(c[2]===nmId&&c[9])cnt[c[9]]=(cnt[c[9]]||0)+1});return Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})}
 function edNzAdd(t,k){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
   var nm=$("nzN")?$("nzN").value.trim():"",ob=$("nzO")?$("nzO").value.trim():"",q=edNum($("nzQ")?$("nzQ").value:""),m=edNum($("nzM")?$("nzM").value:"");
   if(!nm){ED.msg="Выберите номенклатуру из справочника.";render();return}
   if(q===null||m===null){ED.msg="Штуки и м² должны быть числами.";render();return}
   var M=nomMap(S[t].nom),OM=nomMap(S[t].obj),nmId=M[nm]!==undefined?nm:nm,obId=ob?(OM[ob]!==undefined?ob:ob):"";
-  if(!obId){var g=nzObjGuess(t,nmId);if(g&&OM[g]!==undefined){obId=g;ED.msg="Объект не выбран — подставлен тот, что чаще всего встречается у этой номенклатуры: "+OM[g]+". Проверьте его перед сохранением."}}
+  if(!obId){var g=nzObjGuess(t,nmId),us=nzObjUsed(t,nmId);
+    if(us.length>1){ED.msg="У этой номенклатуры уже есть строки с разными объектами ("+us.map(function(x){return OM[x]||x}).join("; ")+"). Объект не подставлен — выберите нужный в списке «объект».";render();return}
+    if(g&&OM[g]!==undefined){obId=g;ED.msg="Объект не выбран — подставлен тот, что чаще всего встречается у этой номенклатуры: "+OM[g]+". Проверьте его перед сохранением."}}
   var d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),lot=iso(d).replace(/-/g,"")+"_ручной";
   e.lines.push(dl(d)+";"+lot+";"+nmId.replace(/[;\r\n]+/g,",")+";"+q+";"+m+";0;0;0;0;"+obId.replace(/[;\r\n]+/g,","));
   ED.msg=(ED.msg&&/подставлен/.test(ED.msg)?ED.msg+" ":"")+"Строка добавлена в черновик: "+(M[nmId]!==undefined?M[nmId]:nmId)+" — "+fmt(m)+" м². Нажмите «Сохранить».";render()}
 function edNzDel(t,k,ix){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
   if(ix<0||ix>=e.lines.length)return;var l=e.lines.splice(ix,1)[0];ED.msg="Строка удалена из черновика: "+l.split(";")[2]+". Нажмите «Сохранить».";render()}
 function edNzTable(t,k){var lines=edNzLines(t,k),dirty=!!ED.nz[edNzKey(t,k)],M=nomMap(S[t].nom),OM=nomMap(S[t].obj);
-  var rows=lines.map(function(l,ix){var c=l.split(";");return '<tr'+(dirty?' class="dr"':'')+'><td class="l">'+c[1].replace(/_/g," · ")+'</td><td class="l" style="white-space:normal;min-width:220px">'+(M[c[2]]!==undefined?M[c[2]]:c[2])+'</td><td class="l" style="white-space:normal;min-width:160px">'+(c[9]?(OM[c[9]]!==undefined?OM[c[9]]:c[9]):"—")+'</td><td>'+fmtn(num(c[3]))+'</td><td>'+fmt(num(c[4]))+'</td><td><button data-nzdel="'+ix+'" data-t="'+t+'" data-k="'+k+'" title="Удалить строку">✕</button></td></tr>'});
+  var obc={};lines.forEach(function(l){var c=l.split(";");if(c[2]&&c[9])obc[c[2]]=(obc[c[2]]||0)+1});
+  var rows=lines.map(function(l,ix){var c=l.split(";"),multi=obc[c[2]]>1;return '<tr'+(dirty?' class="dr"':'')+'><td class="l">'+c[1].replace(/_/g," · ")+'</td><td class="l" style="white-space:normal;min-width:220px">'+(M[c[2]]!==undefined?M[c[2]]:c[2])+'</td><td class="l" style="white-space:normal;min-width:160px">'+(c[9]?(OM[c[9]]!==undefined?OM[c[9]]:c[9]):"—")+(multi?' <span class="bad" title="Эта номенклатура в срезе встречается у нескольких объектов — проверьте, что объект верный">⚠</span>':'')+'</td><td>'+fmtn(num(c[3]))+'</td><td>'+fmt(num(c[4]))+'</td><td><button data-nzdel="'+ix+'" data-t="'+t+'" data-k="'+k+'" title="Удалить строку">✕</button></td></tr>'});
   return '<div class="nzedit"><b>Правка среза НЗП '+NAMES[t]+' на '+dl(new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12))+'</b>'+(dirty?'<span class="bad">есть несохранённые изменения</span>':'')+'</div>'+
     '<div class="x"><table><thead><tr><th class="l">Серия партии</th><th class="l">Номенклатура</th><th class="l">Объект</th><th>Шт.</th><th>м²</th><th></th></tr></thead><tbody>'+(rows.join("")||'<tr><td colspan="6" class="sub">Строк нет</td></tr>')+'</tbody></table></div>'+
     '<div class="nzedit"><span>Добавить строку:</span><select id="nzN" title="Номенклатура из справочника"><option value="">— номенклатура —</option>'+nzNomOpts(t)+'</select><select id="nzO" title="Объект из справочника"><option value="">— объект —</option>'+nzObjOpts(t)+'</select><input id="nzQ" type="text" size="5" inputmode="decimal" placeholder="шт."><input id="nzM" type="text" size="8" inputmode="decimal" placeholder="м²"><button id="nzAdd" data-t="'+t+'" data-k="'+k+'">Добавить</button></div>'}
