@@ -1043,7 +1043,7 @@ function nzNomList(t){var M=nomMap(S[t].nom),o=[];Object.keys(M).forEach(functio
 function nzObjList(t){var M=nomMap(S[t].obj),o=[];Object.keys(M).forEach(function(id){o.push({id:id,n:M[id]})});return o.sort(function(a,b){return a.n.localeCompare(b.n,"ru")})}
 function nzHints(rs){var o=[],seen={};["alu","pvh"].forEach(function(t){if(rs!="all"&&rs!=t)return;nzObjList(t).forEach(function(x){if(!seen[x.n]){seen[x.n]=1;o.push(x.n)}})});return o.map(function(n){return '<option value="'+n.replace(/"/g,"&quot;")+'">'}).join("")}
 function nzNomOpts(t){return nzNomList(t).map(function(x){return '<option value="'+x.id+'">'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
-function nzObjOpts(t){return nzObjList(t).map(function(x){return '<option value="'+x.id+'">'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
+function nzObjOpts(t,cur){return nzObjList(t).map(function(x){return '<option value="'+x.id+'"'+(cur&&x.id===cur?' selected':'')+'>'+x.n.replace(/</g,"&lt;")+'</option>'}).join("")}
 // объект, который чаще всего встречается у этой номенклатуры в срезах НЗП (подсказка при ручном добавлении)
 function nzObjGuess(t,nmId){var cnt={},best="",bn=0;String(S[t].nzp||"").split(/\r?\n/).forEach(function(l){var c=l.split(";");if(c[2]!==nmId||!c[9])return;cnt[c[9]]=(cnt[c[9]]||0)+1;if(cnt[c[9]]>bn){bn=cnt[c[9]];best=c[9]}});return best}
 // все объекты, у которых эта номенклатура уже встречалась в срезах НЗП (для ПВХ одна конструкция бывает у разных объектов)
@@ -1061,9 +1061,21 @@ function edNzAdd(t,k){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edN
   ED.msg=(ED.msg&&/подставлен/.test(ED.msg)?ED.msg+" ":"")+"Строка добавлена в черновик: "+(M[nmId]!==undefined?M[nmId]:nmId)+" — "+fmt(m)+" м². Нажмите «Сохранить».";render()}
 function edNzDel(t,k,ix){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
   if(ix<0||ix>=e.lines.length)return;var l=e.lines.splice(ix,1)[0];ED.msg="Строка удалена из черновика: "+l.split(";")[2]+". Нажмите «Сохранить».";render()}
+function edNzObjOpen(t,k,ix){var lines=edNzLines(t,k);if(ix<0||ix>=lines.length)return;
+  var c=lines[ix].split(";"),OM=nomMap(S[t].obj),cur=c[9]||"";
+  var opts='<option value="">— объект —</option>'+nzObjOpts(t,cur);
+  var td=document.querySelector('button[data-nzobj="'+ix+'"][data-t="'+t+'"][data-k="'+k+'"]');
+  if(!td)return;var cell=td.parentNode;
+  cell.innerHTML='<select id="nzOb'+ix+'" style="max-width:260px">'+opts+'</select> <button data-nzobok="'+ix+'" data-t="'+t+'" data-k="'+k+'">ОК</button> <button data-nzobno="'+ix+'" data-t="'+t+'" data-k="'+k+'">Отмена</button>';
+  var s=$("nzOb"+ix);if(s)s.focus()}
+function edNzObj(t,k,ix){var e=ED.nz[edNzKey(t,k)]||(ED.nz[edNzKey(t,k)]={lines:edNzLines(t,k).slice()});
+  if(ix<0||ix>=e.lines.length)return;var c=e.lines[ix].split(";"),ob=$("nzOb"+ix)?$("nzOb"+ix).value.trim():"",OM=nomMap(S[t].obj);
+  if(!ob){ED.msg="Выберите объект из списка.";render();return}
+  var obId=OM[ob]!==undefined?ob:ob;c[9]=obId.replace(/[;\r\n]+/g,",");e.lines[ix]=c.join(";");
+  ED.msg="Объект изменён в черновике: "+(OM[obId]!==undefined?OM[obId]:obId)+". Нажмите «Сохранить».";render()}
 function edNzTable(t,k){var lines=edNzLines(t,k),dirty=!!ED.nz[edNzKey(t,k)],M=nomMap(S[t].nom),OM=nomMap(S[t].obj);
   var obc={};lines.forEach(function(l){var c=l.split(";");if(c[2]&&c[9])obc[c[2]]=(obc[c[2]]||0)+1});
-  var rows=lines.map(function(l,ix){var c=l.split(";"),multi=obc[c[2]]>1;return '<tr'+(dirty?' class="dr"':'')+'><td class="l">'+c[1].replace(/_/g," · ")+'</td><td class="l" style="white-space:normal;min-width:220px">'+(M[c[2]]!==undefined?M[c[2]]:c[2])+'</td><td class="l" style="white-space:normal;min-width:160px">'+(c[9]?(OM[c[9]]!==undefined?OM[c[9]]:c[9]):"—")+(multi?' <span class="bad" title="Эта номенклатура в срезе встречается у нескольких объектов — проверьте, что объект верный">⚠</span>':'')+'</td><td>'+fmtn(num(c[3]))+'</td><td>'+fmt(num(c[4]))+'</td><td><button data-nzdel="'+ix+'" data-t="'+t+'" data-k="'+k+'" title="Удалить строку">✕</button></td></tr>'});
+  var rows=lines.map(function(l,ix){var c=l.split(";"),multi=obc[c[2]]>1;return '<tr'+(dirty?' class="dr"':'')+'><td class="l">'+c[1].replace(/_/g," · ")+'</td><td class="l" style="white-space:normal;min-width:220px">'+(M[c[2]]!==undefined?M[c[2]]:c[2])+'</td><td class="l" style="white-space:normal;min-width:160px">'+(c[9]?(OM[c[9]]!==undefined?OM[c[9]]:c[9]):"—")+(multi?' <span class="bad" title="Эта номенклатура в срезе встречается у нескольких объектов — проверьте, что объект верный">⚠</span>':'')+' <button data-nzobj="'+ix+'" data-t="'+t+'" data-k="'+k+'" title="Изменить объект">✎</button></td><td>'+fmtn(num(c[3]))+'</td><td>'+fmt(num(c[4]))+'</td><td><button data-nzdel="'+ix+'" data-t="'+t+'" data-k="'+k+'" title="Удалить строку">✕</button></td></tr>'});
   return '<div class="nzedit"><b>Правка среза НЗП '+NAMES[t]+' на '+dl(new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12))+'</b>'+(dirty?'<span class="bad">есть несохранённые изменения</span>':'')+'</div>'+
     '<div class="x"><table><thead><tr><th class="l">Серия партии</th><th class="l">Номенклатура</th><th class="l">Объект</th><th>Шт.</th><th>м²</th><th></th></tr></thead><tbody>'+(rows.join("")||'<tr><td colspan="6" class="sub">Строк нет</td></tr>')+'</tbody></table></div>'+
     '<div class="nzedit"><span>Добавить строку:</span><select id="nzN" title="Номенклатура из справочника"><option value="">— номенклатура —</option>'+nzNomOpts(t)+'</select><select id="nzO" title="Объект из справочника"><option value="">— объект —</option>'+nzObjOpts(t)+'</select><input id="nzQ" type="text" size="5" inputmode="decimal" placeholder="шт."><input id="nzM" type="text" size="8" inputmode="decimal" placeholder="м²"><button id="nzAdd" data-t="'+t+'" data-k="'+k+'">Добавить</button></div>'}
@@ -1632,6 +1644,9 @@ document.addEventListener("click",function(e){var nd=e.target.closest("[data-nd]
   if(b.dataset.lddel!==undefined){ldDel(+b.dataset.lddel);return}
   if(b.dataset.ldundo!==undefined){ldUndoAt(+b.dataset.ldundo);return}
   if(b.dataset.nzdel!==undefined){edNzDel(b.dataset.t,+b.dataset.k,+b.dataset.nzdel);return}
+  if(b.dataset.nzobj!==undefined){edNzObjOpen(b.dataset.t,+b.dataset.k,+b.dataset.nzobj);return}
+  if(b.dataset.nzobok!==undefined){edNzObj(b.dataset.t,+b.dataset.k,+b.dataset.nzobok);return}
+  if(b.dataset.nzobno!==undefined){render();return}
   if(b.dataset.view){view=b.dataset.view;render()}
   else if(b.dataset.rs){RS=b.dataset.rs;render()}
   else if(b.dataset.nzt){RS=b.dataset.nzt;render()}
