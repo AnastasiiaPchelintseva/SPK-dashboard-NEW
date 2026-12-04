@@ -163,6 +163,7 @@ body.pdfx header,body.pdfx .exp,body.pdfx .per,body.pdfx .seg,body.pdfx .nzc,bod
 </div>
 <div class="mt std" id="meta" style="margin-bottom:10px;font-size:13px"></div>
 <section class="kp std" id="kpi"></section>
+<section class="std" id="monthForecast" style="padding:12px;border:1px solid var(--ln);border-radius:8px;margin:12px 0"></section><style>body.pdfx #monthForecast{display:none!important}@media print{#monthForecast{display:none!important}}</style>
 <div id="dayV" class="dvo"></div>
 
 <div class="std">
@@ -1531,6 +1532,31 @@ function renderDay(){
   var h='<div class="dyc"><span class="mt">Отчёт за период:</span><button data-dy="0">Последние сутки</button><button data-dy="3">Последние 3 суток</button><label>с <input type="date" id="rfd" value="'+iso(R.f)+'"> '+sel("rfs",R.fs)+'</label><label>по <input type="date" id="rtd" value="'+iso(R.t)+'"> '+sel("rts",R.ts)+'</label></div>';
   var ks=Object.keys(NAMES),rs='<div class="seg" role="group" aria-label="Цех" style="margin:0 0 12px">'+ks.map(function(k){return '<button data-rs="'+k+'" aria-pressed="'+(RS==k)+'">'+NAMES[k]+'</button>'}).join("")+'<button data-rs="all" aria-pressed="'+(RS=="all")+'">Оба цеха</button></div>';
   $("dayV").innerHTML=h+ddHtml(R)+'<details class="ddx"><summary>Подробно: таблица по цехам, бригады, выработка, НЗП</summary>'+rs+ks.filter(function(t){return RS=="all"||RS==t}).map(function(t){return rpShop(t,R)}).join("")+'</details>'+'<div id="setV">'+setHtml()+'</div>'+edBar()}
+var forecastMode={pvh:"month",alu:"month"};
+function monthlyForecast(t,method,day,n){
+  var D=S[t],m=ymk(day),fe=fvE(t),plan=parseM(D.oper,day)[m],schedule={},facts={};
+  parseSched(D.sched).forEach(function(r){schedule[key(r.d)+r.sh]=r});
+  parseFact(D.fact,RSU[t],KMS[t],fe).F.forEach(function(r){if(done(r.d,r.sh,n))facts[r.k+r.sh]=r.o+(fe!="o"?r.r:0)+(fe=="m"?r.mm:0)});
+  var all=Object.keys(schedule).sort().map(function(k){return {k:k,r:schedule[k]}}),month=all.filter(function(x){return ymk(x.r.d)==m}),past=month.filter(function(x){return done(x.r.d,x.r.sh,n)}),left=month.length-past.length;
+  var sample=method=="last7"?all.filter(function(x){return done(x.r.d,x.r.sh,n)}).slice(-7):past;
+  var missing=past.filter(function(x){return !Object.prototype.hasOwnProperty.call(facts,x.k)}).length;
+  var sampleMissing=sample.filter(function(x){return !Object.prototype.hasOwnProperty.call(facts,x.k)}).length;
+  var actual=Object.keys(facts).filter(function(k){return k.slice(0,6)==m.replace("-","")}).reduce(function(a,k){return a+facts[k]},0);
+  var unscheduled=Object.keys(facts).some(function(k){return k.slice(0,6)==m.replace("-","")&&!schedule[k]});
+  var out={plan:plan,actual:actual,total:month.length,past:past.length,left:left,sample:sample.length,missing:missing};
+  if(D.demo||!(plan>0)||!month.length||missing||unscheduled||left&&(!sample.length||sampleMissing||method=="last7"&&sample.length<7)){out.error=D.demo?"Демо-данные":!(plan>0)?"Нет оперплана месяца":!month.length?"Нет графика месяца":missing?"Нет факта по завершённым сменам: "+missing:unscheduled?"Есть факт вне графика":"Недостаточно данных для выбранного метода";return out}
+  out.avg=sample.length&&!sampleMissing?sample.reduce(function(a,x){return a+facts[x.k]},0)/sample.length:null;
+  out.forecast=actual+(left?out.avg*left:0);out.need=left?Math.max(0,plan-actual)/left:null;return out
+}
+function renderForecast(){
+  var el=$("monthForecast"),day=today(),method=forecastMode[tab],x=monthlyForecast(tab,method,day,nowMsk());
+  var h='<h2>Прогноз выполнения оперплана · '+p2(day.getMonth()+1)+'.'+day.getFullYear()+'</h2><p class="sub">Текущий месяц, независимо от выбранного периода. Факт: '+FVN[fvE(tab)]+'</p><div class="seg"><button type="button" id="forecastMonth" aria-pressed="'+(method=="month")+'">За текущий месяц</button><button type="button" id="forecastLast7" aria-pressed="'+(method=="last7")+'">Последние 7 смен</button></div>';
+  if(x.error)h+='<p class="sub">'+x.error+' — прогноз недоступен.</p>';
+  else{var tile=function(n,v){return '<div><span class="mt">'+n+'</span><b>'+v+'</b></div>'},f=x.forecast,g=f-x.plan;
+  h+='<div class="kp">'+tile("Оперплан",fmt(x.plan)+" м²")+tile("Прогноз",fmt(f)+" м²")+tile("Выполнение",pct(f,x.plan))+tile("Отклонение",(g>0?"+":"")+fmt(g)+" м²")+tile("Факт",fmt(x.actual)+" м²")+tile("Смен завершено / всего",x.past+" / "+x.total)+tile("Осталось смен",x.left)+tile("Средний факт за смену",x.avg==null?"—":fmt(x.avg)+" м²")+tile("Необходимо за смену",x.need==null?"—":fmt(x.need)+" м²")+tile("Необходимый рост",x.need!=null&&x.avg>0?pct(Math.max(0,x.need-x.avg),x.avg):"—")+'</div><p class="sub">Смен в выборке: '+x.sample+'. '+(x.left?"Прогноз предполагает сохранение среднего темпа.":"Все смены месяца завершены.")+'</p>'}
+  el.innerHTML=h;$("forecastMonth").onclick=function(){forecastMode[tab]="month";renderForecast()};$("forecastLast7").onclick=function(){forecastMode[tab]="last7";renderForecast()}
+}
+
 function render(){
   document.body.classList.toggle("dv",view=="day"||view=="week"||view=="nz"||view=="load");if(view=="load"){renderLoad();return}if(view=="day"){renderDay();return}if(view=="week"){renderWeek();return}if(view=="nz"){renderNz();return}
   var C=calc(tab),pm=C.pm(pv),fm=C.fm,gap=fm-pm;
@@ -1546,6 +1572,7 @@ function render(){
   var kc=function(t,v,s,b){return '<div><span class="mt">'+t+'</span><b class="'+(b?"bad":"")+'">'+v+'</b><small>'+s+'</small></div>'};
   $("kpi").innerHTML=kc("Факт за период · "+FVN[fvE(tab)],fmt(fm)+" м²","план «"+PV[pv]+"»: "+fmt(pm)+" м²",false)+
    kc("Выполнение плана «"+PV[pv]+"»",pct(fm,pm),(pm?(gap<0?"отставание ":"опережение ")+fmt(Math.abs(gap))+" м²":"плана за период нет"),gap<0);
+  renderForecast();
   $("chT").textContent=mode=="tot"?"План и факт за период, м²":"Выпуск по дням, м²";$("chL").style.display=mode=="tot"?"none":"";
   var full=C.cum[pv][C.N-1],txt;
   if(C.cut<0)txt="За выбранный период фактических данных ещё нет";
