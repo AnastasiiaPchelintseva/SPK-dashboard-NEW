@@ -353,22 +353,22 @@ function ticks(max){var raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw)));r
 // затем по каждому дню периода тройка Приход | Расход | Конечный остаток (в штуках). м² = шт. × площадь.
 // Отчёт динамический (с начала месяца по текущий день): снимаем все дни периода, кроме последнего (текущего).
 function nzParseRows(rows){
-  var hr=-1,ci={},i,r,A={},noOb=[],days=[],last=null;
+  var hr=-1,ci={},i,r,A={},noOb=[],last=null;
   for(i=0;i<Math.min(rows.length,40)&&hr<0;i++)if((rows[i]||[]).some(function(c){return typeof c==="string"&&c.trim()==="Конечный остаток"}))hr=i;
   if(hr<0)throw new Error("не найдена колонка «Конечный остаток»");
   for(i=Math.max(0,hr-2);i<=hr+2&&i<rows.length;i++)(rows[i]||[]).forEach(function(c,j){c=typeof c==="string"?c.trim():c;
     if(c==="Склад"&&ci.w===undefined)ci.w=j;else if(c==="Назначение"&&ci.o===undefined)ci.o=j;else if(c==="Номенклатура"&&ci.n===undefined)ci.n=j;else if(c==="Серия"&&ci.s===undefined)ci.s=j;else if(c==="Приход"&&ci.i===undefined)ci.i=j;else if(c==="Расход"&&ci.x===undefined)ci.x=j;else if(c==="Конечный остаток"&&ci.e===undefined)ci.e=j});
   for(i=Math.max(0,hr-2);i<=hr+3&&i<rows.length&&ci.a===undefined;i++)(rows[i]||[]).forEach(function(c,j){if(typeof c==="string"&&/Площадь/.test(c)&&ci.a===undefined)ci.a=j});
   if(ci.w===undefined||ci.n===undefined||ci.s===undefined||ci.e===undefined||ci.a===undefined)throw new Error("не найдены колонки Склад / Номенклатура / Серия / Конечный остаток / Площадь");
-  // дни периода: даты в шапке над тройками Приход/Расход/Конечный остаток
-  for(i=Math.max(0,hr-2);i<=hr;i++)(rows[i]||[]).forEach(function(c,j){if(typeof c!=="string")return;
-    var m=/^\s*(\d{2}\.\d{2}\.\d{4})\s*$/.exec(c);if(m&&j<=ci.e&&days.indexOf(j)<0)days.push(j)});
-  days.sort(function(a,b){return a-b});
-  if(!days.length)throw new Error("не найдены даты в шапке отчёта");
-  var cols=days.map(function(j){var d=null;
-    for(var k=Math.max(0,hr-2);k<=hr&&!d;k++){var c=(rows[k]||[])[j];if(typeof c==="string"&&/^\s*\d{2}\.\d{2}\.\d{4}\s*$/.test(c))d=pdate(c.trim())}
-    return {d:d,i:j,x:j+1,e:j+2}});
-  if(cols.some(function(c){return !c.d}))throw new Error("не удалось прочитать даты в шапке отчёта");
+  // дни периода: берём из строки «Период: ДД.ММ.ГГГГ - ДД.ММ.ГГГГ» и считаем колонки по порядку —
+  // каждый день занимает три колонки подряд (Приход, Расход, Конечный остаток). Объединённые ячейки шапки не важны.
+  var per=null;
+  for(i=0;i<Math.min(rows.length,40)&&!per;i++)(rows[i]||[]).forEach(function(c){if(typeof c!=="string"||per)return;
+    var m=/Период:\s*(\d{2}\.\d{2}\.\d{4})\s*-\s*(\d{2}\.\d{2}\.\d{4})/.exec(c);if(m)per=[pdate(m[1]),pdate(m[2])]});
+  if(!per)throw new Error("не найдена строка «Период: ДД.ММ.ГГГГ - ДД.ММ.ГГГГ»");
+  var cols=[],dd=new Date(per[0].getTime()),j0=ci.i;
+  while(dd<=per[1]){cols.push({d:new Date(dd.getTime()),i:j0,x:j0+1,e:j0+2});j0+=3;dd=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate()+1,12)}
+  if(!cols.length)throw new Error("не удалось прочитать период отчёта");
   var last=cols[cols.length-1].d;
   var q=function(x){return typeof x==="number"?x:0},cl=function(x){return String(x==null?"":x).replace(/[;\r\n]+/g,",").trim()};
   for(i=hr+1;i<rows.length;i++){r=rows[i]||[];
@@ -537,9 +537,10 @@ function ldDup(){
       var f=String(S.alu.fact||"").split("\n").concat(String(S.pvh.fact||"").split("\n")).some(function(l){var c=l.split(";");return c[0]==x.d&&c[1]==x.sh});
       var b=Object.keys(BRK).some(function(id){var v=BRK[id];return v&&v.d==x.d&&v.sh==x.sh});
       if(f||b)o.sh.push(x.d+(x.sh=="д"?" день":" ночь"))}
-    else if(x.kind=="nzp"){var k2=key(x.z.d);if(seen["n"+k2])return;seen["n"+k2]=1;
-      var has=["alu","pvh"].some(function(t){return String(S[t].nzp||"").split(/\r?\n/).some(function(l){var d=pdate(l.split(";")[0]);return d&&key(d)==k2})});
-      if(has)o.nz.push(dl(x.z.d))}
+    else if(x.kind=="nzp"){var ds={};Object.keys(x.z.W).forEach(function(n){x.z.W[n].forEach(function(l){var d=pdate(l.split(";")[0]);if(d)ds[key(d)]=d})});
+      Object.keys(ds).forEach(function(k2){if(seen["n"+k2])return;seen["n"+k2]=1;
+        var has=["alu","pvh"].some(function(t){return String(S[t].nzp||"").split(/\r?\n/).some(function(l){var d=pdate(l.split(";")[0]);return d&&key(d)==+k2})});
+        if(has)o.nz.push(dl(ds[k2]))})}
     else if(x.kind=="sched"){x.sheets.forEach(function(s){var tgt=s.t=="both"?["alu","pvh"]:[s.t];
       tgt.forEach(function(t){var cur={};String(S[t].sched||"").split(/\r?\n/).forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(d)cur[key(d)+(/^\s*н/i.test(c[1]||"")?"н":"д")]=+c[2]||1});
         var n=s.rows.filter(function(r){return cur[key(pdate(r.d))+r.sh]!==undefined}).length;
@@ -783,7 +784,7 @@ function renderLoad(){
      td('<input id="ya'+i+'" type="text" size="4" value="'+ldOld("alu",it)+'">')+td('<input id="yp'+i+'" type="text" size="4" value="'+ldOld("pvh",it)+'">')+td(ok?"разбивка сходится":"разбивка не сходится",ok?"ok":"bad")+'</tr>'}).join("")+'</tbody></table></div>'}
   var nz=its.filter(function(x){return x.kind=="nzp"});if(nz.length)h+='<h3>НЗП</h3><p class="sub">'+nz.map(function(x){var c={alu:0,pvh:0,oth:[]};Object.keys(x.z.W).forEach(function(n){var t=/алюмин|(^|\s)АЛ(\s|$)/i.test(n)?"alu":/пвх/i.test(n)?"pvh":"";if(t)c[t]+=x.z.W[n].length;else c.oth.push(n)});
     var has=["alu","pvh"].some(function(t){return String(S[t].nzp||"").split(/\r?\n/).some(function(l){var d=pdate(l.split(";")[0]);return d&&key(d)==key(x.z.d)})});
-    return x.name+" — срез на "+dl(x.z.d)+": строк АЛ "+c.alu+", ПВХ "+c.pvh+(c.oth.length?' <b class="bad">не распознан склад: '+c.oth.join(", ")+' (не будет записан)</b>':"")+(has?' <b class="bad">срез на эту дату уже загружен — данные будут заменены</b>':"")}).join("<br>")+'</p>';
+    return x.name+" — срез на "+dl(x.z.d)+": строк АЛ "+c.alu+", ПВХ "+c.pvh+(x.z.days&&x.z.days.length>1?" (дней в файле: "+x.z.days.length+", снимаются все, кроме последнего — "+show(x.z.days[0])+"–"+show(x.z.days[x.z.days.length-2])+")":"")+(c.oth.length?' <b class="bad">не распознан склад: '+c.oth.join(", ")+' (не будет записан)</b>':"")+(has?' <b class="bad">срез на эту дату уже загружен — данные будут заменены</b>':"")}).join("<br>")+'</p>';
   var gs=its.filter(function(x){return x.kind=="sched"});
   if(gs.length){h+='<h3>График бригад</h3>';
     gs.forEach(function(g){
@@ -830,7 +831,10 @@ function ldGo(){
   var jobs=[],msg=[],sh=LD.items.filter(function(x){return x.kind=="shift"}).sort(function(a,b){return key(pdate(a.d))*2+(a.sh=="н")-key(pdate(b.d))*2-(b.sh=="н")});
   sh.forEach(function(it,i){["alu","pvh"].forEach(function(t){var y=num($(t=="alu"?"ya"+i:"yp"+i).value),f=ldFactLine(t,it,y);if(!f.has)return;ldApplyFact(t,f.line);
       var id=t+"-"+it.d.slice(6)+it.d.slice(3,5)+it.d.slice(0,2)+"-"+(it.sh=="д"?"d":"n");jobs.push(function(){return nzDb.doc("brk/"+id).set({t:t,d:it.d,sh:it.sh,l:it[t].l})})});msg.push(it.d+(it.sh=="д"?" день":" ночь"))});
-  LD.items.filter(function(x){return x.kind=="nzp"}).forEach(function(x){var ns=Object.keys(x.z.W);["alu","pvh"].forEach(function(t){var o=[];ns.filter(function(n){return t=="alu"?/алюмин|(^|\s)АЛ(\s|$)/i.test(n):/пвх/i.test(n)}).forEach(function(n){o=o.concat(x.z.W[n])});if(o.length){nzMerge(S[t],[{d:x.z.d,lines:o}])}});msg.push("НЗП "+dl(x.z.d));if(x.z.noOb&&x.z.noOb.length)msg.push("без объекта: "+x.z.noOb.slice(0,5).join(", ")+(x.z.noOb.length>5?" и ещё "+(x.z.noOb.length-5):""))});
+  LD.items.filter(function(x){return x.kind=="nzp"}).forEach(function(x){var ns=Object.keys(x.z.W);["alu","pvh"].forEach(function(t){var o=[];ns.filter(function(n){return t=="alu"?/алюмин|(^|\s)АЛ(\s|$)/i.test(n):/пвх/i.test(n)}).forEach(function(n){o=o.concat(x.z.W[n])});
+    var by={};o.forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(!d)return;(by[key(d)]=by[key(d)]||[]).push(l)});
+    var L=Object.keys(by).map(function(k){return {d:new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),lines:by[k]}});
+    if(L.length)nzMerge(S[t],L)});msg.push("НЗП "+dl(x.z.d)+(x.z.days&&x.z.days.length>1?" (дней "+x.z.days.length+")":""));if(x.z.noOb&&x.z.noOb.length)msg.push("без объекта: "+x.z.noOb.slice(0,5).join(", ")+(x.z.noOb.length>5?" и ещё "+(x.z.noOb.length-5):""))});
   // график бригад: заменяем только даты из файла, остальные месяцы и факт не трогаем
   LD.items.filter(function(x){return x.kind=="sched"}).forEach(function(g){
     g.sheets.forEach(function(s){
@@ -1711,7 +1715,10 @@ $("fz").onchange=function(){var fs=[].slice.call(this.files),inp=this;if(!fs.len
       if(!m.length&&ns.length==1&&ns[0]==="")o=z.W[""];return o};
     var plain=good.length&&good.every(function(x){var k=Object.keys(x.z.W);return k.length<=1&&(k[0]===undefined||k[0]==="")});
     ["alu","pvh"].forEach(function(t){if(plain&&t!=tab)return;
-      var L=good.map(function(x){return {d:x.z.d,lines:pick(x.z,t)}}).filter(function(x){return x.lines.length});if(!L.length)return;
+      var L=[];good.forEach(function(x){var ls=pick(x.z,t);if(!ls.length)return;
+        var by={};ls.forEach(function(l){var c=l.split(";"),d=pdate(c[0]);if(!d)return;(by[key(d)]=by[key(d)]||[]).push(l)});
+        Object.keys(by).forEach(function(k){L.push({d:new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12),lines:by[k]})})});
+      if(!L.length)return;
       var mi=nzMerge(S[t],L);drop+=mi.dropped;msg.push(NAMES[t]+": срезов "+L.length+" ("+L.map(function(x){return show(x.d)}).join(", ")+")")});
     var why={period:"в файле период из нескольких дней, нужен один день",format:"это не ведомость по складам",columns:"не найдены нужные колонки",read:"не удалось прочитать файл"};
     $("st").textContent=(msg.length?"НЗП загружено. "+msg.join("; ")+". Нажмите «Сохранить для цеха». "+(drop?"Хранятся последние "+NZ_KEEP+" срезов, более ранних удалено: "+drop+". ":""):(good.length?"В файлах не найден склад этого цеха. ":""))+bad.map(function(x){return "Файл "+x.f+": "+(why[x.err]||x.err)+". "}).join("");
