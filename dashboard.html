@@ -369,7 +369,9 @@ function nzParseRows(rows){
   var cols=[],dd=new Date(per[0].getTime()),j0=ci.i;
   while(dd<=per[1]){cols.push({d:new Date(dd.getTime()),i:j0,x:j0+1,e:j0+2});j0+=3;dd=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate()+1,12)}
   if(!cols.length)throw new Error("не удалось прочитать период отчёта");
+  // последний день периода — текущий (отчёт приходит утром): его не снимаем, в базу идут только завершённые дни
   var last=cols[cols.length-1].d;
+  if(cols.length>1)cols=cols.slice(0,cols.length-1);
   var q=function(x){return typeof x==="number"?x:0},cl=function(x){return String(x==null?"":x).replace(/[;\r\n]+/g,",").trim()};
   for(i=hr+1;i<rows.length;i++){r=rows[i]||[];
     if(typeof r[ci.a]!=="number")continue;
